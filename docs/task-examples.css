@@ -1,0 +1,53 @@
+.task-example {
+  margin: .85rem 0 .15rem;
+  max-width: 75ch;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+.task-example summary {
+  padding: .55rem .78rem;
+  color: var(--accent);
+  font-weight: 650;
+  font-size: .94rem;
+  cursor: pointer;
+}
+.task-example[open] summary { border-bottom: 1px solid var(--line); }
+.example-content { padding: .72rem .8rem .8rem; }
+.example-content p { margin: 0; color: var(--ink); }
+.example-content p + p, .example-content figure + p { margin-top: .75rem; color: var(--quiet); }
+.example-content figure { margin: .75rem 0 0; }
+.example-content figcaption { color: var(--quiet); margin-top: .45rem; font-size: .84rem; }
+.example-table { overflow-x: auto; }
+.example-table table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.example-table th, .example-table td { padding: .28rem .5rem; border-bottom: 1px solid var(--line); text-align: left; }
+.example-table th { font-weight: 650; }
+.example-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+}
+.example-flow li { position: relative; padding: .4rem .65rem; }
+.example-flow li + li { border-left: 1px solid var(--line); }
+.example-flow li + li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  color: var(--accent);
+  line-height: 1;
+}
+.example-flow strong, .example-flow span { display: block; font-size: .85rem; overflow-wrap: anywhere; }
+.example-trees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.example-trees > div { border-left: 1px solid var(--line); padding-left: .6rem; }
+.example-trees pre { margin: .25rem 0; font-size: .84rem; line-height: 1.4; }
+@media (max-width: 33rem) {
+  .example-flow { grid-template-columns: 1fr; }
+  .example-flow li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .example-flow li + li::before { display: none; }
+}

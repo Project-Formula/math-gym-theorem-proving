@@ -1,0 +1,342 @@
+{
+  "combinatorics/chowla-residue-sumsets": {
+    "title": "Adding residues modulo 8",
+    "example": "Take A = {0, 1, 2} and B = {0, 1}. Their modular sums form {0, 1, 2, 3}. That gives four distinct residues, exactly |A| + |B| − 1. The nonzero differences in B are ±1, both invertible modulo 8.",
+    "connection": "The Lean theorem proves this lower bound for every pair satisfying the size and unit-difference conditions, including composite moduli such as 8.",
+    "figure": {
+      "caption": "The four distinct outputs of the addition table.",
+      "headers": [
+        "a + b mod 8",
+        "b = 0",
+        "b = 1"
+      ],
+      "rows": [
+        [
+          "a = 0",
+          "0",
+          "1"
+        ],
+        [
+          "a = 1",
+          "1",
+          "2"
+        ],
+        [
+          "a = 2",
+          "2",
+          "3"
+        ]
+      ]
+    }
+  },
+  "combinatorics/expectation-threshold-equivalence": {
+    "title": "Covering three pairs with half-weights",
+    "example": "Take the three pairs from {1, 2, 3} and give each singleton weight ½. Every pair contains two weighted singletons, so its total weight is 1. At density r = ⅓, the fractional cost is 3 × ½ × ⅓ = ½.",
+    "connection": "The Lean theorem asks for a family of unweighted certificates, each covered set containing at least one, whose cost stays within ½ when evaluated at the reduced density r/C.",
+    "figure": {
+      "caption": "Each pair receives a total fractional weight of 1.",
+      "headers": [
+        "Pair",
+        "Contained certificates",
+        "Weight"
+      ],
+      "rows": [
+        [
+          "{1, 2}",
+          "{1}, {2}",
+          "½ + ½"
+        ],
+        [
+          "{1, 3}",
+          "{1}, {3}",
+          "½ + ½"
+        ],
+        [
+          "{2, 3}",
+          "{2}, {3}",
+          "½ + ½"
+        ]
+      ]
+    }
+  },
+  "combinatorics/talagrand-discrete-convexity": {
+    "title": "Which sets can a union cover?",
+    "example": "On {1, 2, 3}, take D to be all sets that omit 3, and let q = 2. At p = ½, D has probability ½. Two members of D can cover any subset of {1, 2}. The exceptional sets are exactly those containing 3.",
+    "connection": "At density ¼, the single certificate {3} covers every exceptional set and costs ¼. The Lean goal asks for a small cover uniformly over all dimensions and high-measure input families.",
+    "figure": {
+      "caption": "A set is covered when it is contained in a union.",
+      "steps": [
+        [
+          "Input family",
+          "Subsets of {1, 2}"
+        ],
+        [
+          "Largest union",
+          "{1, 2}"
+        ],
+        [
+          "Exceptional sets",
+          "Sets containing 3"
+        ]
+      ]
+    }
+  },
+  "combinatorics/spread-thinning-domination": {
+    "title": "Thinning a random singleton",
+    "example": "Choose {1} or {2} with equal probability. This law is ½-spread. Keep the chosen element with probability ½. The thinned set is nonempty with probability ½. Independent inclusion with p = ⅓ gives probability 1 − (⅔)² = 5/9 for the same event.",
+    "connection": "The Lean theorem compares the two laws on every increasing event under its parameter condition. The example shows the comparison for the event that the set is nonempty.",
+    "figure": {
+      "caption": "Compare the same increasing event under two separate laws.",
+      "headers": [
+        "Law on subsets of {1, 2}",
+        "Event",
+        "Probability"
+      ],
+      "rows": [
+        [
+          "Thinned random singleton",
+          "Nonempty",
+          "½"
+        ],
+        [
+          "Independent inclusion at p = ⅓",
+          "Nonempty",
+          "5/9"
+        ]
+      ]
+    }
+  },
+  "optimization/quadratic-constraint-duality": {
+    "title": "A quadratic lower bound as a certificate",
+    "example": "Minimize f(x) = −x² on the interval |x| ≤ 1, written as g(x) = x² − 1 ≤ 0. The lower bound is γ = −1. The multiplier λ = 1 gives f(x) − γ + λg(x) = 0 for all x, represented by the zero positive semidefinite matrix.",
+    "connection": "The Lean theorem equates a lower bound on a strictly feasible quadratic constraint set with the existence of a nonnegative multiplier giving a positive semidefinite certificate."
+  },
+  "optimization/asymmetric-phase-barrier": {
+    "title": "Two ordered splits at n = 3",
+    "example": "The recurrences give U₂ = 1 + √2 and W₂ = 4. At n = 3, the split j = 1 uses A(1, W₂), while j = 2 uses A(U₂, 1). They give different values, so the maximizing split matters even for this small case.",
+    "connection": "The Lean target describes how nᵖ/Wₙ behaves across large dyadic blocks, including its periodic profile and strict gap above the support bound.",
+    "figure": {
+      "caption": "Candidates in the maximum defining W₃.",
+      "headers": [
+        "Split (j, 3 − j)",
+        "A applied to",
+        "Value (approx.)"
+      ],
+      "rows": [
+        [
+          "(1, 2)",
+          "(1, 4)",
+          "7.4641"
+        ],
+        [
+          "(2, 1)",
+          "(1 + √2, 1)",
+          "7.5820"
+        ]
+      ]
+    }
+  },
+  "optimization/exact-frontier": {
+    "title": "Two logarithmic profiles on opposite sides",
+    "example": "Try h(n) = (1 + log₂ n)ᵃ. On dyadic times n = 2ʲ, the summand h(2ʲ)⁻² becomes (1 + j)⁻²ᵃ. The series diverges at a = ½ and converges at a = 1.",
+    "connection": "The Lean target relates this summability test to the existence of a single deterministic SGD step schedule guaranteeing a bound at every time with high probability.",
+    "figure": {
+      "caption": "The dyadic series distinguishes the two rate profiles.",
+      "headers": [
+        "Exponent a",
+        "Dyadic summand",
+        "Series"
+      ],
+      "rows": [
+        [
+          "½",
+          "1/(1 + j)",
+          "Diverges"
+        ],
+        [
+          "1",
+          "1/(1 + j)²",
+          "Converges"
+        ]
+      ]
+    }
+  },
+  "optimization/exact-symmetric-phase": {
+    "title": "Why n = 3, 6, and 12 have the same phase",
+    "example": "Doubling n adds exactly 1 to log₂ n, so 3, 6, and 12 all have the same fractional part on the log scale. At phase 0, the first few values are U₁ = 1, U₂ = 1 + √2, and U₄ = (1 + √2)². Dividing these by nᵖ gives 1 in each case.",
+    "connection": "The Lean target identifies a single periodic function that gives the normalized recurrence at all positive integer sizes and determines the full set of limits for the related rescaling.",
+    "figure": {
+      "caption": "Doubling moves by a whole period on the log₂ scale.",
+      "steps": [
+        [
+          "n = 3",
+          "log₂ 3"
+        ],
+        [
+          "n = 6",
+          "log₂ 3 + 1"
+        ],
+        [
+          "n = 12",
+          "log₂ 3 + 2"
+        ]
+      ]
+    }
+  },
+  "optimization/kernel-rearrangement": {
+    "title": "Three pairings of 1, 2, 3, and 6",
+    "example": "Apply the task’s kernel K to each pair, then apply K to the two pair values. With inputs 1, 2, 3, 6, the first two pairings tie because 1 × 6 = 2 × 3; the third pairing gives a strictly larger value.",
+    "connection": "The Lean theorem compares all three parenthesizations for ordered nonnegative inputs and gives the exact conditions for each equality.",
+    "figure": {
+      "caption": "The tie is exact. The displayed outputs are rounded.",
+      "headers": [
+        "Pairing",
+        "Final kernel value (approx.)"
+      ],
+      "rows": [
+        [
+          "(1, 2) | (3, 6)",
+          "16.5461"
+        ],
+        [
+          "(1, 3) | (2, 6)",
+          "16.5461"
+        ],
+        [
+          "(1, 6) | (2, 3)",
+          "16.5839"
+        ]
+      ]
+    }
+  },
+  "optimization/optimal-tree-classification": {
+    "title": "Two ways to combine four equal leaves",
+    "example": "Set every leaf value to 1 and combine children with the kernel K. The tree with a 2 + 2 root split gives K(K(1,1), K(1,1)) ≈ 5.8284. The displayed 1 + 3 tree gives K(1, K(1, K(1,1))) ≈ 5.7177.",
+    "connection": "The Lean target classifies optimal trees of every size through a condition on the leaf counts at every internal node.",
+    "figure": {
+      "caption": "Two parenthesizations of four leaves. Branch labels count leaves.",
+      "trees": [
+        [
+          "Balanced tree",
+          "4\n├─ 2\n│  ├─ 1\n│  └─ 1\n└─ 2\n   ├─ 1\n   └─ 1"
+        ],
+        [
+          "Unbalanced tree",
+          "4\n├─ 1\n└─ 3\n   ├─ 1\n   └─ 2\n      ├─ 1\n      └─ 1"
+        ]
+      ]
+    }
+  },
+  "optimization/sgd-gaussian-lower": {
+    "title": "What a noisy gradient tells us about the minimizer",
+    "example": "Take μ = 2. At x = 0, a gradient observation of −0.4 gives Y₁ = 0.4. At x = 1, an independent observation of 1.4 gives Y₂ = 0.6. These are observations with mean 2θ. Dividing their average by 2 gives a two-sample estimate of θ of 0.25.",
+    "connection": "The Lean theorem concerns the accuracy attainable by any estimator when its guarantee must hold at every sample size simultaneously."
+  },
+  "probability/continuous-markov-process": {
+    "title": "Two observation times of a Brownian path",
+    "example": "Start a Brownian motion at 0. Its position at time 1 is N(0,1), and its displacement from time 1 to 2 is an independent N(0,1). Its position at time 2 has law N(0,2). The two positions are correlated because they share the first displacement.",
+    "connection": "The Lean goal is to recover a unique probability kernel on entire continuous paths from all finite-time transition laws, under the stated semigroup and moment assumptions.",
+    "figure": {
+      "caption": "Independent increments generate dependent positions along one path.",
+      "steps": [
+        [
+          "Time 0",
+          "X₀ = 0"
+        ],
+        [
+          "Time 1",
+          "X₁ = Z₁"
+        ],
+        [
+          "Time 2",
+          "X₂ = Z₁ + Z₂"
+        ]
+      ]
+    }
+  },
+  "probability/freedman-martingale-tail": {
+    "title": "A crossing comes with a variance budget",
+    "example": "For independent fair ±1 increments, each conditional variance is 1, so the variance clock is Tₙ = n. On the sample path (+1, −1, +1, +1), the partial sum first reaches 2 at n = 4. This qualifies for variance budget 4, while budget 3 ends before the crossing.",
+    "connection": "The Lean goal bounds the probability of a qualifying crossing at any time, under the stated increment and conditional drift conditions.",
+    "figure": {
+      "caption": "The first crossing of height 2 occurs when the variance clock reaches 4.",
+      "headers": [
+        "Time n",
+        "Partial sum Sₙ",
+        "Variance clock Tₙ"
+      ],
+      "rows": [
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "1",
+          "3"
+        ],
+        [
+          "4",
+          "2",
+          "4"
+        ]
+      ]
+    }
+  },
+  "probability/ltf-low-degree-fourier-weight": {
+    "title": "Reading Fourier weight off a four-row truth table",
+    "example": "For f(x₁,x₂) = sign₊(x₁+x₂), the tie at zero is assigned +1. On the uniform cube, averaging f gives constant coefficient ½. Averaging fx₁ and fx₂ gives ½ each, so the squared Fourier weight at degrees zero and one is ¾.",
+    "connection": "The Lean theorem supplies one lower bound that works for every affine Boolean threshold function, including the constant coefficient in the total.",
+    "figure": {
+      "caption": "The outputs used in the three two-variable averages.",
+      "headers": [
+        "x₁",
+        "x₂",
+        "f",
+        "fx₁",
+        "fx₂"
+      ],
+      "rows": [
+        [
+          "+1",
+          "+1",
+          "+1",
+          "+1",
+          "+1"
+        ],
+        [
+          "+1",
+          "−1",
+          "+1",
+          "+1",
+          "−1"
+        ],
+        [
+          "−1",
+          "+1",
+          "+1",
+          "−1",
+          "+1"
+        ],
+        [
+          "−1",
+          "−1",
+          "−1",
+          "+1",
+          "+1"
+        ]
+      ]
+    }
+  },
+  "theoretical-computer-science/optimal-pac-sample-complexity": {
+    "title": "Learning a threshold with 10% error and 95% confidence",
+    "example": "Imagine learning a cutoff on a line from labeled samples, where the true label is determined by which side of the cutoff a point lies on. Set ε = 0.10 and δ = 0.05. The goal is a classifier whose error on a new draw is at most 10%, with probability at least 95% over the training sample.",
+    "connection": "The Lean theorem bounds the training sample size in terms of accuracy, confidence, and VC dimension for concept classes satisfying its measurability conditions."
+  }
+}
