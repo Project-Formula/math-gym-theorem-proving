@@ -5,6 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'docs/leaderboard'
+REPOSITORY = 'https://github.com/Project-Formula/math-gym-theorem-proving'
+CATALOG = f'{REPOSITORY}/tree/main/tasks/public'
 FIELDS = {
     'combinatorics': 'Combinatorics',
     'optimization': 'Optimization',
@@ -52,7 +54,7 @@ def render():
         matrix.append('<tbody>')
         matrix.append(f'<tr class="field"><th scope="rowgroup" colspan="{len(models) + 1}">{label}</th></tr>')
         for task in tasks:
-            field, slug = task['id'].split('/')
+            field, _ = task['id'].split('/')
             if field != domain:
                 continue
             scores = []
@@ -62,11 +64,11 @@ def render():
                 else:
                     scores.append('<td>0</td>')
             title = escape(task['title'])
-            matrix.append(f'<tr><th scope="row"><a href="../#{escape(slug)}">{title}</a></th>{"".join(scores)}</tr>')
+            task_url = f'{CATALOG}/{escape(task["id"])}'
+            matrix.append(f'<tr><th scope="row"><a href="{task_url}">{title}</a></th>{"".join(scores)}</tr>')
         matrix.append('</tbody>')
     headers = ''.join(f'<th scope="col">{escape(model["label"])}</th>' for model in models)
-    repo = 'https://github.com/Project-Formula/math-gym-theorem-proving'
-    release_url = f'{repo}/releases/tag/{escape(data["task_release"])}'
+    release_url = f'{REPOSITORY}/releases/tag/{escape(data["task_release"])}'
     summary_html = '\n'.join(summary)
     matrix_html = '\n'.join(matrix)
     return f'''<!doctype html>
@@ -82,9 +84,9 @@ def render():
 <main>
   <nav aria-label="Math Gym">
     <a href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html">All benchmarks</a>
-    <a href="../">Tasks</a>
-    <a href="{repo}">GitHub repository</a>
-    <a href="{repo}/blob/main/eval/README.md">Evaluation guide</a>
+    <a href="../">Benchmark overview</a>
+    <a href="{CATALOG}">Task catalog</a>
+    <a href="{REPOSITORY}/blob/main/eval/README.md">Evaluation guide</a>
   </nav>
   <header>
     <h1>Theorem Proving Leaderboard</h1>
