@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'docs/leaderboard'
 REPOSITORY = 'https://github.com/Project-Formula/math-gym-theorem-proving'
 CATALOG = f'{REPOSITORY}/tree/main/tasks/public'
+BENCHMARKS = 'https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html'
 FIELDS = {
     'combinatorics': 'Combinatorics',
     'optimization': 'Optimization',
@@ -78,21 +79,28 @@ def render():
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Verified model results on the 15 official Math Gym theorem-proving tasks.">
   <title>Leaderboard · Math Gym Theorem Proving</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
-<body>
-<main>
-  <nav aria-label="Math Gym">
-    <a href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html">All benchmarks</a>
-    <a href="../">Benchmark overview</a>
-    <a href="{CATALOG}">Task catalog</a>
-    <a href="{REPOSITORY}/blob/main/eval/README.md">Evaluation guide</a>
+<body class="site">
+<header class="masthead">
+  <nav class="wrap nav" aria-label="Benchmark navigation">
+    <a class="brand" href="{BENCHMARKS}" aria-label="Math Gym, all benchmarks">Math Gym</a>
+    <div class="nav-links">
+      <a href="../">Benchmark overview</a>
+      <a href="{CATALOG}">Task catalog</a>
+      <a href="{REPOSITORY}/blob/main/eval/README.md">Evaluation guide</a>
+    </div>
   </nav>
-  <header>
-    <h1>Theorem Proving Leaderboard</h1>
-    <p>One scored attempt per model on each of the {task_count} official Lean 4 tasks.</p>
+</header>
+<main>
+  <header class="intro intro--compact">
+    <div class="wrap">
+      <h1>Theorem Proving Leaderboard</h1>
+      <p>One scored attempt per model on each of the {task_count} official Lean 4 tasks.</p>
+    </div>
   </header>
-  <section id="leaderboards" aria-labelledby="overall">
+  <section class="wrap result-section" id="leaderboards" aria-labelledby="overall">
     <h2 id="overall">Overall results</h2>
     <div class="table-scroll" role="region" aria-labelledby="overall" tabindex="0">
       <table class="summary">
@@ -104,7 +112,7 @@ def render():
       </table>
     </div>
   </section>
-  <section id="tasks" aria-labelledby="by-task">
+  <section class="wrap result-section" id="tasks" aria-labelledby="by-task">
     <h2 id="by-task">Results by problem</h2>
     <p class="note">100 points for an independently accepted proof. A completed run without a submission earns 0.</p>
     <div class="table-scroll" role="region" aria-labelledby="by-task" tabindex="0">
@@ -114,11 +122,11 @@ def render():
       </table>
     </div>
   </section>
-  <footer>
-    <a href="{release_url}">Frozen task release {escape(data["task_release"])}</a>
-    <a href="results.json">Task-level data (JSON)</a>
-  </footer>
 </main>
+<footer class="wrap footer">
+  <a href="{release_url}">Frozen task release {escape(data["task_release"])}</a>
+  <a href="results.json">Task-level data (JSON)</a>
+</footer>
 </body>
 </html>
 '''

@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore selected examples from the 15 official Math Gym problems for interactive theorem proving in Lean 4.">
   <title>Theorem Proving · Math Gym</title>
-  <link rel="stylesheet" href="benchmark.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="benchmark.css?v=2">
 </head>
-<body>
+<body class="site">
   <header class="masthead">
     <nav class="wrap nav" aria-label="Benchmark navigation">
       <a class="brand" href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html" aria-label="Math Gym, all benchmarks">Math Gym</a>
@@ -32,25 +33,26 @@
     <section class="wrap examples" id="tasks" aria-labelledby="examples-title">
       <h2 id="examples-title">Selected examples</h2>
 
-      <article class="example" id="chowla-residue-sumsets" aria-labelledby="chowla-title">
+      <article class="example" id="talagrand-discrete-convexity" aria-labelledby="talagrand-title">
         <div class="example-copy">
           <p class="field">Combinatorics</p>
-          <h3 id="chowla-title">Chowla sumset bound</h3>
-          <p>Take A = {0, 1, 2} and B = {0, 1} modulo 8. Adding every pair gives four distinct residues. Chowla’s theorem guarantees at least |A| + |B| − 1 here because the differences ±1 in B are invertible modulo 8.</p>
-          <a class="task-link" href="https://github.com/Project-Formula/math-gym-theorem-proving/tree/main/tasks/public/combinatorics/chowla-residue-sumsets">View the problem <span aria-hidden="true">↗</span></a>
+          <h3 id="talagrand-title">Talagrand’s discrete convexity</h3>
+          <p>On {1, 2, 3}, take the family A = {∅, {1}, {2}}. With independent inclusion probability p = ⅓, A has measure 16/27. Unions of two members can cover any subset of {1, 2}. The Lean theorem asks for a low-cost cover of the exceptions when A has large measure.</p>
+          <a class="task-link" href="https://github.com/Project-Formula/math-gym-theorem-proving/tree/main/tasks/public/combinatorics/talagrand-discrete-convexity">View the problem <span aria-hidden="true">↗</span></a>
         </div>
-        <figure class="visual sumset">
-          <table aria-label="Pairwise sums of A and B modulo 8">
-            <thead>
-              <tr><th scope="col">a + b mod 8</th><th scope="col">b = 0</th><th scope="col">b = 1</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">a = 0</th><td>0</td><td>1</td></tr>
-              <tr><th scope="row">a = 1</th><td>1</td><td>2</td></tr>
-              <tr><th scope="row">a = 2</th><td>2</td><td>3</td></tr>
-            </tbody>
-          </table>
-          <figcaption>Distinct sums <strong>{0, 1, 2, 3}</strong></figcaption>
+        <figure class="visual union-visual">
+          <div class="union-steps" role="img" aria-label="The union of {1} and {2} is {1, 2}, the largest union of two members of A">
+            <div aria-hidden="true">
+              <strong>Two members of A</strong>
+              <span class="set">{1}</span> ∪ <span class="set">{2}</span>
+            </div>
+            <span class="union-operator" aria-hidden="true">=</span>
+            <div aria-hidden="true">
+              <strong>Largest union</strong>
+              <span class="set result">{1, 2}</span>
+            </div>
+          </div>
+          <figcaption>Every exception contains <strong>3</strong>. One certificate, <strong>{3}</strong>, covers them all at cost <strong>1/9</strong> when the density is p² = 1/9.</figcaption>
         </figure>
       </article>
 
