@@ -81,6 +81,7 @@ def render():
 <body>
 <main>
   <nav aria-label="Math Gym">
+    <a href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/">All benchmarks</a>
     <a href="../">Tasks</a>
     <a href="{repo}">GitHub repository</a>
     <a href="{repo}/blob/main/eval/README.md">Evaluation guide</a>
