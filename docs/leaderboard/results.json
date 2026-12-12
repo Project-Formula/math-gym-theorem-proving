@@ -1,0 +1,179 @@
+{
+  "benchmark": "math-gym-15-v1",
+  "task_release": "v1.0.0",
+  "points_per_task": 100,
+  "models": [
+    {
+      "id": "gpt-6.1-sol",
+      "label": "GPT-6.1 Sol"
+    },
+    {
+      "id": "gpt-6-astra",
+      "label": "GPT-6 Astra"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro"
+    }
+  ],
+  "results": [
+    {
+      "task_id": "probability/continuous-markov-process",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "theoretical-computer-science/optimal-pac-sample-complexity",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "no_submission",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "optimization/quadratic-constraint-duality",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "accepted",
+        "kimi-k3.1-pro": "accepted",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "probability/freedman-martingale-tail",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "accepted",
+        "kimi-k3.1-pro": "accepted",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "combinatorics/chowla-residue-sumsets",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "accepted",
+        "kimi-k3.1-pro": "accepted",
+        "deepseek-v4-pro": "accepted"
+      }
+    },
+    {
+      "task_id": "combinatorics/expectation-threshold-equivalence",
+      "outcomes": {
+        "gpt-6.1-sol": "no_submission",
+        "gpt-6-astra": "no_submission",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "combinatorics/talagrand-discrete-convexity",
+      "outcomes": {
+        "gpt-6.1-sol": "no_submission",
+        "gpt-6-astra": "no_submission",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "optimization/asymmetric-phase-barrier",
+      "outcomes": {
+        "gpt-6.1-sol": "no_submission",
+        "gpt-6-astra": "no_submission",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "optimization/exact-frontier",
+      "outcomes": {
+        "gpt-6.1-sol": "no_submission",
+        "gpt-6-astra": "no_submission",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "probability/ltf-low-degree-fourier-weight",
+      "outcomes": {
+        "gpt-6.1-sol": "no_submission",
+        "gpt-6-astra": "no_submission",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "combinatorics/spread-thinning-domination",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "optimization/exact-symmetric-phase",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "optimization/kernel-rearrangement",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "optimization/optimal-tree-classification",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "no_submission",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    },
+    {
+      "task_id": "optimization/sgd-gaussian-lower",
+      "outcomes": {
+        "gpt-6.1-sol": "accepted",
+        "gpt-6-astra": "accepted",
+        "claude-opus-5-5": "accepted",
+        "kimi-k3.1-pro": "no_submission",
+        "deepseek-v4-pro": "no_submission"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Verified model results on the 15 official Math Gym theorem-proving tasks.">
+  <title>Leaderboard · Math Gym Theorem Proving</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Math Gym">
+    <a href="../">Tasks</a>
+    <a href="https://github.com/Project-Formula/math-gym-theorem-proving">GitHub repository</a>
+    <a href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/eval/README.md">Evaluation guide</a>
+  </nav>
+  <header>
+    <h1>Theorem Proving Leaderboard</h1>
+    <p>One scored attempt per model on each of the 15 official Lean 4 tasks.</p>
+  </header>
+  <section id="leaderboards" aria-labelledby="overall">
+    <h2 id="overall">Overall results</h2>
+    <div class="table-scroll" role="region" aria-labelledby="overall" tabindex="0">
+      <table class="summary">
+        <thead><tr><th scope="col">Model version</th><th scope="col">Problems solved</th>
+          <th scope="col">Score</th><th scope="col">Solve rate</th></tr></thead>
+        <tbody>
+<tr><th scope="row">GPT-6.1 Sol</th><td>10/15</td><td>1,000/1,500</td><td>66.7%</td></tr>
+<tr><th scope="row">GPT-6 Astra</th><td>9/15</td><td>900/1,500</td><td>60.0%</td></tr>
+<tr><th scope="row">Claude Opus 5.5</th><td>4/15</td><td>400/1,500</td><td>26.7%</td></tr>
+<tr><th scope="row">Kimi K3.1 Pro</th><td>3/15</td><td>300/1,500</td><td>20.0%</td></tr>
+<tr><th scope="row">DeepSeek V4 Pro</th><td>1/15</td><td>100/1,500</td><td>6.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="tasks" aria-labelledby="by-task">
+    <h2 id="by-task">Results by problem</h2>
+    <p class="note">100 points for an independently accepted proof. A completed run without a submission earns 0.</p>
+    <div class="table-scroll" role="region" aria-labelledby="by-task" tabindex="0">
+      <table class="tasks">
+        <thead><tr><th scope="col">Problem</th><th scope="col">GPT-6.1 Sol</th><th scope="col">GPT-6 Astra</th><th scope="col">Claude Opus 5.5</th><th scope="col">Kimi K3.1 Pro</th><th scope="col">DeepSeek V4 Pro</th></tr></thead>
+<tbody>
+<tr class="field"><th scope="rowgroup" colspan="6">Combinatorics</th></tr>
+<tr><th scope="row"><a href="../#chowla-residue-sumsets">Chowla sumset bound</a></th><td class="accepted">100</td><td class="accepted">100</td><td class="accepted">100</td><td class="accepted">100</td><td class="accepted">100</td></tr>
+<tr><th scope="row"><a href="../#expectation-threshold-equivalence">Integral and fractional expectation thresholds</a></th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#talagrand-discrete-convexity">Talagrand discrete convexity</a></th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#spread-thinning-domination">Stochastic domination after thinning</a></th><td class="accepted">100</td><td class="accepted">100</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody>
+<tbody>
+<tr class="field"><th scope="rowgroup" colspan="6">Optimization</th></tr>
+<tr><th scope="row"><a href="../#quadratic-constraint-duality">Single quadratic constraint duality</a></th><td class="accepted">100</td><td class="accepted">100</td><td class="accepted">100</td><td class="accepted">100</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#asymmetric-phase-barrier">Asymmetric phase barrier</a></th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#exact-frontier">Exact time-uniform SGD rate frontier</a></th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#exact-symmetric-phase">Exact symmetric phase law</a></th><td class="accepted">100</td><td class="accepted">100</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#kernel-rearrangement">Four-point kernel rearrangement</a></th><td class="accepted">100</td><td class="accepted">100</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#optimal-tree-classification">Optimal binary tree classification</a></th><td class="accepted">100</td><td class="accepted">100</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#sgd-gaussian-lower">Gaussian oracle lower bound for SGD</a></th><td class="accepted">100</td><td class="accepted">100</td><td class="accepted">100</td><td>0</td><td>0</td></tr>
+</tbody>
+<tbody>
+<tr class="field"><th scope="rowgroup" colspan="6">Probability</th></tr>
+<tr><th scope="row"><a href="../#continuous-markov-process">Continuous-path Markov kernel</a></th><td class="accepted">100</td><td class="accepted">100</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#freedman-martingale-tail">Freedman martingale tail bound</a></th><td class="accepted">100</td><td class="accepted">100</td><td class="accepted">100</td><td class="accepted">100</td><td>0</td></tr>
+<tr><th scope="row"><a href="../#ltf-low-degree-fourier-weight">Low-degree Fourier weight of threshold functions</a></th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody>
+<tbody>
+<tr class="field"><th scope="rowgroup" colspan="6">Theoretical computer science</th></tr>
+<tr><th scope="row"><a href="../#optimal-pac-sample-complexity">Optimal PAC sample complexity</a></th><td class="accepted">100</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody>
+      </table>
+    </div>
+  </section>
+  <footer>
+    <a href="https://github.com/Project-Formula/math-gym-theorem-proving/releases/tag/v1.0.0">Frozen task release v1.0.0</a>
+    <a href="results.json">Task-level data (JSON)</a>
+  </footer>
+</main>
+</body>
+</html>

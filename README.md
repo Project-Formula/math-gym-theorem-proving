@@ -2,6 +2,8 @@
 
 Math Gym evaluates interactive theorem proving in Lean 4 on **15 research-level and classical problems**. A prover receives the formal goal and its definitions, works with the pinned Mathlib library, and submits a complete proof of the original theorem. An independent verifier checks each submission.
 
+[Leaderboard](https://project-formula.github.io/math-gym-theorem-proving/leaderboard/)
+
 ## The official tasks
 
 The benchmark began with a broader search across source theorems. We shortlisted 40 candidate problems, then selected the 15 below after a second round of assessment and model pilot runs. Each task links to a short background note, the frozen problem statement and Lean target, and the original source and license.
