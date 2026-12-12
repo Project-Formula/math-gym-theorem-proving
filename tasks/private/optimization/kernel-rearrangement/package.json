@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "optimization/kernel-rearrangement",
+  "original_target": "RecursiveRearrangement.full_rearrangement",
+  "expected_target": "Expected.RecursiveRearrangement.full_rearrangement",
+  "public_task_sha256": "578e70559b6b8dfabf3b0ca972761b12ecd25e48f4dfe50c2fd22a07f91ebbf2",
+  "expected_sha256": "29c229bf45c7e058fb22c34407dc0a68dc642da575ea6968d513c03abd86df99",
+  "fixed_statement_body_sha256": "93591d37bdcd0b60e41e295927a79358b9eebcc3b8295afa4e575f192eae0c14",
+  "corpus_project": "dependency-projects/optimization/kernel-rearrangement"
+}

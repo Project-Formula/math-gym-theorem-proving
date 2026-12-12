@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "optimization/exact-frontier",
+  "original_target": "UniformExactFrontier.exact_time_uniform_frontier",
+  "expected_target": "Expected.UniformExactFrontier.exact_time_uniform_frontier",
+  "public_task_sha256": "41b66fb87f8a31d2a6992c274d7d8f7374db25649a04cc6bff508ce0400b525f",
+  "expected_sha256": "8c430379387401c0f21266f66e1f377ba46f88b582afce2859b69ff7bffa6a3d",
+  "fixed_statement_body_sha256": "58276eae99559ffae3bf9e0d9ad8de0c3b47413cd132f76ed30b943bb314c537",
+  "corpus_project": "dependency-projects/optimization/exact-frontier"
+}

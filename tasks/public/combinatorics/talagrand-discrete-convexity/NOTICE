@@ -1,0 +1,13 @@
+Talagrand discrete convexity: public mathematical definitions and task
+
+Mathematical source: Dongming Merrick Hua, Antoine Song and Stefan Tudose,
+On Talagrand's Convexity Conjecture, arXiv:2605.10908v1, Corollary1.3, p.3.
+https://arxiv.org/abs/2605.10908v1
+The original paper is under the arXiv non-exclusive distribution license;
+its PDF is not redistributed as part of this code package.
+
+The finite-family public definitions adapt OpenAI's Apache-2.0 code, fixed
+https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae
+lean/OAI/Combinatorics/DiscreteConvexity/Model.lean. Definitions were selected
+and the goal was adapted to the complete main corollary above. Maintainer
+reference proofs retain their complete source attribution separately.

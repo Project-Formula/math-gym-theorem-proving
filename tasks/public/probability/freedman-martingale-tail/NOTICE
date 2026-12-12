@@ -1,0 +1,13 @@
+Lean mathematical theorem task
+
+Redistributed source portions retain the accompanying LICENSE and any LICENSES notices.
+Copyright and author notices embedded in the source have been retained.
+Contributors: @Nickrobbins95, @mikedeng1
+Fixed source snapshot: d3d1fcad3a7f0255a72624ead16e6fd2ded03030
+Statement author: @mikedeng1
+Original statement: https://prove2.me/theorems/1653a750-550a-4bdb-9921-acdd370ec5e0
+Mathematical source: D. A. Freedman, Annals of Probability 3(1), 1975, pp. 100–118; Theorem (4.1), p. 107; condition (3.4), p. 106.
+
+Modifications: selected public definitions consolidated into Foundation.lean;
+the fixed statement placed in Task.lean; descriptive comments removed.
+The complete reference proof is maintained separately.

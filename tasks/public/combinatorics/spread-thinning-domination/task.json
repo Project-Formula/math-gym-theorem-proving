@@ -1,0 +1,25 @@
+{
+  "schema": "lean-core-task/v1",
+  "task_type": "theorem-proving",
+  "id": "combinatorics/spread-thinning-domination",
+  "title": "稀疏分布经独立稀释后的随机支配",
+  "domain": "combinatorics",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.domination_after_thinning",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "9fef359e8e8aff95dda2ec742c64d9636a17cca966cf081e578fe7146b98d526",
+    "Task.lean": "c082fdf995cfd619b247a78961da67d800ce0dfd4a2844739661c99b1ac51f95",
+    "PROBLEM.md": "4d549064b8030b11a42e02faeaf38ca60fd4c53862388ddc6963665a5312b6c1",
+    "LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+    "NOTICE": "f11cd82d1162c62dfeaa716712b040f468c4978baa0382f0fcadfd20a8b53bd9",
+    "lean-toolchain": "a0ada3782cd088719516bbfdf37b9e7032230e211bf424b85d952ee650c51091",
+    "lake-manifest.json": "096e9c5fda1db8cad9f0867b5ff2c0b3f8994b3c3386cae579208430b0c16c94",
+    "lakefile.toml": "afd2824b07e1dede8331c8b2b572eb62f28b3b3f9476666c328bf2be2e993b68"
+  }
+}

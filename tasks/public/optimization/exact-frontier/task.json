@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "optimization/exact-frontier",
+  "title": "随机梯度下降末次迭代的时间一致收敛边界",
+  "domain": "optimization",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.UniformExactFrontier.exact_time_uniform_frontier",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "9807d471032cecccbd2a4e710d0aeba5fcd892486f9ac47c803f79a98afb56e0",
+    "Task.lean": "0d73c0ed37f2d63532259e21c636cb0b277b16abad9e8ea006dcec9bef80672b",
+    "PROBLEM.md": "69367542989ced4da68cbcd280529cab83bc375fe2481d1d4414112867344c7c",
+    "LICENSE": "0a621cbfa71196297f9f43a9a2e492c1801eea794d7e827b0ab85f679a05034a",
+    "NOTICE": "7ad9a7c4c940e322ac00403a15d41af2ebb0b0b349193f4ae20ab52dd174ccfa",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "7da1b7fed7fbf47b54357652a2f5eeb414d1eb95e90ccf4cb13b6f2154910a60",
+    "lakefile.toml": "12d3a79727e5d6639ba8318bddb50bb0eae20240be003757a8cbe2b02f8c66ae"
+  }
+}

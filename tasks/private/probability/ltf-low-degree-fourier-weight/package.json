@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "probability/ltf-low-degree-fourier-weight",
+  "original_target": "LTFLowDegreeFourier.low_degree_fourier_weight_bound",
+  "expected_target": "Expected.low_degree_fourier_weight_bound",
+  "public_task_sha256": "dc18c5b0eec2d2672a93f4b196d7ebc1c932b48dd6695292a056bab99009e871",
+  "expected_sha256": "2f9a9573ffa82e418aedcc299720d8175e8060459f29099cf70216e14b1324d9",
+  "fixed_statement_body_sha256": "c124b9d516f0ee211f7393936c56d3135e96d065df7ae8f808775e0ac21fe0e4",
+  "corpus_project": "dependency-projects/probability/ltf-low-degree-fourier-weight"
+}

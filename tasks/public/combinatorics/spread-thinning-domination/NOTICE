@@ -1,0 +1,14 @@
+Independent thinning and stochastic domination
+
+Mathematical statement: Xuan Fang and Tianyu Wang,
+A Note on a Result of Chen Li: the Thinning Problem via the Kernel Method,
+arXiv:2609.18458v2, Theorem 1.2 and the increasing-event formulation (1.2).
+https://arxiv.org/abs/2609.18458v2
+
+The public finite-cube definitions and task packaging are project-authored
+original Lean code under the accompanying Apache-2.0 license. The paper's
+original PDF/TeX are not redistributed; their arXiv non-exclusive distribution
+license is not represented as a code license.
+
+The maintainer reference source retains its own exact code attribution in
+its source comments and the corpus NOTICE/source-origin map.

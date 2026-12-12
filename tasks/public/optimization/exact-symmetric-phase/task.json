@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "optimization/exact-symmetric-phase",
+  "title": "对称递推的精确周期律与全部聚点",
+  "domain": "optimization",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.ExactSymmetricPhase.phase_and_cluster_interval",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "ff8af029f8d09663c7a64c4a6c75611f21c785411946f48d2a1119ca27deffce",
+    "Task.lean": "1353a55f3367dc8a053b63b2dd303a975d8f750fe23ea8b68d7e1e54f768d4a2",
+    "PROBLEM.md": "1fd023624bd1d9d2ca4911fb392956c486e8164c181d5e79eb7be14a7480e897",
+    "LICENSE": "0a621cbfa71196297f9f43a9a2e492c1801eea794d7e827b0ab85f679a05034a",
+    "NOTICE": "12ccc3666c34b947dae434f0adddc6ac0670202e8125e8e8e777b58ed53c271d",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "62eec9f2236582136af46d12513c972475cbb4ae7c32c947a9ab5a38bf1f7f9c",
+    "lakefile.toml": "896c6599951df5c57e85eb43c5ff05e475a8aefc742d6aea14aef352488eaa90"
+  }
+}

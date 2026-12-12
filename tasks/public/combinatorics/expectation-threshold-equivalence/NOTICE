@@ -1,0 +1,16 @@
+Constant rounding of fractional containment covers
+
+Mathematical exposition: Xuan Fang, AI's Proof of the Equivalence between
+Integral and Fractional Expectation Thresholds, dated 18 October 2026,
+Theorem 1.1, page 2.
+
+Original mathematical proof and finite-cover definitions: OpenAI/math,
+Integral and fractional expectation thresholds are equivalent, fixed commit
+4eaee87548250b2682affda7d05d947c05554bae, under Apache-2.0.
+https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae
+
+The public finite-cover definitions are adapted from that fixed source.
+The unrestricted-weight definitions and task packaging are project-authored
+additions under the same Apache-2.0 license. The original PDFs are not
+redistributed. Their distribution permissions are not represented as a code
+license. Maintainer-reference source attribution is retained separately.

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+tasks/public/** -text
+tasks/private/** -text

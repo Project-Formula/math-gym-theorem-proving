@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "optimization/asymmetric-phase-barrier",
+  "title": "有序 Bellman 递推的周期极限与严格支撑间隙",
+  "domain": "optimization",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.AsymmetricPhaseBarrier.strict_phase_separation",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "cb937d41a6477b29a8ddfb432ed590f7d58547d444a0aae5cb1297f97ecc3dec",
+    "Task.lean": "14d4aecc8985612653493aa9509337674b1c4d85a926df6ee30097a4a0a6b8f6",
+    "PROBLEM.md": "a2193203b389425a22174c3575c370d9d6ffd0c49acc469ad1299ae0dcd423ae",
+    "LICENSE": "0a621cbfa71196297f9f43a9a2e492c1801eea794d7e827b0ab85f679a05034a",
+    "NOTICE": "9c4861ebe9cc1f7cfb0084f397f49112fdaf7bc92ac4ede2cdaba2f128158db9",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "8499e6aa675bd2e0ba4d5353517c76a0c37fc9e3609b1cfc42fd632323a1e869",
+    "lakefile.toml": "4568341be54333c55d712b58608cd42e050401a3a8236d97b2792d06272d625f"
+  }
+}

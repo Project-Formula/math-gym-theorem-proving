@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "optimization/optimal-tree-classification",
+  "original_target": "OptimalCompositionTrees.classify_optimal_trees",
+  "expected_target": "Expected.OptimalCompositionTrees.classify_optimal_trees",
+  "public_task_sha256": "5e8e3cc611afb509757d85ae57807f6dd253f0def43987fdbe5eef320551d0ca",
+  "expected_sha256": "efd0644e394a39c0a6e5ff9825c5feb25af221c339e082ec794854df98e75461",
+  "fixed_statement_body_sha256": "e2d028e2551eb4bf26ea28737a8f06323dbb327a1e3c0de9f1c497acdb2bab3e",
+  "corpus_project": "dependency-projects/optimization/optimal-tree-classification"
+}

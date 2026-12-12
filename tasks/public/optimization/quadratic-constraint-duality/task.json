@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "optimization/quadratic-constraint-duality",
+  "title": "单二次约束的下界与 PSD 对偶证书",
+  "domain": "optimization",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.ConvexOptimization.single_constraint_quadratic_strong_duality",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "bcc2625cd96df8d3bd9312d7ce70124a58632f201908b5877eb4514b89c87a79",
+    "Task.lean": "af6d0b4df4e2c05a0a7c289b8c19418949299668529b7d56d4a4a0662b9b964e",
+    "PROBLEM.md": "8db00b222ada8676c3029f212d7c691c82945e49ab1f8471c0552ccf47503134",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "0ea0158fb88251aaa9eeaf286c8f37661be48be81a90bed583dc28320d2411f3",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "30d1a7d36236db45555a3ddd80c2f20640e27765e5e2f8fd04fb65295164ff11",
+    "lakefile.toml": "ea68859c65aba926efc014985aa0c60d9d3acf9ad3e912d02d673ff3b6a43ab7"
+  }
+}

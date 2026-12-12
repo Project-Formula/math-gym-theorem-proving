@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "theoretical-computer-science/optimal-pac-sample-complexity",
+  "original_target": "OptimalPAC.SampleComplexity.sampleComplexity_le",
+  "expected_target": "Expected.OptimalPAC.SampleComplexity.sampleComplexity_le",
+  "public_task_sha256": "65c7361bacacd2f7d905e74c951b0b10b41059e7986f8b752750993aa805d709",
+  "expected_sha256": "9565984e809bf0849ae3b7f1e5b1f6c22f070fc6fc3615597123446ba9ac16eb",
+  "fixed_statement_body_sha256": "f4e9b89e18fc5bfc2e23402166eceb21e6b71208f9e308dd56b5d71ef5416b31",
+  "corpus_project": "dependency-projects/theoretical-computer-science/optimal-pac-sample-complexity"
+}

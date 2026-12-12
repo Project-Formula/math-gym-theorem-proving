@@ -1,0 +1,25 @@
+{
+  "schema": "lean-core-task/v1",
+  "task_type": "theorem-proving",
+  "id": "combinatorics/expectation-threshold-equivalence",
+  "title": "整数与分数期望阈值的常数比较",
+  "domain": "combinatorics",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.constant_rounding",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "4e8b6cc2fa15f051119ff71656973dde3d3104f0997fc2eed2c59805e2a66a94",
+    "Task.lean": "bacc352c661ea70db57fb26e671c1da775f9addd87106f95e8f7505ca8edc23a",
+    "PROBLEM.md": "684beb496219c247c2601210ef83112c761135086610a983a62b72c4f8d24bf9",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "90cae3ebd5a9e8e7ba92e9eb4d8c40f8563fb1f1e6e88993fe0736a97aae673a",
+    "lean-toolchain": "a0ada3782cd088719516bbfdf37b9e7032230e211bf424b85d952ee650c51091",
+    "lake-manifest.json": "89fe7d22e4d65f9eef502d9f42c293506f3c2f43f396efc19ce679ddd04e6a2e",
+    "lakefile.toml": "25abd50b3db1e6e42c3dff5dc4b46383b720887346780c1aa84e505f304a05f2"
+  }
+}

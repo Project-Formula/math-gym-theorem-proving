@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "theoretical-computer-science/optimal-pac-sample-complexity",
+  "title": "带显式可测性条件的最优阶 PAC 样本复杂度",
+  "domain": "theoretical-computer-science",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.OptimalPAC.SampleComplexity.sampleComplexity_le",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "fcd6ffcce65749dece779c5b98402a9ac124142fce368acb0fe67fe4336a706c",
+    "Task.lean": "123a22b1dd39a65f87fa38d312c9f1611aa52cd2d27e60a8721f7544b998fe0e",
+    "PROBLEM.md": "ec1abe04d05ca3252fe5aa940083b8ecaffca54f9436f52693b31bb492a95549",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "f29da450adfdff864ba4d2eaaf0b824486e3e71dda22252ae0fbea484ca3fc9d",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "401a98ba6fbf57da89ce818e0a75f4e39bc44814b0fd269a337c567ebbe177a7",
+    "lakefile.toml": "3794068a392ef7259f207444b9b7b5c7b9e3a643e94664b2e5bde2e49bda4fb4"
+  }
+}

@@ -1,0 +1,13 @@
+Lean mathematical theorem task
+
+Redistributed source portions retain the accompanying LICENSE and any LICENSES notices.
+Copyright and author notices embedded in the source have been retained.
+Contributors: @WillR
+Fixed source snapshot: d3d1fcad3a7f0255a72624ead16e6fd2ded03030
+Statement author: @WillR
+Original statement: https://prove2.me/theorems/be2924d0-0635-49bd-b36d-f2e4a77529fd
+Mathematical source: Scott Armstrong, MarkovProcess/Main.lean; existsUnique_continuousProcess_of_hasKolmogorovMoments, lines 384–398 at fixed commit.
+
+Modifications: selected public definitions consolidated into Foundation.lean;
+the fixed statement placed in Task.lean; descriptive comments removed.
+The complete reference proof is maintained separately.

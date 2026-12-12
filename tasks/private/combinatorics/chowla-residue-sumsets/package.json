@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "combinatorics/chowla-residue-sumsets",
+  "original_target": "Chowla.chowla",
+  "expected_target": "Expected.Chowla.chowla",
+  "public_task_sha256": "10e63d413d385cf5c532ba5f9a7ac57a5c0385114b935452885a136d2a1846e7",
+  "expected_sha256": "79b45b5bc2d4f8bb8b7fc30b81bcedc22b73f2b18de7d5f14e6550db98ad3ca6",
+  "fixed_statement_body_sha256": "b77143776336e328ae0b6642fa98eaa45cbeb40b39f45c97da1d4dfbb2aa3e76",
+  "corpus_project": "dependency-projects/combinatorics/chowla-residue-sumsets"
+}

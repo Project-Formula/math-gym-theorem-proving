@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "probability/continuous-markov-process",
+  "original_target": "MarkovProcess.SubMarkovKernelSemigroup.IsFellerKernelSemigroup.existsUnique_continuousProcess_of_hasKolmogorovMoments_SourceExactV3",
+  "expected_target": "Expected.MarkovProcess.SubMarkovKernelSemigroup.IsFellerKernelSemigroup.existsUnique_continuousProcess_of_hasKolmogorovMoments_SourceExactV3",
+  "public_task_sha256": "161702d88b45a8c41678847afd12d0fa22b14f4889f1d76ae0149673a7491f2f",
+  "expected_sha256": "d2c2e08f2058ea67b0cac87d4342cb5446f516707a0d686480e3edb5e2f4adbb",
+  "fixed_statement_body_sha256": "96668aff89944c862d32dfb0cf1f512b8cde8b24111c5530d6c27e5120fbebe3",
+  "corpus_project": "dependency-projects/probability/continuous-markov-process"
+}

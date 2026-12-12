@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "optimization/sgd-gaussian-lower",
+  "original_target": "SgdGaussianLower.gaussian_oracle_lower",
+  "expected_target": "Expected.SgdGaussianLower.gaussian_oracle_lower",
+  "public_task_sha256": "556d586feee2d93a82b7f804019426eccead52e88f8e9c7fc9f53f47f08d27f3",
+  "expected_sha256": "5d34f5d7e038259a53dff2a596194c83b87538b94572586b10a000e054f47398",
+  "fixed_statement_body_sha256": "3ac1b65ef35904eed4a4743ab1824336f697745124a32003b1e0bfa0011de4ab",
+  "corpus_project": "dependency-projects/optimization/sgd-gaussian-lower"
+}

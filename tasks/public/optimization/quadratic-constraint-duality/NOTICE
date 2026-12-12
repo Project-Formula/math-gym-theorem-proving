@@ -1,0 +1,13 @@
+Lean mathematical theorem task
+
+Redistributed source portions retain the accompanying LICENSE and any LICENSES notices.
+Copyright and author notices embedded in the source have been retained.
+Contributors: @Shuze Chen
+Fixed source snapshot: d3d1fcad3a7f0255a72624ead16e6fd2ded03030
+Statement author: @Shuze Chen
+Original statement: https://prove2.me/theorems/ed8f1523-88dc-41b2-a551-8fe4df3c364b
+Mathematical source: Boyd & Vandenberghe 2004, Convex Optimization, Cambridge University Press (seventh printing with corrections, 2009), https://web.stanford.edu/~boyd/cvxbook/, pp. 653-654, 658, §B.1 eq. (B.1)-(B.2) (strong duality for one quadratic function constrained by another), proof in §B.4. Formalized with the printed factor-of-2 slips in eq. (B.5) corrected. Note the book derives this result FROM the S-procedure, so it is a corollary of this mission's goal
+
+Modifications: selected public definitions consolidated into Foundation.lean;
+the fixed statement placed in Task.lean; descriptive comments removed.
+The complete reference proof is maintained separately.

@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "optimization/sgd-gaussian-lower",
+  "title": "高斯梯度观测下的全时域优化下界",
+  "domain": "optimization",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.SgdGaussianLower.gaussian_oracle_lower",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "0c3f80a94cdff8216a1fad596f39e45bd6afa703906f366b6e217de824471e88",
+    "Task.lean": "5b9a3fb4ba1a537cde6e24cb1aa45e9ef9650fbf7bb956a62bd94e5a7bf3eb63",
+    "PROBLEM.md": "8061893b98869b009b8ec70f0a8bc7eb81f374a66fa22f3e26bad17b1d31e14f",
+    "LICENSE": "0a621cbfa71196297f9f43a9a2e492c1801eea794d7e827b0ab85f679a05034a",
+    "NOTICE": "af4b2644b2856fab48660a1e570f7cc950c6fd4836453a1211b1e4bd43caf39a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "207be279716d5a4c3020d62dd7d2daa955f90ebe5d5eab692083e542148551ed",
+    "lakefile.toml": "56b6865dd85694620b8c96f0f6efd3b92bf415c1d7b9b0c5667ccba40038da16"
+  }
+}

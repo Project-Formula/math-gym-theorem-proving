@@ -1,0 +1,111 @@
+{
+  "schema": "math-gym-benchmark/v1",
+  "id": "math-gym-15-v1",
+  "tasks": [
+    {
+      "id": "probability/continuous-markov-process",
+      "title": "Continuous-path Markov kernel",
+      "public": "tasks/public/probability/continuous-markov-process",
+      "private": "tasks/private/probability/continuous-markov-process",
+      "task_sha256": "161702d88b45a8c41678847afd12d0fa22b14f4889f1d76ae0149673a7491f2f"
+    },
+    {
+      "id": "theoretical-computer-science/optimal-pac-sample-complexity",
+      "title": "Optimal PAC sample complexity",
+      "public": "tasks/public/theoretical-computer-science/optimal-pac-sample-complexity",
+      "private": "tasks/private/theoretical-computer-science/optimal-pac-sample-complexity",
+      "task_sha256": "65c7361bacacd2f7d905e74c951b0b10b41059e7986f8b752750993aa805d709"
+    },
+    {
+      "id": "optimization/quadratic-constraint-duality",
+      "title": "Single quadratic constraint duality",
+      "public": "tasks/public/optimization/quadratic-constraint-duality",
+      "private": "tasks/private/optimization/quadratic-constraint-duality",
+      "task_sha256": "b451433f2b3145095437e7f01d57542fcfd601e03934a140947435446cdb81d6"
+    },
+    {
+      "id": "probability/freedman-martingale-tail",
+      "title": "Freedman martingale tail bound",
+      "public": "tasks/public/probability/freedman-martingale-tail",
+      "private": "tasks/private/probability/freedman-martingale-tail",
+      "task_sha256": "283618b16343015e153fa54b43fe0e9ac6d6659fec94bea2d151192789766fe0"
+    },
+    {
+      "id": "combinatorics/chowla-residue-sumsets",
+      "title": "Chowla sumset bound",
+      "public": "tasks/public/combinatorics/chowla-residue-sumsets",
+      "private": "tasks/private/combinatorics/chowla-residue-sumsets",
+      "task_sha256": "10e63d413d385cf5c532ba5f9a7ac57a5c0385114b935452885a136d2a1846e7"
+    },
+    {
+      "id": "combinatorics/expectation-threshold-equivalence",
+      "title": "Integral and fractional expectation thresholds",
+      "public": "tasks/public/combinatorics/expectation-threshold-equivalence",
+      "private": "tasks/private/combinatorics/expectation-threshold-equivalence",
+      "task_sha256": "2bf0ddbc37f5df797879b73a87a87e0b3fcd7fb08f179aacddf6dcbb9dcf1e6c"
+    },
+    {
+      "id": "combinatorics/talagrand-discrete-convexity",
+      "title": "Talagrand discrete convexity",
+      "public": "tasks/public/combinatorics/talagrand-discrete-convexity",
+      "private": "tasks/private/combinatorics/talagrand-discrete-convexity",
+      "task_sha256": "a88a541dfda55c6f42d98686b437d422a158e7d5ba6aff78b2f52272426aa802"
+    },
+    {
+      "id": "optimization/asymmetric-phase-barrier",
+      "title": "Asymmetric phase barrier",
+      "public": "tasks/public/optimization/asymmetric-phase-barrier",
+      "private": "tasks/private/optimization/asymmetric-phase-barrier",
+      "task_sha256": "a48b5d1162ad2bb93387471304dcf00e34722c2b84d78f796fa47eeaa7009dbe"
+    },
+    {
+      "id": "optimization/exact-frontier",
+      "title": "Exact time-uniform SGD rate frontier",
+      "public": "tasks/public/optimization/exact-frontier",
+      "private": "tasks/private/optimization/exact-frontier",
+      "task_sha256": "41b66fb87f8a31d2a6992c274d7d8f7374db25649a04cc6bff508ce0400b525f"
+    },
+    {
+      "id": "probability/ltf-low-degree-fourier-weight",
+      "title": "Low-degree Fourier weight of threshold functions",
+      "public": "tasks/public/probability/ltf-low-degree-fourier-weight",
+      "private": "tasks/private/probability/ltf-low-degree-fourier-weight",
+      "task_sha256": "dc18c5b0eec2d2672a93f4b196d7ebc1c932b48dd6695292a056bab99009e871"
+    },
+    {
+      "id": "combinatorics/spread-thinning-domination",
+      "title": "Stochastic domination after thinning",
+      "public": "tasks/public/combinatorics/spread-thinning-domination",
+      "private": "tasks/private/combinatorics/spread-thinning-domination",
+      "task_sha256": "c00dcd163ea950a146b7838191231c1c8c2174c77b726af9c2e3926320602d4c"
+    },
+    {
+      "id": "optimization/exact-symmetric-phase",
+      "title": "Exact symmetric phase law",
+      "public": "tasks/public/optimization/exact-symmetric-phase",
+      "private": "tasks/private/optimization/exact-symmetric-phase",
+      "task_sha256": "811d29943a477b6b139d3922a7820aca2eedcfcb719befcd5f2db3e4f4424b1b"
+    },
+    {
+      "id": "optimization/kernel-rearrangement",
+      "title": "Four-point kernel rearrangement",
+      "public": "tasks/public/optimization/kernel-rearrangement",
+      "private": "tasks/private/optimization/kernel-rearrangement",
+      "task_sha256": "578e70559b6b8dfabf3b0ca972761b12ecd25e48f4dfe50c2fd22a07f91ebbf2"
+    },
+    {
+      "id": "optimization/optimal-tree-classification",
+      "title": "Optimal binary tree classification",
+      "public": "tasks/public/optimization/optimal-tree-classification",
+      "private": "tasks/private/optimization/optimal-tree-classification",
+      "task_sha256": "5e8e3cc611afb509757d85ae57807f6dd253f0def43987fdbe5eef320551d0ca"
+    },
+    {
+      "id": "optimization/sgd-gaussian-lower",
+      "title": "Gaussian oracle lower bound for SGD",
+      "public": "tasks/public/optimization/sgd-gaussian-lower",
+      "private": "tasks/private/optimization/sgd-gaussian-lower",
+      "task_sha256": "556d586feee2d93a82b7f804019426eccead52e88f8e9c7fc9f53f47f08d27f3"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "optimization/quadratic-constraint-duality",
+  "original_target": "ConvexOptimization.single_constraint_quadratic_strong_duality",
+  "expected_target": "Expected.ConvexOptimization.single_constraint_quadratic_strong_duality",
+  "public_task_sha256": "b451433f2b3145095437e7f01d57542fcfd601e03934a140947435446cdb81d6",
+  "expected_sha256": "9e813f252613b1722357d29827fcabf0fbcdb5ba2cafe7bb79605b38cde16983",
+  "fixed_statement_body_sha256": "d1f3253525276822519a1503b73230ebf3a1e99d07c159cd4c81cd5418496e1e",
+  "corpus_project": "dependency-projects/optimization/quadratic-constraint-duality"
+}

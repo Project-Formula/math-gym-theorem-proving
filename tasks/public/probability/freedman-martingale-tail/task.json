@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "probability/freedman-martingale-tail",
+  "title": "Freedman 鞅尾界",
+  "domain": "probability",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.FreedmanTail.theorem_4_1_freedman_inequality",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "fcb339de58358bb6fef76201e4f21f9bfe936d4a4b9e2b1001e089d8549f9605",
+    "Task.lean": "e82cfde3d316e2cc9ea967cf6ea5d978f2d6cddd29eb63c74a1eac2f2d5b410c",
+    "PROBLEM.md": "f553e46aa581c3e4250606008ddc4de9e48149f0317d8f489f5061c401dbdae9",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "8b6eefab0ffd5b38572b49c1249050b8bdd79a9c79f1cd2c7788bd6a5fd0d3d6",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "7632c9ac6a14508517ae874fb7f6075ff7253b0523d63abf3b09a78bd7fe9e2c",
+    "lakefile.toml": "09b2b64afe1425c4acf8fb2191663592f6af67f2cc30fc0dc10a8426c12f3ce6"
+  }
+}

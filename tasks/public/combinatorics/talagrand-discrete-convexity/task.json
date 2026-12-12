@@ -1,0 +1,25 @@
+{
+  "schema": "lean-core-task/v1",
+  "task_type": "theorem-proving",
+  "id": "combinatorics/talagrand-discrete-convexity",
+  "title": "Talagrand 离散凸性主结论",
+  "domain": "combinatorics",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.corollary_1_3",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "a810cc253c26b48e624ee4a3b507c3d524e82c76c1950ee663f8b383de39aad9",
+    "Task.lean": "7e2a872064e254e53249ef83a2722130170cfa21e041379485358ef8deb8adc4",
+    "PROBLEM.md": "5c2344507b8f6f2a21bfc2681cb0eeaf9bd118eb5f48109ede3a8e2f157e7c41",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "720b7da1208ed8014bdaa303e0f67a80c1a17ed07ec22601614417110e4ad308",
+    "lean-toolchain": "a0ada3782cd088719516bbfdf37b9e7032230e211bf424b85d952ee650c51091",
+    "lake-manifest.json": "d54ff0fdff77a663c3f4b0beba29dc16204710636aa768d3b231d557a656161d",
+    "lakefile.toml": "b2d4c7d5c477dd65553f1208a93457e43227e20938bb6444945cc6395a38077c"
+  }
+}

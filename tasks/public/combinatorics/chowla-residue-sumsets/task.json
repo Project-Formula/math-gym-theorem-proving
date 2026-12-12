@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "combinatorics/chowla-residue-sumsets",
+  "title": "Chowla 单位差和集增长（受限版本）",
+  "domain": "combinatorics",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.Chowla.chowla",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "07b1de86e09cf5f904ba7ddf4eb4e67d0d7286f8770f2354e0f735c0e128e103",
+    "Task.lean": "7da9ac1248d26d47e56ebca3d974c28b12cfbbbb5b5bfdc103f66e6f6080cf97",
+    "PROBLEM.md": "0e0f685204bf246bee91fee9cb06d391ec0fddd259843b00c3528bcd6cbec35b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "349bc1d6a14636ae5ed1244fb04133c2974f3dded43491f455dfd9649b8993d4",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "565e2546f03696aeaf6b2d24bd7aa6f8bc675a84544ce99c0f8d98c663d1ecf5",
+    "lakefile.toml": "ea7575de2c27d558e3d5819eba0f0ebb11620a1efd797876d1287382e49ba74a"
+  }
+}

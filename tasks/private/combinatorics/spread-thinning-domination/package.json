@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "combinatorics/spread-thinning-domination",
+  "original_target": "SpreadThinning.domination_after_thinning",
+  "expected_target": "Expected.domination_after_thinning",
+  "public_task_sha256": "c00dcd163ea950a146b7838191231c1c8c2174c77b726af9c2e3926320602d4c",
+  "expected_sha256": "1f6efbbce4e46bfc3cc2dedd2677c04159de2d93da8e0a7f23aa36e950491046",
+  "fixed_statement_body_sha256": "509f8e78315ec6c36eee94647b385faf54097a6e2334a6e4355bf91ef3ca758c",
+  "corpus_project": "dependency-projects/combinatorics/spread-thinning-domination"
+}

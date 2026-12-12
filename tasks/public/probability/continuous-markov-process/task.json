@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "probability/continuous-markov-process",
+  "title": "连续路径 Markov 核的存在唯一性",
+  "domain": "probability",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.MarkovProcess.SubMarkovKernelSemigroup.IsFellerKernelSemigroup.existsUnique_continuousProcess_of_hasKolmogorovMoments_SourceExactV3",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "774af9c8c41fec53e48f99a4e224477ea9682127586bdcfeff2a01503d88cf52",
+    "Task.lean": "9d76f1216f329c53f932ef5fd541c35a5b13382f7deaf533978d4d2b74b2f7be",
+    "PROBLEM.md": "6875a6ce050f802c471243c67656f9804389d97be46e6169d9dc75809407578e",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "8e32eb7d4b2fdc5110d70580bf0a33035af86f718b80a8eb248f88544a9c3ab8",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "3d6fc6d7cce6d780830157329daf664fc2a960306ff6f73642f934e204361671",
+    "lakefile.toml": "0b457677d9f97cc3d208d9724ec8e92f002ac0c69d02db0938eae954ac615d3b"
+  }
+}

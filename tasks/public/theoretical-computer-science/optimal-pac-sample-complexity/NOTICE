@@ -1,0 +1,13 @@
+Lean mathematical theorem task
+
+Redistributed source portions retain the accompanying LICENSE and any LICENSES notices.
+Copyright and author notices embedded in the source have been retained.
+Contributors: @Nickrobbins95, @mikedeng1, @naimengye
+Fixed source snapshot: d3d1fcad3a7f0255a72624ead16e6fd2ded03030
+Statement author: @mikedeng1
+Original statement: https://prove2.me/theorems/1b0af15c-c3a7-4446-a41e-d7c037caa0a5
+Mathematical source: Hanneke, The Optimal Sample Complexity of PAC Learning, arXiv:1507.00473v4, p. 7, Theorem 2; explicit form p. 11, last display of the proof (c = 1800, p. 8); Definition 1, p. 2
+
+Modifications: selected public definitions consolidated into Foundation.lean;
+the fixed statement placed in Task.lean; descriptive comments removed.
+The complete reference proof is maintained separately.

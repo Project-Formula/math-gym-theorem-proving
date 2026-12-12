@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "optimization/exact-symmetric-phase",
+  "original_target": "ExactSymmetricPhase.phase_and_cluster_interval",
+  "expected_target": "Expected.ExactSymmetricPhase.phase_and_cluster_interval",
+  "public_task_sha256": "811d29943a477b6b139d3922a7820aca2eedcfcb719befcd5f2db3e4f4424b1b",
+  "expected_sha256": "ef7f501e377fb788cfd9a983a5123ea79b3c035c91832a8c837e65eb8e7adbf3",
+  "fixed_statement_body_sha256": "dccacad6668a293ff4d945666b8aa41e9c368e1cf45855ab2f0d5d2d1fead4db",
+  "corpus_project": "dependency-projects/optimization/exact-symmetric-phase"
+}

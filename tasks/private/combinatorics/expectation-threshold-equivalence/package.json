@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "combinatorics/expectation-threshold-equivalence",
+  "original_target": "OAI.TalagrandThreshold.constant_rounding",
+  "expected_target": "Expected.constant_rounding",
+  "public_task_sha256": "2bf0ddbc37f5df797879b73a87a87e0b3fcd7fb08f179aacddf6dcbb9dcf1e6c",
+  "expected_sha256": "ea66bee6fe95827265a4468c30a2c2fa664677f53b8748300ccfa1d2693f19a7",
+  "fixed_statement_body_sha256": "412849c99d2a963506ab290bd61d846dd54e7cc6697e5af05b640153c3b37227",
+  "corpus_project": "dependency-projects/combinatorics/expectation-threshold-equivalence"
+}

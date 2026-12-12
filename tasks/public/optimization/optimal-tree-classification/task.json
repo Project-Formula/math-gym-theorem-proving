@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "optimization/optimal-tree-classification",
+  "title": "判定所有最优有序合成树",
+  "domain": "optimization",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.OptimalCompositionTrees.classify_optimal_trees",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "048b16f20e291fc170ff5d7c75d4bdbf0e6aed2dea6c35594d48e5c34980bc2e",
+    "Task.lean": "56e3872dc3054b6c053f775719c450c48e65193d50b42f8ad81e293c6083e043",
+    "PROBLEM.md": "f7dcb49e97aad7830be6f426966e415dc6b77cf3a44a3dd9ba7f12b30274ec22",
+    "LICENSE": "0a621cbfa71196297f9f43a9a2e492c1801eea794d7e827b0ab85f679a05034a",
+    "NOTICE": "085942954913ae9ed04889ecdeb385006de5d59a8a14e9afe40c9d895feca802",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "6ceec983b7385771e3aff0159983312b8df2ef35af039044e985f8d5fae8c174",
+    "lakefile.toml": "ec25408bee147af7ae037f41e9337ea90c6c166e8d590d25aac692c9c722ba3c"
+  }
+}

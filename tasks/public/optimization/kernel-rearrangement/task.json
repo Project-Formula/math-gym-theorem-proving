@@ -1,0 +1,24 @@
+{
+  "schema": "lean-core-task/v1",
+  "id": "optimization/kernel-rearrangement",
+  "title": "四点重排的完整等号判据",
+  "domain": "optimization",
+  "score": {
+    "pass": 100,
+    "fail": 0
+  },
+  "target": "Task.RecursiveRearrangement.full_rearrangement",
+  "submission": "Task.lean",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files_sha256": {
+    "Foundation.lean": "2456d232ca194bbf03d01478b41f0a833250cc8204913408a83829b496fe7ce9",
+    "Task.lean": "5659dc0483e6a1b7dba17f1dc7744b4d4f72a2554fbfc15bdd1b7c22ef8a4bfc",
+    "PROBLEM.md": "c30d3d8b5261c6887b370a2ec882dabbd3c758ef882cfe8c188771f7840c2216",
+    "LICENSE": "0a621cbfa71196297f9f43a9a2e492c1801eea794d7e827b0ab85f679a05034a",
+    "NOTICE": "f41135c744b96e6c120cf3375857bddb5c6532dc8f9daaf360f1f908962ff30a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "4684907c3aaa63d41c9a827be2678c78283743409e5ef4959ea268a3ef43a5b0",
+    "lakefile.toml": "dfa4d8ac5bf2d631851aa762457ec2174c6445e08366558a7b23ca35b19d628b"
+  }
+}

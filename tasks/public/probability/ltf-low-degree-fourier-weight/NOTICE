@@ -1,0 +1,19 @@
+Boolean LTF low-degree Fourier weight
+
+Mathematical source: Xuan Fang and Tianyu Wang,
+A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1
+Fourier Weight for Linear Threshold Functions, arXiv:2608.27908v2,
+Theorem 4, equation (22), page 11.
+https://arxiv.org/abs/2608.27908v2
+
+The public material contains only the fixed bare Boolean-cube, threshold and
+Fourier definitions and the full theorem statement. These definitions are
+project-authored adaptations of the paper's conventions and the fixed
+Apache-2.0 statement/definition conventions contributed by @iris in
+prove2me/formalpedia e9cd69ea33bf8a97ac323ce402ba60d632148e3f.
+The original paper PDF/TeX is not redistributed; its arXiv distribution
+permission is not represented as a code license.
+
+Public definitions and packaging are released under the accompanying
+Apache-2.0 license. Complete maintainer-reference code and its independent
+source attribution are retained privately and are not solver-visible.

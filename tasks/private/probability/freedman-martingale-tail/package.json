@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "probability/freedman-martingale-tail",
+  "original_target": "FreedmanTail.theorem_4_1_freedman_inequality",
+  "expected_target": "Expected.FreedmanTail.theorem_4_1_freedman_inequality",
+  "public_task_sha256": "283618b16343015e153fa54b43fe0e9ac6d6659fec94bea2d151192789766fe0",
+  "expected_sha256": "c0fab9360f5b110eed9a965ad434967696b3730494254df5a72ca7afe2b4b769",
+  "fixed_statement_body_sha256": "4755c62df8ee72221b24d6b3235a79e6665ac14aa98da474cce77686c45f87b9",
+  "corpus_project": "dependency-projects/probability/freedman-martingale-tail"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "optimization/asymmetric-phase-barrier",
+  "original_target": "AsymmetricPhaseBarrier.strict_phase_separation",
+  "expected_target": "Expected.AsymmetricPhaseBarrier.strict_phase_separation",
+  "public_task_sha256": "a48b5d1162ad2bb93387471304dcf00e34722c2b84d78f796fa47eeaa7009dbe",
+  "expected_sha256": "c90ab11b429e9ebaff4586de295c9c155b0759edef3b9dc2d5ff844297313532",
+  "fixed_statement_body_sha256": "f037545ad7f6de7dd39426f512fd32156ce47300cd8fa14305a825bd3b5b7f34",
+  "corpus_project": "dependency-projects/optimization/asymmetric-phase-barrier"
+}

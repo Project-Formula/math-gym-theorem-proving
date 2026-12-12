@@ -1,0 +1,10 @@
+{
+  "schema": "lean-core-task-private/v1",
+  "id": "combinatorics/talagrand-discrete-convexity",
+  "original_target": "TalagrandDiscreteConvexity.corollary_1_3",
+  "expected_target": "Expected.corollary_1_3",
+  "public_task_sha256": "a88a541dfda55c6f42d98686b437d422a158e7d5ba6aff78b2f52272426aa802",
+  "expected_sha256": "d334357208290d17917e0ac32325e6276d4de1813513ebbcfa7c01a4741be600",
+  "fixed_statement_body_sha256": "1f4eab2250bcd749bc09fff63effe2fea986c32a0b8d92151e18bfef4a1ba72d",
+  "corpus_project": "dependency-projects/combinatorics/talagrand-discrete-convexity"
+}

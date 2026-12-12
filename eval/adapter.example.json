@@ -1,0 +1,13 @@
+{
+  "schema": "lean-core-model-config/v1",
+  "provider": "custom_adapter",
+  "model": "REPLACE_WITH_EXACT_MODEL_ID",
+  "model_revision": "REPLACE_WITH_RELEASE_OR_DOCUMENT_UNRESOLVED_ALIAS",
+  "api_key_env": "LEAN_EVAL_API_KEY",
+  "adapter_command": ["python3", "/absolute/path/to/member_adapter.py"],
+  "adapter_source_files": ["/absolute/path/to/member_adapter.py"],
+  "max_output_tokens_per_response": 65536,
+  "request_fields": {},
+  "final_request_fields": {},
+  "contributor": "REPLACE_WITH_MEMBER_ID"
+}
