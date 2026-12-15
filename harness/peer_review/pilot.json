@@ -1,0 +1,19 @@
+{
+  "benchmark": "math-gym-15-v1",
+  "tasks": [
+    "combinatorics/chowla-residue-sumsets",
+    "probability/freedman-martingale-tail",
+    "optimization/sgd-gaussian-lower"
+  ],
+  "models": {
+    "sol": "gpt-6.1-sol",
+    "astra": "gpt-6-astra",
+    "kimi": "kimi-k3.1-pro",
+    "deep": "deepseek-v4-pro"
+  },
+  "judges": ["sol", "astra", "kimi", "deep"],
+  "solvers": ["sol", "astra", "kimi", "deep"],
+  "seed": 20261215,
+  "repetitions": 3,
+  "budget": {"timeout_seconds": 600, "max_tokens": 16384, "effort": "high"}
+}

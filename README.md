@@ -41,6 +41,10 @@ The evaluation uses **Lean 4.33.1** and Mathlib at the revision pinned in [the p
 
 See the [evaluation guide](eval/README.md) for setup, model adapters, single-task runs, independent grading, and result collection. The guide distinguishes this source release from the archived environments used in the original evaluation.
 
+## Optional peer review
+
+The [blind Lean review pilot](harness/peer_review/README.md) scores archived submissions and unfinished drafts on four criteria. It reports one ranking per judge, separately from the official benchmark.
+
 ## Attribution
 
 See the task-specific LICENSE and NOTICE alongside each problem. The repository-level [LICENSE](LICENSE) covers the evaluation harness and Project Formula documentation. Cite **Project Formula, Math Gym: A Benchmark for Interactive Theorem Proving in Lean 4** and quote the release tag or commit used in your runs.
