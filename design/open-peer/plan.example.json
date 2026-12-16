@@ -68,7 +68,7 @@
     ],
     "confirmed_no_answer": 0,
     "missing": null,
-    "protocol": "open-review-v4",
+    "protocol": "open-review-v5",
     "max_round_trips": 24
   },
   "report": {

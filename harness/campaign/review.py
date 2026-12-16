@@ -185,7 +185,7 @@ def judge(db, job, provider, limit, retry, *, topic=None):
     if topic and (topic["spec"]["task"] != task or digest(topic) != plan["library"].get(task)):
         raise ValueError("Literature does not match the frozen task")
     limits = plan["review"]["literature"]
-    final_tokens = plan["review"]["max_tokens"]
+    visible_target = plan["review"]["visible_target_tokens"]
     reader = Reading(topic, limits) if topic else None
     messages = [
         {"role": "system", "content": plan["judge_prompt"]},
@@ -206,15 +206,18 @@ def judge(db, job, provider, limit, retry, *, topic=None):
         tools = reader.tools() if reader else []
         if (
             turn == limits["max_round_trips"]
-            or available < 2 * final_tokens
+            or available <= visible_target
             or remaining <= 60
             or len(encode(messages).encode()) > ceiling - 40000
         ):
             tools = []
-        request = {"messages": list(messages), "max_tokens": min(available, final_tokens)}
+        # max_tokens includes hidden reasoning. Any reply may be the final one.
+        request = {
+            "messages": list(messages),
+            "max_tokens": min(available, plan["review"]["max_tokens"]),
+        }
         if tools:
             request.update(tools=tools, tool_choice="auto")
-            request["max_tokens"] = min(request["max_tokens"], available - final_tokens)
         elif reader and turn > 1:
             request["messages"].append(
                 {"role": "user", "content": "查阅阶段已结束。请现在仅提交 JSON 审稿意见。"}

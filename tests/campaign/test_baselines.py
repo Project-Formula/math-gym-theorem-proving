@@ -59,7 +59,7 @@ class BaselineTests(TestCase):
         # Use a demo ledger. No real suite modifications, Docker, adapters or live API.
         plan = campaign.create(self.root / "demo", demo_tasks=[SOLVED])
         self.assertEqual(plan["baselines"], {})
-        self.assertEqual(plan["review"]["id"], "open-review-v4")
+        self.assertEqual(plan["review"]["id"], "open-review-v5")
         plan.update(tasks=self.rows, baselines=self.cards)
         plan["protocol"].update(suite=SUITE, task_count=len(self.rows))
         folder = self.root / "simulation"

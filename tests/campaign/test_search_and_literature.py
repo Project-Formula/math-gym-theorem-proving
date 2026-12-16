@@ -147,7 +147,7 @@ class Integration(TestCase):
 
         def referee(actor, payload, timeout):
             seen.append(payload)
-            self.assertLessEqual(payload["max_tokens"], 4000)
+            self.assertEqual(payload["max_tokens"], 16384 - 8 * (len(seen) - 1))
             self.assertLessEqual(timeout, 600)
             self.assertNotIn("run_python", encode(payload["tools"]))
             if len(seen) == 1:
@@ -335,3 +335,21 @@ class Integration(TestCase):
         with patch.object(demo, "SearchFixture", side_effect=AssertionError("no process")):
             state = solve(self.db, self.plan["tasks"][0], "gpt", model, 3, demo.Session)
         self.assertEqual(state["timing"]["search_seconds"], 0)
+
+    def test_reasoning_and_final_response_share_one_budget(self):
+        job = self.matrix()[0]
+        sent = []
+
+        def referee(actor, payload, timeout):
+            sent.append(payload["max_tokens"])
+            if len(sent) == 1:
+                result = reply(tool("search_papers", query="sumsets"))
+                result["usage"]["completion_tokens"] = 12500
+                return result
+            self.assertNotIn("tools", payload)
+            return demo.fixture(actor, payload, timeout)
+
+        result = judge(self.db, job, referee, 100, False)
+        self.assertEqual(result["status"], "valid")
+        self.assertEqual(sent, [16384, 3884])
+        self.assertEqual(result["usage"]["completion_tokens"], 12501)

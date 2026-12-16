@@ -24,14 +24,14 @@ from .answers import digest
 from .baselines import snapshot
 
 SOLVE = ROOT / "protocols/open-8h-v6"
-REVIEW = ROOT / "protocols/open-review-v4"
+REVIEW = ROOT / "protocols/open-review-v5"
 
 
 def research_prompts():
     """Keep the scoring block identical without giving solvers judge-only directives."""
     solver = (SOLVE / "system-prompt.txt").read_text()
     judge = (REVIEW / "system.zh.txt").read_text()
-    # open-review-v4 encloses its rubric between the role and output instructions.
+    # open-review-v5 encloses its rubric between the role and output instructions.
     rubric = "\n".join(judge.splitlines()[1:-1])
     if not rubric or not solver.rstrip().endswith(rubric):
         raise ValueError("Solver and judge rubrics differ")
