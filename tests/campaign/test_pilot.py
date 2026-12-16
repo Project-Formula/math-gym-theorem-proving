@@ -137,3 +137,52 @@ class PilotTests(TestCase):
         self.assertEqual(table["cells"][0]["scores"], [[2, 2, 2, 2]])
         self.assertEqual(table["cells"][0]["publication"], "reject")
         self.assertNotIn("三轮", (path / "reports/report.md").read_text())
+
+    def test_lost_solver_response_stays_charged_and_nonreplayable(self):
+        from harness.campaign.state import Pending
+        from scripts.retire_pilot_turn import retire
+
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        plan = {
+            "actors": ["deepseek"],
+            "protocol": {"suite": pilot.SUITE, "limits": {}},
+            "ceilings": {"deepseek": 600000},
+            "budget_micros": 1000000,
+        }
+        db = Ledger(root, plan, create=True)
+        self.addCleanup(db.close)
+        key = f"solve/{pilot.TASK}/deepseek/a01"
+        k = key + "/3"
+        (root / "STOP").touch()
+        db.put(
+            key,
+            {
+                "status": "paused",
+                "turn": 2,
+                "pending_calls": [],
+                "history": [],
+                "paused_at": (root / "STOP").stat().st_mtime,
+                "provider_seconds": 100,
+            },
+        )
+        with db.db:
+            db.db.execute(
+                "INSERT INTO calls VALUES(?, 'deepseek',600000, 'fingerprint','started',NULL)", (k,)
+            )
+        db.put("dispatch_error/" + k, {"status": "unresolved", "type": "TimeoutError"})
+        with self.assertRaises(ValueError):
+            retire(db, "fingerprint")
+        db.put("dispatch_error/" + k, {"status": "unresolved", "type": "IncompleteRead"})
+        with self.assertRaises(ValueError):
+            retire(db, "wrong")
+        backup = retire(db, "fingerprint")
+        self.assertTrue(backup.exists())
+        self.assertTrue((root / "STOP").is_file())
+        self.assertEqual(db.export()["reserved_micros"], 600000)
+        self.assertEqual(db.known(k), ("lost",))
+        self.assertEqual(db.get(key)["turn"], 3)
+        self.assertEqual(db.get(key)["provider_seconds"], 100)
+        with self.assertRaises(Pending):
+            db.request(k, "deepseek", {}, 100, None, 4)
+        with self.assertRaises(ValueError):
+            retire(db, "fingerprint")
