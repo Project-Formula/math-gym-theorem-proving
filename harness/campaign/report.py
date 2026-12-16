@@ -22,6 +22,8 @@ RELATIONS = {
 
 def publication_result(rounds):
     """Count a manuscript once per judge. Never average category codes."""
+    if len(rounds) == 1 and rounds[0]:
+        return rounds[0]["verdict"]
     if len(rounds) != 3 or not all(rounds):
         return "pending"
     verdict, count = Counter(item["verdict"] for item in rounds).most_common(1)[0]
@@ -31,6 +33,8 @@ def publication_result(rounds):
 def compute(db, inventory):
     plan = db.plan
     actors = plan["actors"]
+    reps = plan["review"]["repetitions"]
+    repeats = range(1, reps + 1)
     tasks = [t["id"] for t in plan["tasks"]]
     expected = {(t, a) for t in tasks for a in actors}
     by_key = {(i["task"], i["author"]): i for i in inventory}
@@ -97,17 +101,17 @@ def compute(db, inventory):
                 if item["status"] == "no_answer":
                     values[a] = [0] * 4
                     c["fixed_scores"] = values[a]
-                elif len(raw[j, t, a]) == 3:
-                    scores = [raw[j, t, a][n] for n in (1, 2, 3)]
+                elif len(raw[j, t, a]) == reps:
+                    scores = [raw[j, t, a][n] for n in repeats]
                     values[a] = [median(x) for x in zip(*scores)]
                     c.update(scores=scores, median=values[a], blind_self=a == j)
                 if assessments[j, t, a]:
-                    c["assessments"] = [assessments[j, t, a].get(n) for n in (1, 2, 3)]
+                    c["assessments"] = [assessments[j, t, a].get(n) for n in repeats]
                 if bands:
                     if not item.get("packet"):
                         decision = "no_answer" if item["status"] == "no_answer" else "missing"
                     else:
-                        rounds = [recommendations[j, t, a].get(n) for n in (1, 2, 3)]
+                        rounds = [recommendations[j, t, a].get(n) for n in repeats]
                         c["recommendations"] = rounds
                         decision = publication_result(rounds)
                     c["publication"] = decision
@@ -136,7 +140,7 @@ def compute(db, inventory):
     comparisons = []
     for t in tasks:
         for a, b in combinations(actors, 2):
-            if not all(len(raw[j, t, s]) == 3 for j in actors for s in (a, b)):
+            if not all(len(raw[j, t, s]) == reps for j in actors for s in (a, b)):
                 continue
             votes = {}
             for j in actors:
@@ -164,10 +168,15 @@ def compute(db, inventory):
             )
     result["comparisons"] = comparisons
     result["complete"] = all(x["mean_rank"] for x in result["judges"].values())
+    if len(actors) == 1:
+        result["single_model"] = True
+        for table in result["judges"].values():
+            table["mean_rank"] = {}
+            table["dimension_mean_rank"] = {}
     return result
 
 
-def publication_lines(table, bands):
+def publication_lines(table, bands, *, single=False):
     lines = [
         "四维平均名次（越小越好）",
         "",
@@ -178,10 +187,14 @@ def publication_lines(table, bands):
         lines.append(f"|{author}|" + "|".join(f"{values[k]:.3f}" for k in CRITERIA) + "|")
     if not table["dimension_mean_rank"]:
         lines.append("|尚未收齐|—|—|—|—|")
+    if single:
+        lines = []
     lines.extend(
         [
             "",
-            "发表建议（每题一次，三轮至少两轮同档才归档，置信度不加权）",
+            "发表建议（单轮原始意见，置信度不加权）"
+            if single
+            else "发表建议（每题一次，三轮至少两轮同档才归档，置信度不加权）",
             "",
             "|作者|"
             + "|".join(b.replace("_", " ").title() for b in bands)
@@ -215,6 +228,9 @@ def publish(db, inventory):
     status = (
         "模拟数据，禁止发布为模型成绩" if result["mode"] == "demo" else "独立评审，按裁判分别排名"
     )
+    single = result.get("single_model", False)
+    if single:
+        status = "单题稳定性试跑，仅供调试"
     lines = [
         "# 开放题互评 · " + status,
         "",
@@ -227,11 +243,13 @@ def publish(db, inventory):
             [
                 "## " + j,
                 "",
-                "平均名次　"
+                "单模型自评，不排名"
+                if single
+                else "平均名次　"
                 + ("　".join(f"{a} {v:.3f}" for a, v in ranking.items()) or "尚未收齐"),
                 "",
                 *(
-                    publication_lines(table, result["reporting"]["verdicts"])
+                    publication_lines(table, result["reporting"]["verdicts"], single=single)
                     if "publication_counts" in table
                     else []
                 ),

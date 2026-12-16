@@ -46,7 +46,7 @@ def valid_task_id(value):
     return bool(re.fullmatch('[a-z0-9-]+/[a-z0-9-]+', value))
 
 
-def prepare(output: Path, dependency_root: Path, toolchain: Path, *, manifest=None, spec=SPEC):
+def prepare(output: Path, dependency_root: Path, toolchain: Path, *, manifest=None, spec=SPEC, task_root=ROOT):
     output, dependency_root, toolchain = [path.resolve() for path in [output, dependency_root, toolchain]]
     if output.exists():
         raise ValueError('use a new release directory')
@@ -57,7 +57,7 @@ def prepare(output: Path, dependency_root: Path, toolchain: Path, *, manifest=No
         raise ValueError('unexpected task count')
     if len({row['id'] for row in manifest['tasks']}) != len(manifest['tasks']):
         raise ValueError('duplicate task ID')
-    lock = read(ROOT/manifest['tasks'][0]['public']/'lake-manifest.json')
+    lock = read(task_root/manifest['tasks'][0]['public']/'lake-manifest.json')
     pins = {package['name']: package['rev'] for package in lock['packages']}
     if pins.get('mathlib') != protocol['environment']['mathlib_revision']:
         raise ValueError('Mathlib differs from protocol')
@@ -81,8 +81,8 @@ def prepare(output: Path, dependency_root: Path, toolchain: Path, *, manifest=No
     private_hashes = {}
     task_ids = []
     for row in manifest['tasks']:
-        public = ROOT/row['public']
-        meta, private, fixed = load_task(public)
+        public = task_root/row['public']
+        meta, private, fixed = load_task(public, suite=task_root/'tasks')
         if row['id'] != meta['id'] or row['task_sha256'] != file_sha(public/'task.json'):
             raise ValueError('task manifest does not match its frozen packet')
         if not valid_task_id(meta['id']):
@@ -116,12 +116,12 @@ def prepare(output: Path, dependency_root: Path, toolchain: Path, *, manifest=No
         data = context/'data'
         for row in manifest['tasks']:
             task_id = row['id']
-            copy_public(ROOT/row['public'], data/'public'/task_id)
+            copy_public(task_root/row['public'], data/'public'/task_id)
             if role == 'judge':
                 for name in ['Expected.lean', 'package.json']:
                     target = data/'private'/task_id/name
                     target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(ROOT/row['private']/name, target)
+                    shutil.copyfile(task_root/row['private']/name, target)
         shutil.copytree(spec, context/'protocol',
                         ignore=shutil.ignore_patterns('__pycache__', 'environment.lock.json'))
         release = {'schema': 'lean-core-evaluation-release/v1', 'environment_id': environment_id,

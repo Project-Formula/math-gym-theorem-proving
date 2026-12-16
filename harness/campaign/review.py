@@ -1,4 +1,4 @@
-"""Anonymous research packets, claim-specific evidence and independent three-round judging."""
+"""Anonymous research packets, claim-specific evidence and independent judging."""
 
 import json
 import random
@@ -143,7 +143,7 @@ def jobs(plan, inventory):
     for judge in plan["actors"]:
         rng = random.Random(str(plan["seed"]) + "/" + judge)
         queue = []
-        for repeat in (1, 2, 3):
+        for repeat in range(1, plan["review"]["repetitions"] + 1):
             order = list(inventory)
             rng.shuffle(order)
             for item in order:

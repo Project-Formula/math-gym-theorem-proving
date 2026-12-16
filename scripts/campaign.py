@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from harness.campaign.campaign import create, execute, opened, status
+from harness.campaign.pilot import SUITE as PILOT
 from harness.campaign.release import prepare_release
 from harness.campaign.state import Paused, inspect
 from harness.lean_tasks.evaluation import read
@@ -37,7 +38,9 @@ def main(argv=None):
         if command in ("demo", "prepare", "literature"):
             sub.add_argument("--task", action="append", default=[])
         if command == "prepare":
-            sub.add_argument("--suite", choices=["open-10-v1", "solved-15-v1"], required=True)
+            sub.add_argument(
+                "--suite", choices=["open-10-v1", "solved-15-v1", PILOT], required=True
+            )
             sub.add_argument("--toolchain", type=Path, required=True)
             sub.add_argument("--dependencies", type=Path, required=True)
             sub.add_argument("--image", required=True, help="Existing offline public Docker image")

@@ -6,6 +6,7 @@ from datetime import date
 from harness.lean_tasks.evaluation import ROOT, file_sha, read, valid_task_id
 from harness.peer_review.prepare import IDENTITY, read_checked
 
+from . import pilot
 from .answers import encode
 
 
@@ -40,6 +41,21 @@ def known_results(markdown):
 
 
 def snapshot(suite, rows):
+    if suite == pilot.SUITE:
+        fixed, _, card, as_of = pilot.packet()
+        if rows != [fixed]:
+            raise ValueError("Invalid pilot baseline")
+        text = read_checked(
+            ROOT / "research/baselines" / pilot.REFERENCE / card["baseline_file"],
+            card["baseline_sha256"],
+        )
+        return {
+            pilot.TASK: {
+                "as_of": as_of,
+                "card_sha256": card["baseline_sha256"],
+                "entries": known_results(text),
+            }
+        }
     if suite == "solved-15-v1":
         return {}
     if suite != "open-10-v1":

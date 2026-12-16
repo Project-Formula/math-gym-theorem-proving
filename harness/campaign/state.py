@@ -4,6 +4,7 @@ import json
 import sqlite3
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 
 from .answers import atomic, digest, encode
 
@@ -197,7 +198,13 @@ class Ledger:
         start = time.monotonic()
         try:
             response = provider(actor, body, timeout)
-        except Exception:
+        except Exception as exc:
+            # Keep responses and headers out of error records. Preserve the claim
+            # even on non-2xx responses until the operator confirms non-execution.
+            failure = {"status": "unresolved", "type": type(exc).__name__}
+            if isinstance(exc, HTTPError):
+                failure["http_status"] = exc.code
+            self.put("dispatch_error/" + k, failure)
             if k.startswith("solve/"):
                 self.overhead(k.rsplit("/", 1)[0], "fault_seconds", time.monotonic() - start)
             raise
@@ -205,9 +212,17 @@ class Ledger:
         response = dict(
             response, provider_seconds=time.monotonic() - start, received_at=time.time()
         )
+        rates = self.plan["protocol"].get("pilot_cost")
+        if rates:
+            usage = response["usage"]
+            cost = (
+                usage["prompt_tokens"] * rates["input"]
+                + usage["completion_tokens"] * rates["output"]
+            )
         with self.db:
             self.db.execute(
-                "UPDATE calls SET state='done',receipt=? WHERE k=?", (encode(response), k)
+                "UPDATE calls SET state='done',receipt=?,cost=? WHERE k=?",
+                (encode(response), cost, k),
             )
             self.log(k, "done")
         return response
@@ -235,7 +250,7 @@ class Ledger:
                 "SELECT coalesce(sum(cost),0) FROM calls"
             ).fetchone()[0],
             "unresolved": [
-                {"id": k, "request_digest": d}
+                {"id": k, "request_digest": d, "error": self.get("dispatch_error/" + k)}
                 for k, d in self.db.execute("SELECT k,request FROM calls WHERE state='started'")
             ],
         }
@@ -282,8 +297,10 @@ def inspect(root):
             * plan["review"]["repetitions"],
             "calls": dict(db.execute("SELECT state,count(*) FROM calls GROUP BY state")),
             "in_flight_or_pending": [
-                {"id": k, "request_digest": d}
-                for k, d in db.execute("SELECT k,request FROM calls WHERE state='started'")
+                {"id": k, "request_digest": d, "error": json.loads(error) if error else None}
+                for k, d, error in db.execute(
+                    "SELECT c.k,c.request,e.v FROM calls c LEFT JOIN records e ON e.k='dispatch_error/'||c.k WHERE c.state='started'"
+                )
             ],
         }
     finally:

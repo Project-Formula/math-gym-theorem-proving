@@ -140,7 +140,12 @@ class BaselineTests(TestCase):
         rows = list(reversed(self.rows))
         self.assertEqual(baselines.snapshot(SUITE, rows), self.cards)
         actors = ["gpt", "gemini", "deepseek", "kimi", "minimax"]
-        plan = {"actors": actors, "baselines": self.cards, "seed": 123}
+        plan = {
+            "actors": actors,
+            "baselines": self.cards,
+            "seed": 123,
+            "review": {"repetitions": 3},
+        }
         inventory = [
             {"task": r["id"], "author": a, "packet": digest([r["id"], a])}
             for r in rows

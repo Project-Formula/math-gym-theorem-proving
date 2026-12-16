@@ -19,6 +19,7 @@ from harness.lean_tasks.evaluation import (
 from harness.lean_tasks.grade import load_task
 from harness.lean_tasks.source import write_json
 
+from . import pilot
 from .answers import digest
 from .baselines import snapshot
 
@@ -38,6 +39,10 @@ def research_prompts():
 
 
 def suite_rows(name, tasks=()):
+    if name == pilot.SUITE:
+        if tasks:
+            raise ValueError("The pilot has one fixed task")
+        return [pilot.packet()[0]]
     if name not in ("solved-15-v1", "open-10-v1"):
         raise ValueError("Unknown suite")
     idx = read(ROOT / "suites" / (name + ".json"))
@@ -109,11 +114,27 @@ def prepare_release(dest, suite, tasks, dependencies, toolchain, image):
     with tempfile.TemporaryDirectory() as temp:
         spec = Path(temp)
         shutil.copyfile(SPEC / "Dockerfile", spec / "Dockerfile")
-        (spec / "system-prompt.txt").write_text(research_prompts()[0])
+        solver = research_prompts()[0]
         protocol = read(SOLVE / "protocol.json")
+        if suite == pilot.SUITE:
+            solver = pilot.configure(protocol, solver)
+        (spec / "system-prompt.txt").write_text(solver)
         protocol.update(task_count=len(rows), suite=suite)
         write_json(spec / "protocol.json", protocol)
-        dep = prepare(dest, dependencies, toolchain, manifest={"tasks": rows}, spec=spec)
+        with tempfile.TemporaryDirectory() as staging:
+            task_root = ROOT
+            if suite == pilot.SUITE:
+                task_root = Path(staging)
+                if pilot.packet(task_root)[0] != rows[0]:
+                    raise ValueError("Pilot packet changed")
+            dep = prepare(
+                dest,
+                dependencies,
+                toolchain,
+                manifest={"tasks": rows},
+                spec=spec,
+                task_root=task_root,
+            )
     dep.update(research_overlay={}, suite=suite, tasks=rows, baselines_sha256=baseline_hash)
     for role in ("public", "judge"):
         dep["images"][role] = {"id": info["Id"], "tag": image}
@@ -145,6 +166,11 @@ def research_problem(row):
     """Keep mathematical content and target lines. Omit obsolete award text and provider links."""
     from harness.peer_review.prepare import load_task as load_public
 
+    if row.get("pilot") == pilot.SUITE:
+        fixed, problem, _, _ = pilot.packet()
+        if row != fixed:
+            raise ValueError("Pilot packet changed")
+        return problem
     is_open = row.get("status_at_freeze") == "open"
     _, problem = load_public(row, full_problem=is_open)
     if is_open:

@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from harness.lean_tasks.evaluation import ROOT, file_sha, read
 from harness.providers.router import ROUTES, Router, check_profiles
 
-from . import demo
+from . import demo, pilot
 from .answers import Archive, atomic, digest
 from .baselines import snapshot
 from .library import import_library, load_topic
@@ -57,7 +57,10 @@ def create(root, demo_tasks=None, dep=None, profiles=None, budget=None, literatu
         budget = 0
     else:
         mode = "live"
-        check_profiles(profiles)
+        is_pilot = dep["suite"] == pilot.SUITE
+        check_profiles(profiles, pilot=is_pilot)
+        if is_pilot:
+            solver_prompt = pilot.configure(protocol, solver_prompt)
         if type(budget) is not int or budget < 1:
             raise ValueError("An explicit campaign budget in micros is required")
         tasks = dep["tasks"]
@@ -83,7 +86,15 @@ def create(root, demo_tasks=None, dep=None, profiles=None, budget=None, literatu
     baselines = snapshot(protocol["suite"], tasks)
     if dep and dep.get("baselines_sha256") != digest(baselines):
         raise ValueError("Release baselines changed. Prepare a fresh release.")
-    library = import_library(literature, protocol["suite"], tasks, baselines)
+    single = protocol["suite"] == pilot.SUITE
+    routes = {"deepseek": ROUTES["deepseek"]} if single else ROUTES
+    library = import_library(
+        literature, pilot.REFERENCE if single else protocol["suite"], tasks, baselines
+    )
+    review = read(REVIEW / "protocol.json")
+    if single:
+        review.update(repetitions=1, max_attempts=1)
+        review["reporting"]["rollup"] = "single_review"
     plan = {
         "library": {k: digest(v) for k, v in library.items()},
         "schema": "research-campaign/v1",
@@ -91,11 +102,11 @@ def create(root, demo_tasks=None, dep=None, profiles=None, budget=None, literatu
         "mode": mode,
         "seed": 20261216,
         "tasks": tasks,
-        "actors": list(ROUTES),
-        "routes": ROUTES,
+        "actors": list(routes),
+        "routes": routes,
         "protocol": protocol,
         "solver_prompt": solver_prompt,
-        "review": read(REVIEW / "protocol.json"),
+        "review": review,
         "judge_prompt": judge_prompt,
         "baselines": baselines,
         "schema_hash": file_sha(REVIEW / "output.schema.json"),
@@ -145,7 +156,7 @@ def status(db):
         mode=db.plan["mode"],
         solve_slots=n,
         sealed=sum(s and s["status"] == "sealed" or False for s in states),
-        review_slots=n * len(db.plan["actors"]) * 3,
+        review_slots=n * len(db.plan["actors"]) * db.plan["review"]["repetitions"],
         counts=report["counts"] if report else {},
         complete=bool(report and report["complete"]),
         **stats,
@@ -234,7 +245,7 @@ def execute(
         if phase == "solve":
             # Lazy compiler startup must not defer the overlay check past a paid call.
             mounts(dep, "public")
-        provider = Router(profiles, allow_paid=True)
+        provider = Router(profiles, allow_paid=True, pilot=suite == pilot.SUITE)
     else:
         provider = demo.fixture
     if not live and paid:

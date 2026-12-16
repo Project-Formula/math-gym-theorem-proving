@@ -14,27 +14,34 @@ ROUTES = {
 }
 
 
-def check_profiles(config):
-    if set(config) != set(ROUTES):
-        raise ValueError("Expected five routes")
-    for name, route in ROUTES.items():
+def check_profiles(config, *, pilot=False):
+    routes = {"deepseek": "official"} if pilot else ROUTES
+    if set(config) != set(routes):
+        raise ValueError("Unexpected routes for this suite")
+    for name, route in routes.items():
         record = config[name]
         if set(record) != {"route", "profile", "max_request_micros"} or record["route"] != route:
             raise ValueError("Wrong route for " + name)
         if type(record["max_request_micros"]) is not int or record["max_request_micros"] <= 0:
             raise ValueError("Set a conservative per-request cost ceiling for " + name)
         p = validate_model(record["profile"])
+        if pilot and (
+            p.get("base_url") != "https://api.deepseek.com"
+            or p["provider"] != "openai_chat"
+            or p["model"] != "deepseek-v4-pro"
+        ):
+            raise ValueError("Pilot requires official DeepSeek V4 Pro")
         if not re.fullmatch(r"[A-Za-z0-9._:/-]+", p["model"]):
             raise ValueError("Use an exact model ID")
-    if len({p["profile"]["model"] for p in config.values()}) != 5:
+    if len({p["profile"]["model"] for p in config.values()}) != len(routes):
         raise ValueError("Duplicate model ID")
 
 
 class Router:
-    def __init__(self, profiles, *, allow_paid=False):
+    def __init__(self, profiles, *, allow_paid=False, pilot=False):
         if allow_paid is not True:
             raise PermissionError("Paid dispatch disabled")
-        check_profiles(profiles)
+        check_profiles(profiles, pilot=pilot)
         self.profiles = profiles
         if not all(os.environ.get(r["profile"]["api_key_env"]) for r in profiles.values()):
             raise ValueError("Provider configuration incomplete")
