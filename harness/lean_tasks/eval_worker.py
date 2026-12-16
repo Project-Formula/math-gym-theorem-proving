@@ -98,6 +98,23 @@ class SharedCompiler:
                   'original_target': None}
         self.current = (task_id, output, config)
 
+    def prime_task(self):
+        # The resident process elaborates the fixed foundation and statement on
+        # its first request. Use a separate empty body to keep that cost out of
+        # the model's first check, including after an eviction. No candidate code.
+        task_id, output, config = self.current
+        directory = output/'compiler'/'warmup'
+        directory.mkdir()
+        body = directory/'Empty.lean'
+        body.write_text('')
+        self.proc.stdin.write(json.dumps({'task': task_id, 'config': config,
+            'body': str(body), 'output': str(directory)})+'\n')
+        self.proc.stdin.flush()
+        result = self.receive(time.monotonic() + 600)
+        if (result.get('event') != 'check' or result.get('task') != task_id
+                or result.get('compiled') is not True or result.get('accepted') is not False):
+            raise RuntimeError('public task failed its empty-body control')
+
     def check(self, code, deadline):
         rejected = [reason for reason in source_policy(code) if reason not in {
             'forbidden source token: sorry', 'forbidden source token: admit'}]
@@ -140,6 +157,20 @@ def describe():
         'os': sys.platform, 'private_specs_present': (SUITE/'private').exists()}
 
 
+def tool_deadline(limits, state, request):
+    # A public research worker may be idle (or recreated) between tool calls.
+    # Only the host owns the persistent attempt clock. Legacy 2h runs stay fixed.
+    if 'active_seconds' in limits:
+        seconds = request.get('active_seconds')
+        if type(seconds) not in (int, float) or not 0 < seconds <= min(
+                limits['active_seconds'], limits['lean_check_seconds']):
+            raise ValueError('invalid active tool budget')
+        return time.monotonic() + seconds
+    if time.monotonic() >= state['deadline']:
+        raise TimeoutError('task wall-clock limit reached')
+    return state['deadline']
+
+
 def serve(work: Path):
     release = describe()
     if release['role'] != 'public':
@@ -148,7 +179,9 @@ def serve(work: Path):
     task_ids = release['task_ids']
     bootstrap = work/'bootstrap'
     prepare_public(SUITE/'public'/task_ids[0], bootstrap)
-    compiler = SharedCompiler(work, bootstrap)
+    research = 'active_seconds' in protocol['limits']
+    # Reading a file or searching the library does not require importing Mathlib.
+    compiler = None if research else SharedCompiler(work, bootstrap)
     state = None
     seen = set()
     print(json.dumps({'event': 'ready', 'release': release, 'tools': TOOLS}), flush=True)
@@ -162,9 +195,10 @@ def serve(work: Path):
                 if request.get('op') == 'close':
                     break
                 if request.get('op') == 'select':
-                    task_id = request['task']
-                    if task_id not in task_ids or task_id in seen:
+                    requested = request['task']
+                    if requested not in task_ids or requested in seen or (research and seen):
                         raise ValueError('unknown or repeated independent task')
+                    task_id = requested
                     seen.add(task_id)
                     directory = work/'tasks'/task_id
                     directory.mkdir(parents=True)
@@ -175,30 +209,42 @@ def serve(work: Path):
                     write_json(directory/'model-input/visible-files.json', visible)
                     prompt = initial_prompt(directory, visible)
                     (directory/'model-input/prompt.md').write_text(prompt)
-                    compiler.select(task_id, public, directory)
+                    if compiler is not None:
+                        compiler.select(task_id, public, directory)
                     workspace = VisibleWorkspace(directory, compiler, Path('/opt/deps/mathlib'))
-                    state = {'workspace': workspace, 'deadline': time.monotonic()+protocol['limits']['wall_seconds'],
-                             'tool_calls': 0, 'directory': directory}
+                    state = {'workspace': workspace, 'tool_calls': 0, 'directory': directory}
+                    if 'active_seconds' not in protocol['limits']:
+                        state['deadline'] = time.monotonic() + protocol['limits']['wall_seconds']
                     response['result'] = {'task': task_id, 'prompt': prompt,
                         'system': (ROOT/'eval/system-prompt.txt').read_text(),
                         'task_sha256': sha((canonical/'task.json').read_bytes()), 'tools': TOOLS}
+                elif research and request.get('op') == 'prepare_check':
+                    if state is None or compiler is not None:
+                        raise ValueError('expected a fresh research task')
+                    compiler = SharedCompiler(work, bootstrap)
+                    compiler.select(task_id, public, directory)
+                    compiler.prime_task()
+                    state['workspace'].compiler = compiler
+                    response['result'] = {'ready': True}
                 else:
                     if state is None or state['workspace'].submitted:
                         raise ValueError('select an unsubmitted task first')
                     if state['tool_calls'] >= protocol['limits']['tool_calls']:
                         raise ValueError('tool quota exhausted')
-                    if time.monotonic() >= state['deadline']:
-                        raise TimeoutError('task wall-clock limit reached')
+                    if request.get('name') == 'check_lean' and compiler is None:
+                        raise RuntimeError('research compiler has not been initialized')
+                    deadline = tool_deadline(protocol['limits'], state, request)
                     state['tool_calls'] += 1
                     response['result'] = state['workspace'].execute(
-                        request['name'], request['arguments'], state['deadline'])
+                        request['name'], request['arguments'], deadline)
                     with (state['directory']/'tools.jsonl').open('a') as log:
                         log.write(json.dumps({'request': request, 'response': response}, ensure_ascii=False)+'\n')
             except Exception as error:
                 response['error'] = {'type': type(error).__name__, 'message': str(error)[:1200]}
             print(json.dumps(response, ensure_ascii=False), flush=True)
     finally:
-        compiler.close()
+        if compiler is not None:
+            compiler.close()
 
 
 def grade(submissions: Path, output: Path, work: Path, reference_control=False):

@@ -43,6 +43,18 @@ def fixture(actor, body, timeout):
                     "function": {"name": name, "arguments": json.dumps(args)},
                 }
             ]
+            # Drive the same local queue as real runs without launching a worker.
+            msg["tool_calls"].insert(
+                0,
+                {
+                    "id": "offline_check",
+                    "type": "function",
+                    "function": {
+                        "name": "check_lean",
+                        "arguments": json.dumps({"code": args["progress"] or args["task"]}),
+                    },
+                },
+            )
     else:
         check = (
             "checks.progress_compiled"

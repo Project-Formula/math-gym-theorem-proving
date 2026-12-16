@@ -55,7 +55,7 @@ def estimate(plan, tasks, parallel, unanswered):
     n = len(routes)
     solve, review = plan["solve"], plan["review"]
     if not (plan["stage"] == "design_only" and solve["attempts_per_model_task"] == 1
-            and solve["wall_seconds"] == 28800 and review["include_blind_self"]
+            and solve["active_seconds"] == 28800 and review["include_blind_self"]
             and review["repetitions"] == 3 and review["judges"] == "same_five"
             and review["confirmed_no_answer"] == 0 and review["missing"] is None):
         raise ValueError("Unexpected experiment design")
@@ -63,7 +63,7 @@ def estimate(plan, tasks, parallel, unanswered):
     if not (1 <= tasks <= plan["planned_suite"]["task_count"] and 1 <= parallel <= n
             and 0 <= unanswered <= attempts):
         raise ValueError("Tasks, parallelism or confirmed nonanswers outside the planned matrix")
-    hours = solve["wall_seconds"] // 3600
+    hours = solve["active_seconds"] // 3600
     rounds = review["repetitions"]
     rated = attempts - unanswered
     return {
@@ -71,7 +71,7 @@ def estimate(plan, tasks, parallel, unanswered):
         "solve_attempts": attempts,
         "max_solver_hours": attempts * hours,
         "parallel_solvers_assumed": parallel,
-        "hours_if_full_budget_continuous_slots": ((attempts + parallel - 1) // parallel) * hours,
+        "ideal_hours_excluding_queues_and_faults": ((attempts + parallel - 1) // parallel) * hours,
         "confirmed_no_answer_positions": unanswered,
         "fixed_zero_review_slots_no_calls": unanswered * n * rounds,
         "review_slots_including_zeros": attempts * n * rounds,

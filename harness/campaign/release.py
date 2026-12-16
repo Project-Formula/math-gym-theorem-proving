@@ -19,7 +19,7 @@ from harness.lean_tasks.evaluation import (
 from harness.lean_tasks.grade import load_task
 from harness.lean_tasks.source import write_json
 
-SOLVE = ROOT / "protocols/open-8h-v2"
+SOLVE = ROOT / "protocols/open-8h-v3"
 REVIEW = ROOT / "protocols/open-review-v1"
 
 

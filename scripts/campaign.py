@@ -32,8 +32,30 @@ def main(argv=None):
         if command in ("solve", "review"):
             sub.add_argument("--allow-paid", action="store_true", required=True)
             sub.add_argument("--max-requests", type=int, required=True)
-            sub.add_argument("--parallel", type=int, default=1)
-            sub.add_argument("--relay-limit", type=int, default=1)
+        if command in ("solve", "demo", "review"):
+            solving = command != "review"
+            sub.add_argument(
+                "--parallel",
+                type=int,
+                choices=range(1, 6),
+                default=5 if solving else 1,
+                help="Concurrent model lanes (solve defaults to 5)",
+            )
+            sub.add_argument(
+                "--relay-limit",
+                type=int,
+                choices=(1, 2),
+                default=2 if solving else 1,
+                help="Simultaneous GPT / Gemini requests",
+            )
+            if solving:
+                sub.add_argument(
+                    "--lean-parallel",
+                    type=int,
+                    choices=range(1, 6),
+                    default=1,
+                    help="Maximum local public workers, including setup (default: 1)",
+                )
         if command == "reconcile":
             sub.add_argument("--request-id", required=True)
             sub.add_argument("--evidence", type=Path, required=True)
@@ -67,7 +89,14 @@ def main(argv=None):
                 ):
                     raise ValueError("Use a fresh demo directory")
                 for phase in ("solve", "verify", "review"):
-                    execute(db, phase, limit=100000, parallel=5)
+                    execute(
+                        db,
+                        phase,
+                        limit=100000,
+                        parallel=a.parallel,
+                        relay_limit=a.relay_limit,
+                        lean_parallel=a.lean_parallel,
+                    )
             elif cmd in ("solve", "verify", "review"):
                 execute(
                     db,
@@ -77,6 +106,7 @@ def main(argv=None):
                     paid=getattr(a, "allow_paid", False),
                     limit=getattr(a, "max_requests", 0),
                     parallel=getattr(a, "parallel", 1),
+                    lean_parallel=getattr(a, "lean_parallel", 1),
                     relay_limit=getattr(a, "relay_limit", 1),
                     retry=getattr(a, "retry_invalid", False),
                 )

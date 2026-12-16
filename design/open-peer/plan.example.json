@@ -42,7 +42,7 @@
   ],
   "solve": {
     "attempts_per_model_task": 1,
-    "wall_seconds": 28800,
+    "active_seconds": 28800,
     "network_in_lean": false,
     "recommended_pilot_caps": {
       "responses": 512,

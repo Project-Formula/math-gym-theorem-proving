@@ -14,6 +14,7 @@ from . import demo
 from .answers import Archive, atomic, digest
 from .release import REVIEW, SOLVE, mounts, research_prompts, suite_rows
 from .report import publish
+from .resources import LeanPool
 from .review import jobs, judge, packet
 from .solve import PublicSession, solve
 from .state import Ledger, Paused, Pending
@@ -64,6 +65,9 @@ def create(root, demo_tasks=None, dep=None, profiles=None, budget=None):
             raise ValueError("Release does not match suite")
         for role in ("public", "judge"):
             spec, _ = mounts(dep, role)
+            worker = "harness/lean_tasks/eval_worker.py"
+            if dep["research_overlay"][role].get(worker) != file_sha(ROOT / worker):
+                raise ValueError("Worker changed. Prepare a fresh release.")
             if spec.with_name("system-prompt.txt").read_text() != solver_prompt:
                 raise ValueError("Release solver prompt changed")
             if read(spec) != {
@@ -197,8 +201,9 @@ def execute(
     paid=False,
     limit=0,
     retry=False,
-    parallel=1,
-    relay_limit=1,
+    parallel=None,
+    relay_limit=None,
+    lean_parallel=1,
 ):
     p = db.plan
     if p["code"] != code_hash() or p["schema_hash"] != file_sha(REVIEW / "output.schema.json"):
@@ -215,11 +220,18 @@ def execute(
     if live and phase != "verify":
         if not paid or limit <= 0 or profile_fingerprint(profiles) != p["profiles"]:
             raise PermissionError("Requires explicit paid authorization, limit and frozen profiles")
+        if phase == "solve":
+            # Lazy compiler startup must not defer the overlay check past a paid call.
+            mounts(dep, "public")
         provider = Router(profiles, allow_paid=True)
     else:
         provider = demo.fixture
     if not live and paid:
         raise ValueError("Cannot enable a provider in demo mode")
+    if parallel is None:
+        parallel = 5 if phase == "solve" else 1
+    if relay_limit is None:
+        relay_limit = 2 if phase == "solve" else 1
     if not 1 <= parallel <= 5 or not 1 <= relay_limit <= 2:
         raise ValueError("Bad concurrency")
     if phase == "verify":
@@ -237,6 +249,15 @@ def execute(
     # One thread per actor at most. Each thread uses its own SQLite connection.
     base = db.export()["requests"]
     relay = threading.BoundedSemaphore(relay_limit)
+    workers = LeanPool(lean_parallel) if phase == "solve" else None
+    if workers:
+        settings = {
+            "parallel": parallel,
+            "relay_limit": relay_limit,
+            "lean_parallel": lean_parallel,
+        }
+        db.put("scheduling/" + uuid.uuid4().hex, settings)
+        db.put("latest_scheduling", settings)
 
     def dispatch(actor, body, timeout):
         try:
@@ -264,7 +285,7 @@ def execute(
                             return PublicSession(dep, *args)
                     else:
                         session = demo.Session
-                    solve(local, row, actor, dispatch, limit, session)
+                    solve(local, row, actor, dispatch, limit, session, workers)
             else:
                 for job in matrix:
                     if job[1]["judge"] == actor and job[1]["packet"]:
@@ -272,7 +293,11 @@ def execute(
         finally:
             local.close()
 
-    with ThreadPoolExecutor(max_workers=parallel) as pool:
-        futures = [pool.submit(lane, a) for a in p["actors"]]
-        for future in futures:
-            future.result()
+    try:
+        with ThreadPoolExecutor(max_workers=parallel) as pool:
+            futures = [pool.submit(lane, a) for a in p["actors"]]
+            for future in futures:
+                future.result()
+    finally:
+        if workers:
+            workers.close()

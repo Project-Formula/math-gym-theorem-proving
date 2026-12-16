@@ -30,13 +30,13 @@ class ResearchTests(TestCase):
             suite_rows("solved-15-v1", [])
         with self.assertRaises(ValueError):
             suite_rows("solved-15-v1", [TASK, TASK])
-        self.assertEqual(self.plan["protocol"]["limits"]["wall_seconds"], 28800)
+        self.assertEqual(self.plan["protocol"]["limits"]["active_seconds"], 28800)
 
     def test_solver_receives_full_judge_rubric_on_every_turn(self):
         from harness.campaign.release import SOLVE
         from harness.campaign.solve import solve
 
-        self.assertEqual(self.plan["protocol"]["id"], "open-8h-v2")
+        self.assertEqual(self.plan["protocol"]["id"], "open-8h-v3")
         intro, *rubric, output = self.plan["judge_prompt"].splitlines()
         expected = (SOLVE / "system-prompt.txt").read_text()
         self.assertIn("\n".join(rubric), expected)
@@ -120,16 +120,16 @@ class ResearchTests(TestCase):
             with self.assertRaises(Paused):
                 campaign.execute(db, "solve", parallel=5, limit=2)
             self.assertEqual(db.export()["requests"], 2)
-            deadlines = {
-                k: json.loads(v)["deadline"]
+            start_times = {
+                k: json.loads(v)["started_at"]
                 for k, v in db.db.execute("SELECT k,v FROM records WHERE k LIKE 'solve/%'")
             }
             with self.assertRaises(ValueError):
                 campaign.execute(db, "verify")
             campaign.execute(db, "solve", limit=9, parallel=5)
             self.assertEqual(db.export()["requests"], 8)
-            for key, deadline in deadlines.items():
-                self.assertEqual(db.get(key)["deadline"], deadline)
+            for key, started_at in start_times.items():
+                self.assertEqual(db.get(key)["started_at"], started_at)
 
     def test_pending_claim_is_never_repeated(self):
         with campaign.opened(self.root) as db:

@@ -1,0 +1,61 @@
+{
+  "schema": "math-gym-research/v1",
+  "id": "open-8h-v3",
+  "suite": "open-10-v1",
+  "task_count": 10,
+  "attempts_per_model_task": 1,
+  "mode": "public_tools",
+  "clock": {
+    "id": "active-v1",
+    "counted": ["successful_provider_round_trip", "public_tool_execution"],
+    "excluded": ["relay_queue", "lean_queue", "worker_setup", "pause", "infrastructure_fault", "bookkeeping", "post_run_audit"],
+    "timeout_policy": "charge_lean_compute_limit_retire_worker",
+    "network_policy": "unconfirmed_provider_failure_blocks_replay"
+  },
+  "limits": {
+    "active_seconds": 28800,
+    "model_responses": 512,
+    "tool_calls": 2048,
+    "output_tokens_total": 2097152,
+    "output_tokens_per_response": 65536,
+    "final_answer_reserved_tokens": 65536,
+    "final_answer_reserved_seconds": 600,
+    "lean_check_seconds": 600,
+    "context_bytes": 240000,
+    "answer_bytes": 120000
+  },
+  "container": {
+    "platform": "linux/amd64",
+    "cpus": 2,
+    "memory": "8g",
+    "pids_limit": 256,
+    "network": "none",
+    "read_only_root": true,
+    "cap_drop": "ALL"
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "dependency_policy": "exact_shared_lake_manifest",
+    "cache_policy": "prepare_once_mount_read_only_reuse_resident_lean_for_checks",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+  },
+  "public_tools": [
+    "read_file",
+    "search_mathlib",
+    "check_lean",
+    "submit_proof",
+    "save_progress",
+    "submit_research"
+  ],
+  "network_retries": 0,
+  "token_accounting": "provider_completion_tokens_including_reasoning_when_reported",
+  "missing_token_accounting": "infrastructure_error",
+  "scoring": {
+    "mode": "peer",
+    "no_answer": 0,
+    "missing": null
+  },
+  "official_run_policy": "frozen_before_start_no_budget_extensions_no_manual_proof_edits"
+}

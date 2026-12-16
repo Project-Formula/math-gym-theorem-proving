@@ -16,6 +16,54 @@ class Paused(RuntimeError):
     pass
 
 
+def elapsed_summary(state, overhead, budget):
+    """Only completed work consumes the budget. Civil time is diagnostic."""
+    model = state["provider_seconds"]
+    tools = state["tool_seconds"]
+    now = time.time()
+    elapsed = max(0, state.get("ended_at", now) - state["started_at"])
+    if "paused_at" in state:
+        overhead = dict(overhead)
+        overhead["paused_seconds"] += max(0, now - state["paused_at"])
+    active = model + tools
+    return {
+        "elapsed_seconds": elapsed,
+        "provider_seconds": model,
+        "tool_seconds": tools,
+        "active_seconds": min(active, budget),
+        "remaining_seconds": max(0, budget - active),
+        "overrun_seconds": max(0, active - budget),
+        **overhead,
+        "other_elapsed_seconds": max(0, elapsed - active - sum(overhead.values())),
+    }
+
+
+def timing_records(conn, plan):
+    budget = plan["protocol"]["limits"].get("active_seconds")
+    if budget is None:
+        return {}
+    rows = conn.execute(
+        "SELECT s.k, s.v, o.v FROM records s LEFT JOIN records o ON o.k='overhead/'||s.k "
+        "WHERE s.k LIKE 'solve/%'"
+    )
+    return {
+        k: elapsed_summary(
+            json.loads(state), json.loads(overhead) if overhead else empty_overhead(), budget
+        )
+        for k, state, overhead in rows
+    }
+
+
+def empty_overhead():
+    return {
+        "relay_queue_seconds": 0.0,
+        "lean_queue_seconds": 0.0,
+        "setup_seconds": 0.0,
+        "fault_seconds": 0.0,
+        "paused_seconds": 0.0,
+    }
+
+
 class Ledger:
     def __init__(self, root, plan, *, create=False):
         self.root = Path(root)
@@ -88,6 +136,13 @@ class Ledger:
             self.db.execute("DELETE FROM calls WHERE k=?", (key,))
             self.log(key, "confirmed_not_executed")
 
+    def overhead(self, slot, category, duration):
+        # Each attempt has one owner. Keep waits even if the next dispatch is refused.
+        key = "overhead/" + slot
+        totals = self.get(key) or empty_overhead()
+        totals[category] += max(0, duration)
+        self.put(key, totals)
+
     def request(self, k, actor, body, timeout, provider, limit):
         # The current countdown can change between restarts. Interaction identity is the
         # frozen slot + turn, not a new paid request for each timestamp.
@@ -98,13 +153,22 @@ class Ledger:
             return json.loads(rec[1])
         if self.gate is not None:
             start = time.monotonic()
-            if not self.gate.acquire(timeout=timeout):
-                raise Paused("Waiting for relay exhausted the request deadline")
             try:
-                remaining = timeout - (time.monotonic() - start)
-                if remaining <= 0:
-                    raise Paused("Relay deadline")
-                return self._send(k, actor, body, remaining, provider, limit)
+                while not self.gate.acquire(timeout=0.25):
+                    if (self.root / "STOP").exists():
+                        raise Paused("Stopped while queued for relay")
+            except Paused:
+                if k.startswith("solve/"):
+                    self.overhead(
+                        k.rsplit("/", 1)[0], "relay_queue_seconds", time.monotonic() - start
+                    )
+                raise
+            try:
+                if k.startswith("solve/"):
+                    self.overhead(
+                        k.rsplit("/", 1)[0], "relay_queue_seconds", time.monotonic() - start
+                    )
+                return self._send(k, actor, body, timeout, provider, limit)
             finally:
                 self.gate.release()
         return self._send(k, actor, body, timeout, provider, limit)
@@ -128,8 +192,17 @@ class Ledger:
             )
             self.log(k, "started")
         self.session_calls += 1
-        response = provider(actor, body, timeout)
-        response["received_at"] = time.time()
+        start = time.monotonic()
+        try:
+            response = provider(actor, body, timeout)
+        except Exception:
+            if k.startswith("solve/"):
+                self.overhead(k.rsplit("/", 1)[0], "fault_seconds", time.monotonic() - start)
+            raise
+        # Persist this duration atomically with the receipt for replay after a crash.
+        response = dict(
+            response, provider_seconds=time.monotonic() - start, received_at=time.time()
+        )
         with self.db:
             self.db.execute(
                 "UPDATE calls SET state='done',receipt=? WHERE k=?", (encode(response), k)
@@ -153,6 +226,8 @@ class Ledger:
                 totals[k] += tokens[k]
         return {
             "tokens_by_provider": usage,
+            "scheduling": self.get("latest_scheduling"),
+            "timing": timing_records(self.db, self.plan),
             "requests": self.db.execute("SELECT count(*) FROM calls").fetchone()[0],
             "reserved_micros": self.db.execute(
                 "SELECT coalesce(sum(cost),0) FROM calls"
@@ -176,6 +251,8 @@ def inspect(root):
         if db.execute("SELECT v FROM records WHERE k='plan'").fetchone()[0] != encode(digest(plan)):
             raise ValueError("Ledger does not match plan")
 
+        schedule = db.execute("SELECT v FROM records WHERE k='latest_scheduling'").fetchone()
+
         def states(stage):
             return dict(
                 db.execute(
@@ -188,6 +265,8 @@ def inspect(root):
         return {
             "mode": plan["mode"],
             "solve": states("solve"),
+            "timing": timing_records(db, plan),
+            "scheduling": json.loads(schedule[0]) if schedule else None,
             "review": states("review"),
             "reserved_micros": reserved,
             "solve_slots": len(plan["tasks"]) * len(plan["actors"]),

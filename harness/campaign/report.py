@@ -8,6 +8,7 @@ from harness.peer_review.validate import CRITERIA
 
 from .answers import atomic
 from .review import jobs
+from .state import timing_records
 
 
 def compute(db, inventory):
@@ -106,6 +107,7 @@ def compute(db, inventory):
 
 def publish(db, inventory):
     result = compute(db, inventory)
+    result["timing"] = timing_records(db.db, db.plan)
     root = db.root / "reports"
     status = (
         "模拟数据，禁止发布为模型成绩" if result["mode"] == "demo" else "独立评审，按裁判分别排名"
@@ -135,6 +137,30 @@ def publish(db, inventory):
             check = {True: "通过", False: "未通过", None: "—"}[cell["verified"]]
             lines.append(f"|{cell['task']}|{cell['author']}|{cell['status']}|{check}|{text}|")
         lines.append("")
+    lines += [
+        "## 求解用时（秒）",
+        "",
+        "有效时间包括模型请求往返和本地工具执行。排队、环境准备、故障和暂停单列。详见 report.json。",
+        "",
+        "|题目 / 模型|实际经过|有效|模型|工具|中转排队|本地排队|环境准备|故障|暂停|",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for key, t in sorted(result["timing"].items()):
+        values = [
+            t[field + "_seconds"]
+            for field in (
+                "elapsed",
+                "active",
+                "provider",
+                "tool",
+                "relay_queue",
+                "lean_queue",
+                "setup",
+                "fault",
+                "paused",
+            )
+        ]
+        lines.append("|" + key[6:-4] + "|" + "|".join(f"{x:.3f}" for x in values) + "|")
     atomic(root / "report.md", "\n".join(lines))
     atomic(root / "report.json", result)
     return result
