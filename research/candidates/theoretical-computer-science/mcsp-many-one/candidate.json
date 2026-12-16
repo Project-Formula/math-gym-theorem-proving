@@ -1,0 +1,48 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "theoretical-computer-science/mcsp-many-one",
+  "title": "A deterministic many-one reduction to minimum circuit size",
+  "title_zh": "从 3-SAT 到最小电路规模的多对一归约",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Allender、Grochow、van Melkebeek、Moore、Morgan，Minimum Circuit Size, Graph Isomorphism, and Related Problems，2017，摘要",
+      "url": "https://arxiv.org/abs/1710.09806v1"
+    },
+    {
+      "reference": "Goldberg、Juvekar、Kabanets，Non-Levin NP-Hardness of Implicit MCSP and PAC Learning under Few Assumptions，TR26-091，2026-06-04，摘要及引言 p.3",
+      "url": "https://eccc.weizmann.ac.il/report/2026/091/"
+    },
+    {
+      "reference": "Minimum Circuit Size Problem，问题定义和状态，查阅于 2026-12-16",
+      "url": "https://mcsp.work/index.html"
+    },
+    {
+      "reference": "Stephen Cook，The P versus NP Problem，2006，pp.1–6，图灵机模型及 3-SAT 完全性",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.McspReduction.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "507c8225df9405a49c5579749ef0ed0185c16e014c7f7d06f4f9e82f651ab583",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext"
+    ],
+    "exit_code": 0
+  }
+}

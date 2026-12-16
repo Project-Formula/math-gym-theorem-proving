@@ -10,6 +10,23 @@ from .answers import atomic
 from .review import jobs
 from .state import timing_records
 
+RELATIONS = {
+    "weaker": "弱于",
+    "matches": "复现",
+    "improves": "可能改善",
+    "incomparable": "不可比",
+    "uncertain": "待定",
+    "not_provided": "无基线",
+}
+
+
+def publication_result(rounds):
+    """Count a manuscript once per judge. Never average category codes."""
+    if len(rounds) != 3 or not all(rounds):
+        return "pending"
+    verdict, count = Counter(item["verdict"] for item in rounds).most_common(1)[0]
+    return verdict if count >= 2 else "split"
+
 
 def compute(db, inventory):
     plan = db.plan
@@ -19,7 +36,11 @@ def compute(db, inventory):
     by_key = {(i["task"], i["author"]): i for i in inventory}
     if set(by_key) != expected or len(inventory) != len(expected):
         raise ValueError("Inventory gap or duplicate")
+    reporting = plan["review"].get("reporting", {})
+    bands = reporting.get("verdicts", [])
+    recommendations = defaultdict(dict)
     raw = defaultdict(dict)
+    assessments = defaultdict(dict)
     counts = Counter()
     for id_, job in jobs(plan, inventory):
         j, t, a, n = (job[k] for k in ("judge", "task", "author", "repeat"))
@@ -30,16 +51,39 @@ def compute(db, inventory):
         status = val["status"] if val else "pending"
         counts[status] += 1
         if status == "valid":
-            raw[j, t, a][n] = [val["review"][k]["score"] for k in CRITERIA]
+            review = val["review"]
+            raw[j, t, a][n] = [review[k]["score"] for k in CRITERIA]
+            if bands:
+                recommendations[j, t, a][n] = review["recommendation"]
+            if "comparison" in review:
+                assessments[j, t, a][n] = dict(
+                    **review["comparison"],
+                    evidence=review["progress"]["evidence"],
+                    uncertainty=review["uncertainty"],
+                    literature_citations=review.get("literature_citations", []),
+                    reading=val.get("literature_log", []),
+                    turns=val.get("turns", 1),
+                    provider_seconds=val.get("provider_seconds"),
+                )
     result = {
         "mode": plan["mode"],
         "criteria": list(CRITERIA),
         "counts": dict(counts),
         "judges": {},
+        "review_protocol": plan["review"]["id"],
+        "reporting": reporting,
+        "baselines": plan.get("baselines", {}),
+        "library": plan.get("library", {}),
     }
     for j in actors:
         cells = []
         marks = defaultdict(list)
+        counts_by_author = {
+            a: dict.fromkeys(
+                [*bands, "split", "unable_to_assess", "no_answer", "missing", "pending"], 0
+            )
+            for a in actors
+        }
         for t in tasks:
             values = {}
             for a in actors:
@@ -57,6 +101,17 @@ def compute(db, inventory):
                     scores = [raw[j, t, a][n] for n in (1, 2, 3)]
                     values[a] = [median(x) for x in zip(*scores)]
                     c.update(scores=scores, median=values[a], blind_self=a == j)
+                if assessments[j, t, a]:
+                    c["assessments"] = [assessments[j, t, a].get(n) for n in (1, 2, 3)]
+                if bands:
+                    if not item.get("packet"):
+                        decision = "no_answer" if item["status"] == "no_answer" else "missing"
+                    else:
+                        rounds = [recommendations[j, t, a].get(n) for n in (1, 2, 3)]
+                        c["recommendations"] = rounds
+                        decision = publication_result(rounds)
+                    c["publication"] = decision
+                    counts_by_author[a][decision] += 1
                 cells.append(c)
             if len(values) == len(actors):
                 for a, col in values.items():
@@ -70,7 +125,14 @@ def compute(db, inventory):
         ranking = {}
         if all(len(marks[a]) == len(tasks) * 4 for a in actors):
             ranking = {a: mean(marks[a]) for a in sorted(actors, key=lambda x: mean(marks[x]))}
-        result["judges"][j] = {"cells": cells, "mean_rank": ranking}
+        table = {"cells": cells, "mean_rank": ranking}
+        if bands:
+            table["publication_counts"] = counts_by_author
+            table["dimension_mean_rank"] = {
+                a: {k: mean(marks[a][i :: len(CRITERIA)]) for i, k in enumerate(CRITERIA)}
+                for a in ranking
+            }
+        result["judges"][j] = table
     comparisons = []
     for t in tasks:
         for a, b in combinations(actors, 2):
@@ -105,6 +167,47 @@ def compute(db, inventory):
     return result
 
 
+def publication_lines(table, bands):
+    lines = [
+        "四维平均名次（越小越好）",
+        "",
+        "|作者|数学洞察|数学进展|形式化|表达|",
+        "|---|---|---|---|---|",
+    ]
+    for author, values in table["dimension_mean_rank"].items():
+        lines.append(f"|{author}|" + "|".join(f"{values[k]:.3f}" for k in CRITERIA) + "|")
+    if not table["dimension_mean_rank"]:
+        lines.append("|尚未收齐|—|—|—|—|")
+    lines.extend(
+        [
+            "",
+            "发表建议（每题一次，三轮至少两轮同档才归档，置信度不加权）",
+            "",
+            "|作者|"
+            + "|".join(b.replace("_", " ").title() for b in bands)
+            + "|分歧|无法评价|未作答|缺测|未收齐|",
+            "|---|" + "---|" * (len(bands) + 5),
+        ]
+    )
+    for a, counts in table["publication_counts"].items():
+        keys = [*bands, "split", "unable_to_assess", "no_answer", "missing", "pending"]
+        lines.append(f"|{a}|" + "|".join(str(counts[k]) for k in keys) + "|")
+    lines.extend(
+        [
+            "",
+            "|题目|作者|发表建议汇总|逐轮建议及置信度（1–5）|",
+            "|---|---|---|---|",
+        ]
+    )
+    for cell in table["cells"]:
+        votes = " / ".join(
+            entry["verdict"] + f" ({entry['confidence']})" if entry else "—"
+            for entry in cell.get("recommendations", [])
+        )
+        lines.append(f"|{cell['task']}|{cell['author']}|{cell['publication']}|{votes or '—'}|")
+    return lines + [""]
+
+
 def publish(db, inventory):
     result = compute(db, inventory)
     result["timing"] = timing_records(db.db, db.plan)
@@ -127,23 +230,43 @@ def publish(db, inventory):
                 "平均名次　"
                 + ("　".join(f"{a} {v:.3f}" for a, v in ranking.items()) or "尚未收齐"),
                 "",
-                "|题目|作者|来源|主目标通过|四项分数|",
-                "|---|---|---|---|---|",
+                *(
+                    publication_lines(table, result["reporting"]["verdicts"])
+                    if "publication_counts" in table
+                    else []
+                ),
+                "|题目|作者|来源|主目标通过|四项分数|基线比较（逐轮）|正文引用（逐轮）|",
+                "|---|---|---|---|---|---|---|",
             ]
         )
         for cell in table["cells"]:
             scores = cell.get("median", cell.get("fixed_scores", []))
             text = " / ".join(map(str, scores)) or "—"
             check = {True: "通过", False: "未通过", None: "—"}[cell["verified"]]
-            lines.append(f"|{cell['task']}|{cell['author']}|{cell['status']}|{check}|{text}|")
+            relations = (
+                " / ".join(
+                    RELATIONS[a["relation"]] if a else "—" for a in cell.get("assessments", [])
+                )
+                or "—"
+            )
+            citations = (
+                " / ".join(
+                    ", ".join(a["literature_citations"]) if a and a["literature_citations"] else "—"
+                    for a in cell.get("assessments", [])
+                )
+                or "—"
+            )
+            lines.append(
+                f"|{cell['task']}|{cell['author']}|{cell['status']}|{check}|{text}|{relations}|{citations}|"
+            )
         lines.append("")
     lines += [
         "## 求解用时（秒）",
         "",
         "有效时间包括模型请求往返和本地工具执行。排队、环境准备、故障和暂停单列。详见 report.json。",
         "",
-        "|题目 / 模型|实际经过|有效|模型|工具|中转排队|本地排队|环境准备|故障|暂停|",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "|题目 / 模型|实际经过|有效|模型|工具合计|其中搜索|中转排队|Lean 排队|搜索排队|环境准备|故障|暂停|",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for key, t in sorted(result["timing"].items()):
         values = [
@@ -153,8 +276,10 @@ def publish(db, inventory):
                 "active",
                 "provider",
                 "tool",
+                "search",
                 "relay_queue",
                 "lean_queue",
+                "search_queue",
                 "setup",
                 "fault",
                 "paused",

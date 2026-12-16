@@ -1,0 +1,50 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "probability/fourier-entropy-influence",
+  "title": "The Fourier entropy–influence conjecture",
+  "title_zh": "Fourier 熵与总影响猜想",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "González、MacManus、Pereyra，Further evidence towards the Fourier Entropy-Influence conjecture，2026-06，p.2 FEI Conjecture 及定理 1.3",
+      "url": "https://arxiv.org/abs/2606.00246v2"
+    },
+    {
+      "reference": "Shmalo，Fourier entropy of threshold functions and their compositions，2026-10，摘要",
+      "url": "https://arxiv.org/abs/2610.16069v1"
+    },
+    {
+      "reference": "Shmalo，Entropy and singularity of spectral and pivotal sets in planar percolation，2026-09，摘要",
+      "url": "https://arxiv.org/abs/2609.15388v1"
+    },
+    {
+      "reference": "Shmalo，A sharp within-level Fourier entropy bound for symmetric Boolean functions，2026-11-22，摘要",
+      "url": "https://aixiv.online/abs/2611.02396"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.FourierEntropy.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "9d89cbf1c12bb72cd3c0915f93c7f9223a9f102c053db75f19a65fbdd24b56a3",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

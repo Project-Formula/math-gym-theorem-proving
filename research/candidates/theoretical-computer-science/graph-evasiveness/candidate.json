@@ -1,0 +1,44 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "theoretical-computer-science/graph-evasiveness",
+  "title": "Evasiveness of monotone graph properties",
+  "title_zh": "单调图性质的查询复杂度",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Miller，Evasiveness of Graph Properties and Topological Fixed-Point Theorems，2013，导言及 KSS 情形",
+      "url": "https://arxiv.org/abs/1306.0110v2"
+    },
+    {
+      "reference": "Angel、Borja，The Evasiveness Conjecture and Graphs on 2p Vertices，2016，摘要与十点情形",
+      "url": "https://arxiv.org/abs/1603.04412v1"
+    },
+    {
+      "reference": "Xing、Wu、He、Guo、Shi，Agentic Group Evolution For Frontier Scientific Discovery，2026-12-01，p.14",
+      "url": "https://arxiv.org/abs/2612.00750v1"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.GraphEvasiveness.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "dfe5db88c46af750c6336a6d30253df2941b13735cb90508a32e9cca8bb4716e",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "open-review-v3",
+  "repetitions": 3,
+  "blind_self": true,
+  "timeout_seconds": 600,
+  "max_tokens": 16384,
+  "max_attempts": 2,
+  "confirmed_no_answer": 0,
+  "missing": null,
+  "reporting": {
+    "mode": "C",
+    "verdicts": [
+      "strong_accept",
+      "accept",
+      "weak_accept",
+      "weak_reject",
+      "reject",
+      "strong_reject"
+    ],
+    "rollup": "exact_majority_after_three",
+    "confidence_weighted": false
+  }
+}

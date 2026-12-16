@@ -23,7 +23,11 @@ class Slot:
 class LeanPool:
     """FIFO admission, with actor/attempt affinity for idle resident compilers."""
 
-    def __init__(self, capacity):
+    def __init__(self, capacity, *, search=False):
+        self.search = search
+        self.queue = "search_queue_seconds" if search else "lean_queue_seconds"
+        if search and (type(capacity) is not int or capacity not in (1, 2)):
+            raise ValueError("Search concurrency must be 1 or 2")
         if type(capacity) is not int or not 1 <= capacity <= 5:
             raise ValueError("Lean concurrency must be 1–5")
         self.condition = threading.Condition()
@@ -55,10 +59,10 @@ class LeanPool:
         try:
             slot = self.acquire(owner, lambda: (db.root / "STOP").exists())
         except Paused:
-            db.overhead(key, "lean_queue_seconds", time.monotonic() - start)
+            db.overhead(key, self.queue, time.monotonic() - start)
             raise
         try:
-            db.overhead(key, "lean_queue_seconds", time.monotonic() - start)
+            db.overhead(key, self.queue, time.monotonic() - start)
             if slot.owner != owner:
                 start = time.monotonic()
                 try:
@@ -73,6 +77,8 @@ class LeanPool:
             if (db.root / "STOP").exists():
                 raise Paused("STOP")
             yield slot
+            if self.search:
+                slot.close()
         except BaseException:
             # A dead or timed-out compiler may have unread replies. Never reuse it.
             try:

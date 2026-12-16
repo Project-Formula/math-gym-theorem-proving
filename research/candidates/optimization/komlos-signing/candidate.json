@@ -1,0 +1,42 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "optimization/komlos-signing",
+  "title": "Uniform discrepancy for columns of Euclidean norm at most one",
+  "title_zh": "Komlós 向量符号平衡",
+  "stage": "candidate",
+  "status": "claim_pending",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Guo、Fang、Lu，Vector Balancing via Directional Total Variation，2026-09-10，定理 1.1",
+      "url": "https://arxiv.org/abs/2609.11189v1"
+    },
+    {
+      "reference": "Karingula、Lovett，An elementary proof of the Komlos conjecture，TR26-188，2026-09-17，摘要",
+      "url": "https://eccc.weizmann.ac.il/report/2026/188/"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.KomlosSigning.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "c987c472bde17a1550a2cdfa36f7e8dc629d6431885f0f8f1cf5757388ada492",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

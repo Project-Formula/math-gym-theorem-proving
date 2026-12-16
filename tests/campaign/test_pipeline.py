@@ -7,6 +7,7 @@ from unittest.mock import patch
 from harness.campaign import campaign, demo
 from harness.campaign.answers import Archive, digest, simple
 from harness.campaign.release import suite_rows
+from harness.campaign.report import publication_result
 from harness.campaign.review import jobs, packet, validate_review
 from harness.campaign.state import Paused, Pending
 from harness.providers.router import Router
@@ -36,7 +37,7 @@ class ResearchTests(TestCase):
         from harness.campaign.release import SOLVE
         from harness.campaign.solve import solve
 
-        self.assertEqual(self.plan["protocol"]["id"], "open-8h-v3")
+        self.assertEqual(self.plan["protocol"]["id"], "open-8h-v6")
         intro, *rubric, output = self.plan["judge_prompt"].splitlines()
         expected = (SOLVE / "system-prompt.txt").read_text()
         self.assertIn("\n".join(rubric), expected)
@@ -87,6 +88,45 @@ class ResearchTests(TestCase):
         with self.assertRaises(ValueError):
             store.select()
 
+    def test_publication_majority_split_and_abstention(self):
+        a = {"verdict": "weak_accept", "confidence": 1}
+        b = {"verdict": "weak_reject", "confidence": 5}
+        c = {"verdict": "unable_to_assess", "confidence": 1}
+        self.assertEqual(publication_result([a, a, b]), "weak_accept")
+        self.assertEqual(publication_result([b, c, c]), "unable_to_assess")
+        self.assertEqual(publication_result([a, b, c]), "split")
+        self.assertEqual(publication_result([a, a, None]), "pending")
+        self.assertEqual(publication_result([a, a]), "pending")
+
+    def test_publication_schema_and_evidence(self):
+        b = simple(GOOD)
+        pkt = packet(self.plan["tasks"][0], b, demo.offline_audit([(TASK, b)])[0])
+        r = json.loads(
+            demo.fixture("gpt", {"messages": [{}, {"content": ""}]}, 1)["message"]["content"]
+        )
+        original = r.pop("recommendation")
+        with self.assertRaises(ValueError):
+            validate_review(json.dumps(r), pkt)
+        bands = self.plan["review"]["reporting"]["verdicts"]
+        self.assertEqual(len(set(bands)), 6)
+        for verdict in bands:
+            r["recommendation"] = dict(original, verdict=verdict)
+            self.assertEqual(validate_review(json.dumps(r), pkt), r)
+        for invalid in [
+            {"verdict": "maybe"},
+            {"reason": " "},
+            {"evidence": ["C99"]},
+            {"evidence": ["T1"]},
+            {"verdict": "unable_to_assess"},
+            *({"confidence": value} for value in [0, 6, True, 1.0]),
+        ]:
+            r["recommendation"] = dict(original, **invalid)
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                validate_review(json.dumps(r), pkt)
+        r["recommendation"] = dict(original, verdict="unable_to_assess")
+        r["uncertainty"] = ["Independent novelty cannot be established"]
+        self.assertEqual(validate_review(json.dumps(r), pkt), r)
+
     def test_simulation_replay_no_network(self):
         with (
             patch("socket.socket.connect", side_effect=AssertionError("network")),
@@ -107,6 +147,15 @@ class ResearchTests(TestCase):
                 zeros = [c for c in table["cells"] if "fixed_scores" in c]
                 self.assertEqual(len(zeros), 1)
                 self.assertNotIn("scores", zeros[0])
+                self.assertEqual(zeros[0]["fixed_scores"], [0] * 4)
+                self.assertEqual(zeros[0]["publication"], "no_answer")
+                self.assertNotIn("recommendations", zeros[0])
+                self.assertEqual(table["publication_counts"]["minimax"]["no_answer"], 1)
+                self.assertEqual(table["publication_counts"]["minimax"]["reject"], 0)
+                self.assertEqual(table["publication_counts"]["gpt"]["reject"], 1)
+                self.assertEqual(
+                    table["dimension_mean_rank"]["gpt"], dict.fromkeys(report["criteria"], 2.5)
+                )
             self.assertEqual(len(report["comparisons"]), 6)
             self.assertEqual(status["reserved_micros"], 0)
             for path in (self.root / "blind").glob("*.json"):
@@ -228,6 +277,9 @@ class ResearchTests(TestCase):
             result = campaign.publish(db, db.get("inventory"))
             self.assertFalse(result["complete"])
             self.assertTrue(all(not v["mean_rank"] for v in result["judges"].values()))
+            for table in result["judges"].values():
+                self.assertFalse(table["dimension_mean_rank"])
+                self.assertEqual(table["publication_counts"]["gpt"]["pending"], 1)
             campaign.execute(db, "review", limit=59)
             self.assertTrue(campaign.status(db)["complete"])
 

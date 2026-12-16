@@ -12,6 +12,8 @@ from harness.providers.router import ROUTES, Router, check_profiles
 
 from . import demo
 from .answers import Archive, atomic, digest
+from .baselines import snapshot
+from .library import import_library, load_topic
 from .release import REVIEW, SOLVE, mounts, research_prompts, suite_rows
 from .report import publish
 from .resources import LeanPool
@@ -45,7 +47,7 @@ def profile_fingerprint(profiles):
     )
 
 
-def create(root, demo_tasks=None, dep=None, profiles=None, budget=None):
+def create(root, demo_tasks=None, dep=None, profiles=None, budget=None, literature=None):
     protocol = read(SOLVE / "protocol.json")
     solver_prompt, judge_prompt = research_prompts()
     if demo_tasks is not None:
@@ -78,7 +80,12 @@ def create(root, demo_tasks=None, dep=None, profiles=None, budget=None):
                 raise ValueError("Protocol changed")
         ceilings = {k: v["max_request_micros"] for k, v in profiles.items()}
     protocol.update(task_count=len(tasks), suite=dep["suite"] if dep else "solved-15-v1")
+    baselines = snapshot(protocol["suite"], tasks)
+    if dep and dep.get("baselines_sha256") != digest(baselines):
+        raise ValueError("Release baselines changed. Prepare a fresh release.")
+    library = import_library(literature, protocol["suite"], tasks, baselines)
     plan = {
+        "library": {k: digest(v) for k, v in library.items()},
         "schema": "research-campaign/v1",
         "id": uuid.uuid4().hex,
         "mode": mode,
@@ -90,6 +97,7 @@ def create(root, demo_tasks=None, dep=None, profiles=None, budget=None):
         "solver_prompt": solver_prompt,
         "review": read(REVIEW / "protocol.json"),
         "judge_prompt": judge_prompt,
+        "baselines": baselines,
         "schema_hash": file_sha(REVIEW / "output.schema.json"),
         "code": code_hash(),
         "environment": dep["environment_id"] if dep else "simulation",
@@ -100,6 +108,8 @@ def create(root, demo_tasks=None, dep=None, profiles=None, budget=None):
         "ceilings": ceilings,
     }
     root.mkdir(parents=True, exist_ok=False)
+    for task, item in library.items():
+        atomic(root / "literature" / (plan["library"][task] + ".json"), item)
     atomic(root / "plan.lock.json", plan)
     db = Ledger(root, plan, create=True)
     db.close()
@@ -177,7 +187,7 @@ def verify(db, dep):
             )
         )
         for (row, b, item), audit in zip(queue, results, strict=True):
-            pkt = packet(row, b, audit)
+            pkt = packet(row, b, audit, baseline=db.plan["baselines"].get(row["id"]))
             h = digest(pkt)
             item.update(
                 packet=h,
@@ -204,6 +214,7 @@ def execute(
     parallel=None,
     relay_limit=None,
     lean_parallel=1,
+    search_parallel=1,
 ):
     p = db.plan
     if p["code"] != code_hash() or p["schema_hash"] != file_sha(REVIEW / "output.schema.json"):
@@ -243,6 +254,7 @@ def execute(
         inventory = db.get("inventory")
         if not inventory:
             raise ValueError("Run verification first")
+        topics = {r["id"]: load_topic(db.root, p, r["id"]) for r in p["tasks"]}
         matrix = jobs(p, inventory)
     if db.export()["unresolved"]:
         raise Pending("Request in doubt. Reconcile before continuing.")
@@ -250,11 +262,13 @@ def execute(
     base = db.export()["requests"]
     relay = threading.BoundedSemaphore(relay_limit)
     workers = LeanPool(lean_parallel) if phase == "solve" else None
+    searches = LeanPool(search_parallel, search=True) if workers else None
     if workers:
         settings = {
             "parallel": parallel,
             "relay_limit": relay_limit,
             "lean_parallel": lean_parallel,
+            "search_parallel": search_parallel,
         }
         db.put("scheduling/" + uuid.uuid4().hex, settings)
         db.put("latest_scheduling", settings)
@@ -285,11 +299,21 @@ def execute(
                             return PublicSession(dep, *args)
                     else:
                         session = demo.Session
-                    solve(local, row, actor, dispatch, limit, session, workers)
+                    solve(
+                        local,
+                        row,
+                        actor,
+                        dispatch,
+                        limit,
+                        session,
+                        workers,
+                        searches,
+                        dep["images"]["public"]["id"] if live else None,
+                    )
             else:
                 for job in matrix:
                     if job[1]["judge"] == actor and job[1]["packet"]:
-                        judge(local, job, dispatch, limit, retry)
+                        judge(local, job, dispatch, limit, retry, topic=topics[job[1]["task"]])
         finally:
             local.close()
 
@@ -300,4 +324,5 @@ def execute(
                 future.result()
     finally:
         if workers:
+            searches.close()
             workers.close()

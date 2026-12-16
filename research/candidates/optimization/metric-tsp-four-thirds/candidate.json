@@ -20,12 +20,27 @@
       "url": "https://arxiv.org/abs/2612.22861v1"
     }
   ],
-  "attribution": "本仓库独立撰写题面与 Lean 草案。外部文献仅作数学出处，未收录原文或上游代码。正式入库前复核来源与许可。",
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
   "target": "OpenCandidates.MetricTsp.statement",
   "environment": "protocols/open-8h-v2/protocol.json",
-  "typecheck": "not_run",
+  "typecheck": "passed",
   "semantic_review": "pending",
   "reviewers": [],
   "difficulty": "uncalibrated",
-  "pilot": "not_run"
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "27f4b36de0977d4654c605a1fea17fae33bf7c3bbbf6e38619d12d1c60747b39",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
 }

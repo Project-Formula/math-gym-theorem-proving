@@ -97,7 +97,7 @@ def checks(code, facts, target):
                 diagnostics=diagnostics(code, facts.get("diagnostics") or ""), limitations=notes)
 
 
-def load_task(entry):
+def load_task(entry, *, full_problem=False):
     folder = ROOT / entry["public"]
     if folder != ROOT / "tasks/public" / entry["id"] or ".." in folder.parts:
         raise ValueError("Unexpected task path")
@@ -107,7 +107,10 @@ def load_task(entry):
         return read_checked(folder / name, meta["files_sha256"][name])
 
     # Omit the binary leaderboard grading policy and solver instructions.
-    return meta["target"], dict(problem=read("PROBLEM.md").split("\n## ", 1)[0].strip(),
+    problem = read("PROBLEM.md")
+    if not full_problem:
+        problem = problem.split("\n## ", 1)[0]
+    return meta["target"], dict(problem=problem.strip(),
                                 foundation=read("Foundation.lean"), target=lines("T", read("Task.lean")))
 
 

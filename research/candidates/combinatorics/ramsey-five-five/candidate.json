@@ -1,0 +1,46 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "combinatorics/ramsey-five-five",
+  "title": "A monochromatic five-clique on 43 vertices",
+  "title_zh": "43 点上的单色五团",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Exoo，A lower bound for R(5,5)，JGT 13，1989，42 点构造",
+      "url": "https://doi.org/10.1002/jgt.3190130113"
+    },
+    {
+      "reference": "Angeltveit、McKay，R(5,5) ≤ 46，2025-09-01，主结果",
+      "url": "https://arxiv.org/abs/2409.15709v2"
+    },
+    {
+      "reference": "Ramsey Graph Repository，R(5,5) 条目及数据编号 5-5-42-1，2026-12-16 查阅",
+      "url": "https://www.ramseygraphs.org/cell/5/5"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.RamseyFive.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "227d5a6c8c204955075f2888c97f19ebfff20c3cf3dbec3686dbcb5f5085b0e5",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

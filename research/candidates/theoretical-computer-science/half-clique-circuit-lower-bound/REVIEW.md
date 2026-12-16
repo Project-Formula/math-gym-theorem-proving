@@ -1,21 +1,32 @@
-# 半数顶点 CLIQUE 的一般布尔电路下界 · 选题记录
+# 半数顶点 CLIQUE 的一般布尔电路下界 · 复核笔记
 
-[题面](PROBLEM.md) · [Lean 草案](Statement.lean) · [来源和状态](candidate.json)
+[题面](PROBLEM.md) · [声明](Statement.lean) · [元数据](candidate.json)
 
-## 问题范围与公开进展
+## 范围与关系
 
-这是沿 [Andrades 研究的半数顶点 CLIQUE](https://arxiv.org/pdf/2611.41792v1#page=2) 去掉否定门预算后的问题。是本基准对一般电路下界目标的具体表述，不是其定理 1.1 的原述。[Kardeş](https://arxiv.org/abs/2612.00464v1) 也讨论否定门数量受限的电路。二者的受限结论都不能直接解决本题，冻结前还需核查后续工作。
+非一致、可共享、扇入二、任意 NOT。顶点数与边位数多项式相关。半数团为 NP 完全问题。从 1 ≤ k ≤ m 的 CLIQUE 出发，先添 m 个彼此相邻且连接全部原顶点的新点，再添 2k 个孤立点，得到 2(m+k) 点。大小 m+k 的团必用至少 k 个原顶点，原图中的 k 团也可扩充到该大小。对同一输入长度，归约结果长度可能不同，但只需为多项式范围内的每种输出长度并列模拟并选取对应输出。故本题等价于 NP ⊈ P/poly，足以推出 P ≠ NP，逆推未知。
 
-半数顶点 CLIQUE 属于 NP。因为边位数是 n(n − 1)/2，以顶点数或输入长度计的多项式规模等价。若本命题成立，则 NP 中有语言不属于 P/poly，从而 P ≠ NP。这是足以推出分离的强目标，不能把反向蕴涵当成已知结论。参见 [Umans 讲义](https://users.cs.duke.edu/~reif/courses/complectures/Umans/lec6c.pdf)。
+## 进展与差距 · 2026-12-16
 
-## 语义和边界
+Andrades 定理 1.1 对向下取整给出多项式规模所需 NOT 数至少 (log₂ n)/2 − log₂ log₂ n − O(1)。Kardeş §1、§4 对向上取整给出 log₂ n − (4+ε) log₂ log₂ n 级下界。奇数规模不可直接混用。这里 ε 是任意固定正数。这些是门种预算约束，仍缺不限否定的一般超多项式界。
 
-输入只含 u<v 的点对。n=4,5 时函数等于全部边位的 OR，n=6 时要求三角形。单个节点只依赖较早节点，求值表应存在且唯一，正式化前要在 Lean 中核实。输入节点计入规模至多带来多项式开销。量词顺序为任意指数、任意起点、存在更大规模，允许不同规模选不同电路。
+Mishra、Santhanam 的一般 B₂ 电路 4ℓ − O(log ℓ) 下界中，ℓ 为输入位数，函数是 P 中另一显式函数。不应移植成半数团的超线性界。
 
-## 互评时容易混淆之处
+## 语义与边界
 
-重点区分允许共享的电路与公式、任意否定与受限否定、固定团大小与随顶点数增长的团大小。限制计算模型所得的成果应明确保留限制。
+∀ d,N ∃ n ≥ max(4,N)，同一 n 排除全部规模 ≤ nᵈ 的电路。按前驱序唯一确定求值表。n=4,5 是边位 OR，n=6 为三角形。常数节点计费，零节点没有输出。
 
-## 待复核
+**完整否定**　存在 d 和 N，所有 n ≥ max(4,N) 都有至多 nᵈ 节点、对所有该阶输入正确的电路。允许各阶分别选择。
 
-以上为初查。仍需复查最新论文和可能的反例，核对定义、量词和完整否定，批量检查声明，排除依赖泄题，记录两位独立复核者的意见。当前没有验收结论或难度数据。
+## 八小时内可独立检查的成果
+
+可验收对全部规模有效的下界或保留规模参数和门种的归约。公式树、单调电路和固定 k 的结果都要标出限制。
+
+## 取证与待核
+
+- [1. Stephen Cook，The P versus NP Problem，2006，pp.4–5 及 p.8，NP 完全性与非一致电路](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
+- [2. Andrades，Circuit complexity of CLIQUE with a logarithmic negation budget，v1，2026，第 1–2 页、定理 1.1](https://arxiv.org/abs/2611.41792v1)
+- [3. Kardeş，Nearly Optimal Negation Bounds for Monotone Boolean Functions，v1，2026](https://arxiv.org/abs/2612.00464v1)
+- [4. Mishra、Santhanam，An Explicit 4n-O(log(n)) Size Lower Bound against General Boolean Circuits，ECCC TR26-260，修订 1，2026-11-03](https://eccc.weizmann.ac.il/report/2026/260/)
+
+初查未见覆盖上述完整命题的公认解决。仍需两位独立审阅者核对文献、完整否定与声明，排查依赖中可直接调用的答案。

@@ -1,0 +1,55 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "combinatorics/union-closed",
+  "title": "Frankl’s union-closed sets conjecture",
+  "title_zh": "Frankl 并封闭集族猜想",
+  "stage": "candidate",
+  "status": "claim_pending",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Gilmer，A constant lower bound for the union-closed sets conjecture，2022-11，摘要",
+      "url": "https://arxiv.org/abs/2211.09055v2"
+    },
+    {
+      "reference": "Scandone，A proof of the union-closed sets conjecture，2023-02-08，撤稿说明",
+      "url": "https://arxiv.org/abs/2302.03484v2"
+    },
+    {
+      "reference": "Shao、Zhou，A frequency bound above 0.4042 for union-closed families，2026-12-13，摘要",
+      "url": "https://aixiv.online/abs/2612.04396"
+    },
+    {
+      "reference": "Kaibo Wang，A Lean proof of the union-closed sets conjecture for families with at most 78 members，2026-12-14，摘要",
+      "url": "https://aixiv.online/abs/2612.04921"
+    },
+    {
+      "reference": "Morris’s asymptotic conjecture，2026-09，题名和范围",
+      "url": "https://aixiv.online/abs/2609.02352"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.UnionClosed.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "1dbf4dc99ca40b2c6002e439024b7721ba12b54eb4ffe402c176dae742aea869",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  },
+  "claim_note": "全称证明已撤回，另有相邻命题被索引误标。保守隔离，不视为已解。"
+}

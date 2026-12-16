@@ -1,21 +1,29 @@
-# 线性阈值函数的 BKS 低阶 Fourier 权重猜想 · 选题记录
+# 线性阈值函数的 BKS 低阶 Fourier 权重猜想 · 复核笔记
 
-[题面](PROBLEM.md) · [Lean 草案](Statement.lean) · [来源和状态](candidate.json)
+[题面](PROBLEM.md) · [声明](Statement.lean) · [元数据](candidate.json)
 
-## 问题范围与公开进展
+## 范围与关系
 
-[Fang、Wang 的式 (1)](https://arxiv.org/pdf/2608.27908v2#page=2) 给出猜想形式并追溯到 Benjamini、Kalai 和 Schramm。其定理 4 的常数是 0.55100929，目标 2/π ≈ 0.63662。还需复核后续改进。多数函数渐近逼近所猜常数，问题要求对所有维度与所有仿射阈值函数给出一致下界。
+原始备注 3.7 讨论加权多数的极值。此处依据 Fang、Wang 式 (1) 取仿射阈值版的普遍下界方向。奇数多数函数的极限给出反方向。与 [Solved 15](../../../../tasks/public/probability/ltf-low-degree-fourier-weight/PROBLEM.md) 同对象、同零点约定和同常数项，旧阈值较弱，建议只作备选，不能把两者计成两种研究方向。
 
-与 [Solved 15 中的 LTF 题](../../../../tasks/public/probability/ltf-low-degree-fourier-weight/PROBLEM.md) 同一数学对象，常数不同。本草案对系数直接全称量化，不导入旧题、旧证明或评测档案。保留独立 ID。若基准要求与旧题研究方向完全不重叠，可把本题仅用作两组间的校准。
+## 进展与差距 · 2026-12-16
 
-## 语义和边界
+Fang、Wang v2 式 (1) 与定理 4 区分 2/π ≈ 0.636620 和已给出的 0.7423² = 0.55100929。后者恰为旧题。前者要求任意仿射阈值，包括偏置。
 
-n=0 时只剩常数项，权重为 1。全零系数和零偏置按正号处理，也给出 1。删去常数项会在常数函数上产生伪反例。三变量多数函数给出 3/4。
+## 语义与边界
 
-## 互评时容易混淆之处
+均匀和分母为 2ⁿ。n=0 权重为 1，全零系数按正号也为 1。删常数项会给出伪反例。三元多数为 3/4。
 
-分清全体函数上的弱常数、特定函数族上的目标常数和完整结论。复现已知数学结果可以构成 Lean 进展，不能因复现而声称取得新的数学界。
+**完整否定**　给出一组有限维的实权重和偏置，含常数项的低阶权重严格小于 2/π。
 
-## 待复核
+## 八小时内可独立检查的成果
 
-以上为初查。仍需复查最新论文和可能的反例，核对定义、量词和完整否定，批量检查声明，排除依赖泄题，记录两位独立复核者的意见。当前没有验收结论或难度数据。
+可单独验收某族所有维度的一致下界，或全体函数上有定量增益的弱界。重现旧常数只记形式化，不称新界。
+
+## 取证与待核
+
+- [1. Benjamini、Kalai、Schramm，Noise Sensitivity of Boolean Functions and Applications to Percolation，v2，2000，p.27 备注 3.7](https://arxiv.org/abs/math/9811157v2)
+- [2. Fang、Wang，A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1 Fourier Weight for Linear Threshold Functions，v2，2026，第 2 页式 (1) 及定理 4](https://arxiv.org/abs/2608.27908v2)
+- [3. De、Diakonikolas、Servedio，A robust Khintchine inequality，v2，2013，BKS 常数](https://arxiv.org/abs/1207.2229v2)
+
+初查未见覆盖上述完整命题的公认解决。仍需两位独立审阅者核对文献、完整否定与声明，排查依赖中可直接调用的答案。

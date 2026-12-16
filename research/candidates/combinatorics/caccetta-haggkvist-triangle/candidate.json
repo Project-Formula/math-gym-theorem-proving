@@ -8,20 +8,43 @@
   "literature_checked_at": "2026-12-16",
   "sources": [
     {
+      "reference": "Chucheng Xiang，Improved Out-Degree Density Thresholds，2026-12，v1，定理 1.1",
+      "url": "https://hexagonmath.org/pdf/2612.00396v1"
+    },
+    {
       "reference": "Hladký、Král’、Norin，Counting flags in triangle-free digraphs，v4，2016，导言及主定理",
       "url": "https://arxiv.org/abs/0908.2791v4"
     },
     {
       "reference": "Grzesik、Jaworska、Kuc，Minimum outdegree forcing directed cycles，v1，2026，导言与引理 4.1",
       "url": "https://arxiv.org/abs/2611.22909v1"
+    },
+    {
+      "reference": "Chucheng Xiang，Hexagon 2612.00396v1，2026-12-04，来源及证书说明，CC BY 4.0",
+      "url": "https://hexagonmath.org/2612.00396v1"
     }
   ],
-  "attribution": "本仓库独立撰写题面与 Lean 草案。外部文献仅作数学出处，未收录原文或上游代码。正式入库前复核来源与许可。",
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
   "target": "OpenCandidates.DirectedTriangle.statement",
   "environment": "protocols/open-8h-v2/protocol.json",
-  "typecheck": "not_run",
+  "typecheck": "passed",
   "semantic_review": "pending",
   "reviewers": [],
   "difficulty": "uncalibrated",
-  "pilot": "not_run"
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "9745eff4a28dd74c4295c14e69638177b1ed5c1c37fdd7cfc76d05bb164be8f3",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
 }

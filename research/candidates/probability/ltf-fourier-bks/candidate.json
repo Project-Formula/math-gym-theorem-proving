@@ -8,6 +8,10 @@
   "literature_checked_at": "2026-12-16",
   "sources": [
     {
+      "reference": "Benjamini、Kalai、Schramm，Noise Sensitivity of Boolean Functions and Applications to Percolation，v2，2000，p.27 备注 3.7",
+      "url": "https://arxiv.org/abs/math/9811157v2"
+    },
+    {
       "reference": "Fang、Wang，A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1 Fourier Weight for Linear Threshold Functions，v2，2026，第 2 页式 (1) 及定理 4",
       "url": "https://arxiv.org/abs/2608.27908v2"
     },
@@ -16,12 +20,27 @@
       "url": "https://arxiv.org/abs/1207.2229v2"
     }
   ],
-  "attribution": "本仓库独立撰写题面与 Lean 草案。外部文献仅作数学出处，未收录原文或上游代码。正式入库前复核来源与许可。",
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
   "target": "OpenCandidates.LtfBks.statement",
   "environment": "protocols/open-8h-v2/protocol.json",
-  "typecheck": "not_run",
+  "typecheck": "passed",
   "semantic_review": "pending",
   "reviewers": [],
   "difficulty": "uncalibrated",
-  "pilot": "not_run"
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "97300c3fffc22e47518ae608a4c2b6e9128cb0268912d3ed6706f6fbdd1aab8f",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
 }

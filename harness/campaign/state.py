@@ -30,6 +30,7 @@ def elapsed_summary(state, overhead, budget):
         "elapsed_seconds": elapsed,
         "provider_seconds": model,
         "tool_seconds": tools,
+        "search_seconds": state.get("search_seconds", 0.0),
         "active_seconds": min(active, budget),
         "remaining_seconds": max(0, budget - active),
         "overrun_seconds": max(0, active - budget),
@@ -58,6 +59,7 @@ def empty_overhead():
     return {
         "relay_queue_seconds": 0.0,
         "lean_queue_seconds": 0.0,
+        "search_queue_seconds": 0.0,
         "setup_seconds": 0.0,
         "fault_seconds": 0.0,
         "paused_seconds": 0.0,

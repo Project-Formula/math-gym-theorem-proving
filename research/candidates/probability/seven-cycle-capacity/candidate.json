@@ -1,0 +1,46 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "probability/seven-cycle-capacity",
+  "title": "Tightness of the theta bound for the seven-cycle",
+  "title_zh": "七圈零差错容量能否达到 θ 界",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Lovász，On the Shannon Capacity of a Graph，IEEE Trans. IT 25，1979，p.5 推论 5",
+      "url": "https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf"
+    },
+    {
+      "reference": "Itty、Rosin、Carstensen、Reichman，Improved lower bounds for the Shannon capacity of odd cycles，2026-07，p.2 定理 1",
+      "url": "https://arxiv.org/abs/2607.21517v2"
+    },
+    {
+      "reference": "Optimization Constants，9a，KawaneC72026 条目及 700 次幂整数，2026-12-16 查阅",
+      "url": "https://teorth.github.io/optimizationproblems/constants/9a.html"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.SevenCycle.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "72a4d8a25447d5db2c55bbf0477d29bcc29ca5f941ac97eb7bd2a663b23845f9",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

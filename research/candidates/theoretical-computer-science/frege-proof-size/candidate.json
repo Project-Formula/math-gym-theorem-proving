@@ -1,0 +1,52 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "theoretical-computer-science/frege-proof-size",
+  "title": "A superpolynomial size lower bound for Frege proofs",
+  "title_zh": "经典 Frege 系统的证明规模",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Cook、Reckhow，The Relative Efficiency of Propositional Proof Systems，1979，§§1–2，一般系统与 Frege 系统",
+      "url": "https://www.cs.toronto.edu/~sacook/homepage/cook_reckhow.pdf"
+    },
+    {
+      "reference": "Xing、Wu、He、Guo、Shi，Agentic Group Evolution For Frontier Scientific Discovery，2026-12-01，p.14",
+      "url": "https://arxiv.org/abs/2612.00750v1"
+    },
+    {
+      "reference": "Alekseev 等，Hard Instances for Strong Semantic Proof Systems，TR26-316，2026-11，受限模型",
+      "url": "https://eccc.weizmann.ac.il/report/2026/316/"
+    },
+    {
+      "reference": "Uezato、Sonoda，Uniform Subexponential TC⁰-Frege Refutations of CNFs，2026-12-03，摘要应用 1",
+      "url": "https://arxiv.org/abs/2612.06123v1"
+    },
+    {
+      "reference": "Xiao，Exponential Lower Bounds for AC⁰[p]-Frege on Tseitin Formulas，2026-12-14，摘要",
+      "url": "https://arxiv.org/abs/2612.22450v1"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.FregeSize.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "d0d2748dfe068cc922107273e6655a2ba535d64e1ae33125fe2785794f141f8f",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext"
+    ],
+    "exit_code": 0
+  }
+}

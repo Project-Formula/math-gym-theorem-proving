@@ -1,0 +1,48 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "theoretical-computer-science/directed-reachability-bp",
+  "title": "Branching programs for directed reachability",
+  "title_zh": "有向可达性的分支程序下界",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Dinesh、Koroth、Sarma，Characterization and Lower Bounds for Branching Program Size，2017，§1",
+      "url": "https://arxiv.org/abs/1604.07200v2"
+    },
+    {
+      "reference": "Potechin，Bounds on monotone switching networks for directed connectivity，2016，摘要",
+      "url": "https://arxiv.org/abs/0911.0664v7"
+    },
+    {
+      "reference": "Edenhofer，A Space-space Trade-off for Directed st-Connectivity，2026-02，摘要",
+      "url": "https://arxiv.org/abs/2602.21088v1"
+    },
+    {
+      "reference": "Dinesh、Sasidharan，Space Complexity of Reachability in Simple Path Graphs，2026-10，摘要",
+      "url": "https://arxiv.org/abs/2610.27879v1"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.DirectedBP.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "65cca9418782b5f9d5299f96f73612e83fae0307d6cd04057d5f60af102c88b5",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext"
+    ],
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "combinatorics/hadamard-orders",
+  "title": "Hadamard matrices of all admissible orders",
+  "title_zh": "Hadamard 矩阵的存在阶数",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Egan、Kotsireas、London、Ó Catháin，Recent progress in the construction of Hadamard matrices，2026-12-13，§1 及附录",
+      "url": "https://arxiv.org/abs/2610.27175v3"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.HadamardOrders.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "4243e0ac7f4b4e4999f31077617f8f877f89933aacefff1cf2765dd8981bfac6",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

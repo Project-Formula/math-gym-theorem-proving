@@ -19,15 +19,18 @@ from harness.lean_tasks.evaluation import (
 from harness.lean_tasks.grade import load_task
 from harness.lean_tasks.source import write_json
 
-SOLVE = ROOT / "protocols/open-8h-v3"
-REVIEW = ROOT / "protocols/open-review-v1"
+from .answers import digest
+from .baselines import snapshot
+
+SOLVE = ROOT / "protocols/open-8h-v6"
+REVIEW = ROOT / "protocols/open-review-v4"
 
 
 def research_prompts():
     """Keep the scoring block identical without giving solvers judge-only directives."""
     solver = (SOLVE / "system-prompt.txt").read_text()
     judge = (REVIEW / "system.zh.txt").read_text()
-    # open-review-v1 encloses its rubric between the role and output instructions.
+    # open-review-v4 encloses its rubric between the role and output instructions.
     rubric = "\n".join(judge.splitlines()[1:-1])
     if not rubric or not solver.rstrip().endswith(rubric):
         raise ValueError("Solver and judge rubrics differ")
@@ -93,10 +96,12 @@ def hashes(base):
 
 def prepare_release(dest, suite, tasks, dependencies, toolchain, image):
     rows = suite_rows(suite, tasks)
+    baseline_hash = digest(snapshot(suite, rows))
     # Inspect never pulls an image. Require the benchmark's public offline base.
     info = json.loads(subprocess.check_output(["docker", "image", "inspect", image]))[0]
     if (
         info["Config"]["Entrypoint"] != ["python3", "-m", "harness.lean_tasks.eval_worker"]
+        or info["Config"].get("Volumes")
         or info["Os"] != "linux"
         or info["Architecture"] != "amd64"
     ):
@@ -109,7 +114,7 @@ def prepare_release(dest, suite, tasks, dependencies, toolchain, image):
         protocol.update(task_count=len(rows), suite=suite)
         write_json(spec / "protocol.json", protocol)
         dep = prepare(dest, dependencies, toolchain, manifest={"tasks": rows}, spec=spec)
-    dep.update(research_overlay={}, suite=suite, tasks=rows)
+    dep.update(research_overlay={}, suite=suite, tasks=rows, baselines_sha256=baseline_hash)
     for role in ("public", "judge"):
         dep["images"][role] = {"id": info["Id"], "tag": image}
         dep["research_overlay"][role] = hashes(dest / role)
@@ -140,8 +145,9 @@ def research_problem(row):
     """Keep mathematical content and target lines. Omit obsolete award text and provider links."""
     from harness.peer_review.prepare import load_task as load_public
 
-    _, problem = load_public(row)
-    if row.get("status_at_freeze") == "open":
+    is_open = row.get("status_at_freeze") == "open"
+    _, problem = load_public(row, full_problem=is_open)
+    if is_open:
         return problem
     text = problem["problem"]
     # The solved calibration packets predate partial credit. Do not send their

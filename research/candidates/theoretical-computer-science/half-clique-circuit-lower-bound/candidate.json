@@ -8,6 +8,10 @@
   "literature_checked_at": "2026-12-16",
   "sources": [
     {
+      "reference": "Stephen Cook，The P versus NP Problem，2006，pp.4–5 及 p.8，NP 完全性与非一致电路",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf"
+    },
+    {
       "reference": "Andrades，Circuit complexity of CLIQUE with a logarithmic negation budget，v1，2026，第 1–2 页、定理 1.1",
       "url": "https://arxiv.org/abs/2611.41792v1"
     },
@@ -16,16 +20,31 @@
       "url": "https://arxiv.org/abs/2612.00464v1"
     },
     {
-      "reference": "Umans，Monotone Circuit Lower Bounds，Lecture 6c，NP 与 P/poly",
-      "url": "https://users.cs.duke.edu/~reif/courses/complectures/Umans/lec6c.pdf"
+      "reference": "Mishra、Santhanam，An Explicit 4n-O(log(n)) Size Lower Bound against General Boolean Circuits，ECCC TR26-260，修订 1，2026-11-03",
+      "url": "https://eccc.weizmann.ac.il/report/2026/260/"
     }
   ],
-  "attribution": "本仓库独立撰写题面与 Lean 草案。外部文献仅作数学出处，未收录原文或上游代码。正式入库前复核来源与许可。",
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
   "target": "OpenCandidates.HalfClique.statement",
   "environment": "protocols/open-8h-v2/protocol.json",
-  "typecheck": "not_run",
+  "typecheck": "passed",
   "semantic_review": "pending",
   "reviewers": [],
   "difficulty": "uncalibrated",
-  "pilot": "not_run"
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "1b8d499abb263f13a622e798ed51887e7fa107eed8695ae1f0b7d710ea5a934d",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
 }

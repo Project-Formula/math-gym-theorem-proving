@@ -68,7 +68,8 @@
     ],
     "confirmed_no_answer": 0,
     "missing": null,
-    "protocol": null
+    "protocol": "open-review-v4",
+    "max_round_trips": 24
   },
   "report": {
     "rank_within_judge": "mean_of_per_task_per_criterion_midranks",

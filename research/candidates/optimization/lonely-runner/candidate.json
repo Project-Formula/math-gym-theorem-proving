@@ -1,0 +1,54 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "optimization/lonely-runner",
+  "title": "Simultaneous separation in the lonely runner conjecture",
+  "title_zh": "孤独跑者的同步距离下界",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Sungkawichai、Trakulthongchai，Eleven, twelve, and thirteen lonely runners，2026-11-28，猜想 1.2、定理 1.3",
+      "url": "https://arxiv.org/abs/2604.23906v3"
+    },
+    {
+      "reference": "Allikvere，Fourteen and fifteen lonely runners，2026-09-24，摘要",
+      "url": "https://arxiv.org/abs/2609.02604v2"
+    },
+    {
+      "reference": "Fei Peng，Relections and lonely runners，2026-12-13，摘要",
+      "url": "https://arxiv.org/abs/2612.20846v1"
+    },
+    {
+      "reference": "Priority note: new cases of the Lonely Runner Conjecture，2026-12-15，索引摘要第 2 项",
+      "url": "https://aixiv.online/abs/2612.04941"
+    },
+    {
+      "reference": "Hu、Jing，Near optimal gap in the Lonely Runner Conjecture，v1，2026-10-16，摘要",
+      "url": "https://arxiv.org/abs/2610.23790v1"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.LonelyRunner.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "3d17ea0828e5ab4088d9d1a0c1355038452cbd251b1831a843a8933ce4bf9fc6",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

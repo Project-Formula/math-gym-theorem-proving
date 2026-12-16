@@ -1,0 +1,42 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "optimization/tuza-triangle-cover",
+  "title": "Tuza’s triangle packing and covering conjecture",
+  "title_zh": "Tuza 三角形边打包与覆盖猜想",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Nguyen Minh Vuong，A third of the way from 3 to 2，2026-12-08，§1 pp.1–2，定理 1 及文献 6–7",
+      "url": "https://arxiv.org/abs/2612.12882v1"
+    },
+    {
+      "reference": "Kandasamy，Tuza’s Conjecture for Graphs of Maximum Degree at Most 10，v1，2026-10-11，摘要",
+      "url": "https://arxiv.org/abs/2610.15269v1"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.TuzaCover.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "bd83507391f1b933af4c176357b9111c707308e05c3144023647feb10e5c1bd3",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

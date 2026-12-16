@@ -1,0 +1,191 @@
+{
+  "schema": "math-gym-open-baselines/v1",
+  "as_of": "2026-12-16",
+  "stage": "research_review",
+  "audience": "maintainers",
+  "tasks": [
+    {
+      "id": "theoretical-computer-science/uniform-three-sat",
+      "target": "OpenCandidates.UniformThreeSat.statement",
+      "title": "Polynomial time for 3-SAT",
+      "title_zh": "3-SAT 不存在统一多项式时间算法",
+      "problem_sha256": "e0693c7d256dbc0d0fd9fbdf451f68f445506438c3454ff3f0cf89f39ea785d6",
+      "statement_sha256": "27b2869de30e2f2b6a3b48e1ae1e0efb5b874b70eb3e0264ada4e0273d0f3de7",
+      "baseline_file": "uniform-three-sat.md",
+      "comparison": "精确三文字、统一单带机。按编码位长 L 比较最坏时间，另记变量数。",
+      "remaining": "要排除所有固定机器和固定多项式指数。",
+      "review_focus": "独立核验单带模拟、变量重编号和合法输入识别的多项式开销。对任何新算法直接检查最坏时间的参数及确定性。",
+      "baseline_sha256": "4cb8422f86cf4ea5938e8bdb6bb878fdc88a8a8ce9a856a221b0a2a630d04591",
+      "sources": [
+        "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf",
+        "https://www.claymath.org/millennium/p-vs-np/",
+        "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
+        "https://arxiv.org/pdf/2612.03668v1#page=1"
+      ]
+    },
+    {
+      "id": "theoretical-computer-science/half-clique-circuit-lower-bound",
+      "target": "OpenCandidates.HalfClique.statement",
+      "title": "A circuit lower bound for half-clique",
+      "title_zh": "半数顶点 CLIQUE 的一般布尔电路下界",
+      "problem_sha256": "0b68c92aedc95859f44d4d71e60fed9e794f12bbaf2f9444eefa86b9bf327a82",
+      "statement_sha256": "1b8d499abb263f13a622e798ed51887e7fa107eed8695ae1f0b7d710ea5a934d",
+      "baseline_file": "half-clique-circuit-lower-bound.md",
+      "comparison": "不限 NOT，扇入二且允许共享。M = n(n−1)/2 个输入都必要，限制 NOT 的结果单列。",
+      "remaining": "要在任意起点之后找到一个规模，使该规模的所有 nᵈ 大小电路均失败。",
+      "review_focus": "核对引用论文的门基、按节点计费和常数代入，并审核奇偶规模转换。不要把作者附注中尚待公开的更强界当作定理。",
+      "baseline_sha256": "76a55521705ef5b44c05f7bb38c870aa1410a398dc645e755455320960444794",
+      "sources": [
+        "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf",
+        "https://arxiv.org/pdf/2611.41792v1#page=2",
+        "https://arxiv.org/pdf/2612.00464v1#page=3"
+      ]
+    },
+    {
+      "id": "theoretical-computer-science/graph-evasiveness",
+      "target": "OpenCandidates.GraphEvasiveness.statement",
+      "title": "Evasiveness of monotone graph properties",
+      "title_zh": "单调图性质的查询复杂度",
+      "problem_sha256": "6bd11cf846083389d0303acc0bc468d7678e3feec518e820e3bffe4bace40d5d",
+      "statement_sha256": "dfe5db88c46af750c6336a6d30253df2941b13735cb90508a32e9cca8bb4716e",
+      "baseline_file": "graph-evasiveness.md",
+      "comparison": "所有 n 已有 n²/3 − o(n²) 一般下界。素数幂与 n=6 已达全部边数。",
+      "remaining": "需对每一种非平凡、同构不变、单调递增性质及每棵正确树给出真实最坏输入。",
+      "review_focus": "复核十点情形的最新限制，特别检查文献是否采用单调递减约定。比较前应统一取补或取反的方向。",
+      "baseline_sha256": "f11bb24bd3bb8209ac9873070b97d945a78822a7433bcf611c75c60fe6bc8442",
+      "sources": [
+        "https://epubs.siam.org/doi/10.1137/120888703",
+        "https://arxiv.org/pdf/1306.0110v2#page=15",
+        "https://arxiv.org/pdf/1603.04412v1",
+        "https://arxiv.org/pdf/2612.00750v1#page=14"
+      ]
+    },
+    {
+      "id": "theoretical-computer-science/log-rank",
+      "target": "OpenCandidates.LogRank.statement",
+      "title": "The log-rank conjecture",
+      "title_zh": "确定性通信的对数秩猜想",
+      "problem_sha256": "f66f024a9a7519c7873313c4e1fb99d44de0d60cadb35aa1c1ff0f47429704ad",
+      "statement_sha256": "c687dcbabc33b761d3faaaec2b471d488a90f29daf0cfe7998d76bff6891f354",
+      "baseline_file": "log-rank.md",
+      "comparison": "实秩 r。一般上界 O(√r)，近期报告 O(∛r log⁷(2r))，均高于目标多对数级。",
+      "remaining": "需找到统一 C、k，让每个非空 0/1 矩阵都有成本至多 C(1+⌊log₂(r+1)⌋)ᵏ 的协议。",
+      "review_focus": "核对 Song 与 Zhang 最新版本及其矩形递归证明。若采用符号矩阵，先核实秩平移和零秩处理。",
+      "baseline_sha256": "5c0935c16a0bfb034832851cf88c842f0fd17e5f293f4627f883c20c2657c530",
+      "sources": [
+        "https://arxiv.org/pdf/2311.18524#page=1",
+        "https://hexagonmath.org/pdf/2612.01226v1#page=2",
+        "https://arxiv.org/pdf/2608.01812v1"
+      ]
+    },
+    {
+      "id": "combinatorics/caccetta-haggkvist-triangle",
+      "target": "OpenCandidates.DirectedTriangle.statement",
+      "title": "The Caccetta–Häggkvist conjecture for directed triangles",
+      "title_zh": "Caccetta–Häggkvist 猜想的有向三角形情形",
+      "problem_sha256": "d2f278cfad341e77f6b5c458cf8e4256085d33c5b922a1f6b224d9ddcf31400a",
+      "statement_sha256": "9745eff4a28dd74c4295c14e69638177b1ed5c1c37fdd7cfc76d05bb164be8f3",
+      "baseline_file": "caccetta-haggkvist-triangle.md",
+      "comparison": "最小出度充分阈值 0.3465n。近期证书报告 0.3385n，目标 n/3。",
+      "remaining": "需在每个非空定向图上，仅由 3δ⁺ ≥ n 推出有向三角形。",
+      "review_focus": "复核 0.3385 报告所依赖的反馈弧集定理与有理证书。若只使用较弱前提，请匹配对应阈值。",
+      "baseline_sha256": "2a3b4b0e59388cc2ac6404557fabbc3f6fea0cab5dd2755fef1c254da10e7633",
+      "sources": [
+        "https://arxiv.org/pdf/0908.2791v4#page=1",
+        "https://hexagonmath.org/pdf/2612.00396v1#page=2"
+      ]
+    },
+    {
+      "id": "combinatorics/tetrahedron-density",
+      "target": "OpenCandidates.Tetrahedron.statement",
+      "title": "The Turán density of the tetrahedron",
+      "title_zh": "四面体的 Turán 密度",
+      "problem_sha256": "24607f9616e353cccff4b15afe52f2ee298e497ff01f15943b05e847a33fe131",
+      "statement_sha256": "191f48754b3f97c0bfeeb8129087e0dfed8efdc4bde7ac94a4d0a54cb8137837",
+      "baseline_file": "tetrahedron-density.md",
+      "comparison": "下界 5/9，七点证书报告上界 14993367693127837/26880000000000000。",
+      "remaining": "所需的是对每个 ε > 0 最终都成立的上界，固定正误差仍留缺口。",
+      "review_focus": "重放七点证书前须核对上游 Lean 定理、依赖和归一化。若称改进，比较精确分数并复核极限步骤。",
+      "baseline_sha256": "bedd199a64eab0ee04cf89dbaa96aba2a34311a354e735d84c131f4198ddcaff",
+      "sources": [
+        "https://arxiv.org/pdf/2609.27495v2#page=1",
+        "https://arxiv.org/pdf/2609.27495v2#page=2"
+      ]
+    },
+    {
+      "id": "probability/seven-cycle-capacity",
+      "target": "OpenCandidates.SevenCycle.statement",
+      "title": "Tightness of the theta bound for the seven-cycle",
+      "title_zh": "七圈零差错容量能否达到 θ 界",
+      "problem_sha256": "242da388ffc32ae77e7cf5901536a59fc7ed048d5f39aed4479fde58c5d17f83",
+      "statement_sha256": "72a4d8a25447d5db2c55bbf0477d29bcc29ca5f941ac97eb7bd2a663b23845f9",
+      "baseline_file": "seven-cycle-capacity.md",
+      "comparison": "C₇ 码率下界 134753 的十次方根 > 3.258020。700 次幂有待复核的更高记录。",
+      "remaining": "需证对每个 0 < r < θ 都能找到速率严格大于 r 的码，θ ≈ 3.317667207394。",
+      "review_focus": "复核 Kawane 的独立集证书和上游依赖。当前只核对公开基数所导出的速率，冻结前再查看记录表的星标。",
+      "baseline_sha256": "6577875dbddbca5824a6ea0b1e34e3b8e279d7623541d707a0b85b9a783e1af0",
+      "sources": [
+        "https://arxiv.org/pdf/2607.21517v2#page=2",
+        "https://teorth.github.io/optimizationproblems/constants/9a.html",
+        "https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5"
+      ]
+    },
+    {
+      "id": "probability/fourier-entropy-influence",
+      "target": "OpenCandidates.FourierEntropy.statement",
+      "title": "The Fourier entropy–influence conjecture",
+      "title_zh": "Fourier 熵与总影响猜想",
+      "problem_sha256": "64225e758cd3471a38b6ce0f9987573cbee1a252446ff312c225a17d71ca91a6",
+      "statement_sha256": "9d89cbf1c12bb72cd3c0915f93c7f9223a9f102c053db75f19a65fbdd24b56a3",
+      "baseline_file": "fourier-entropy-influence.md",
+      "comparison": "用自然对数。已知类包括对称函数和阈值函数。常数表的二进制下界换算后超过 4.52060。",
+      "remaining": "需找到与维度和布尔函数均无关的有限 C，使 H ≤ C·I。",
+      "review_focus": "核实近期论文覆盖的函数族和对数底。提高最优常数的有限下界仍不能推出该常数无界。",
+      "baseline_sha256": "0cb8b0f3f9cf68c019d79779ef19dbad839858c584d6cee3c59eff6fc028c752",
+      "sources": [
+        "https://www.cs.cmu.edu/~odonnell/papers/fei.pdf#page=3",
+        "https://arxiv.org/pdf/2606.00246v2#page=5",
+        "https://arxiv.org/pdf/2610.16069v1#page=2",
+        "https://teorth.github.io/optimizationproblems/constants/71a.html",
+        "https://aixiv.online/problems/fourier-entropy-influence-conjecture",
+        "https://arxiv.org/abs/2609.15388v1"
+      ]
+    },
+    {
+      "id": "optimization/tuza-triangle-cover",
+      "target": "OpenCandidates.TuzaCover.statement",
+      "title": "Tuza’s triangle packing and covering conjecture",
+      "title_zh": "Tuza 三角形边打包与覆盖猜想",
+      "problem_sha256": "c22840cb204526279bc62c49acc5a24449da33d21728f359addd175836d0beb7",
+      "statement_sha256": "bd83507391f1b933af4c176357b9111c707308e05c3144023647feb10e5c1bd3",
+      "baseline_file": "tuza-triangle-cover.md",
+      "comparison": "初等整数界 3，近期一般图报告 8/3，最大度至多 10 的报告达到 2。",
+      "remaining": "需证每张有限简单图都有边不交打包 P 和命中所有三角形的边集 C，使 |C| ≤ 2|P|。",
+      "review_focus": "跟踪 8/3 预印本的版本变化和有界度证书。为潜在反例同时验证覆盖数下界与打包数上界。",
+      "baseline_sha256": "eaa4c80fe044d1e952713da52b46352d9539422181315da8e3422b05b3ff8f99",
+      "sources": [
+        "https://arxiv.org/pdf/2612.12882v1#page=2",
+        "https://arxiv.org/pdf/2610.15269v1#page=1"
+      ]
+    },
+    {
+      "id": "optimization/lonely-runner",
+      "target": "OpenCandidates.LonelyRunner.statement",
+      "title": "Simultaneous separation in the lonely runner conjecture",
+      "title_zh": "孤独跑者的同步距离下界",
+      "problem_sha256": "c852691737fa634bbaacd394518b34c8f2b9def7ad075ab85bfbfe4729de77c3",
+      "statement_sha256": "3d17ea0828e5ab4088d9d1a0c1355038452cbd251b1831a843a8933ce4bf9fc6",
+      "baseline_file": "lonely-runner.md",
+      "comparison": "k 个非零相对速度对应 k+1 名跑者。有限验证报告覆盖至 k=14，任意速度的一般弱界另列。",
+      "remaining": "需对每个 k 和每组合法速度找到同一个时刻，使全部距离至少 1/(k+1)。",
+      "review_focus": "复核计算机辅助结果所需的枚举证书、人数口径及速度范围，另查最新有限规模声明。",
+      "baseline_sha256": "fdeec4e8778d4ef055c588ebcb9faeb52a58890e7eb94c08bc04bfa6bc8347f7",
+      "sources": [
+        "https://arxiv.org/pdf/2610.23790v1#page=3",
+        "https://arxiv.org/pdf/2604.23906v3#page=2",
+        "https://arxiv.org/pdf/2609.02604v2#page=1",
+        "https://arxiv.org/pdf/2612.20846v1#page=1"
+      ]
+    }
+  ]
+}

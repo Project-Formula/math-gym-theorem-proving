@@ -1,0 +1,46 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "theoretical-computer-science/aaronson-ambainis",
+  "title": "Influential coordinates of bounded low-degree functions",
+  "title_zh": "Aaronson–Ambainis 有界低次函数影响猜想",
+  "stage": "candidate",
+  "status": "claim_pending",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Aaronson、Ambainis，The Need for Structure in Quantum Speedups，2014-02，影响猜想",
+      "url": "https://arxiv.org/abs/0911.0996v3"
+    },
+    {
+      "reference": "David Turturean，A proof of the Aaronson-Ambainis conjecture，2026-11-06，p.5 定理 1.1",
+      "url": "https://arxiv.org/abs/2611.09773v1"
+    },
+    {
+      "reference": "Suvrit Sra，Another Short Proof of the AA Conjecture à la Turturean，v1，2026-12-14",
+      "url": "https://suvrit.github.io/papers/aa/"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.InfluentialVariable.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "b164b59b483eddfda2b1a67c06e9ecc67cb7618fe7ca3889aab8010252a1666a",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

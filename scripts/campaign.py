@@ -1,4 +1,4 @@
-"""Offline by default. Only solve/review with all paid gates may use a provider."""
+"""Offline by default. Only literature fetches public papers. Paid models require separate gates."""
 
 import argparse
 import json
@@ -15,10 +15,26 @@ def main(argv=None):
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="command", required=True)
-    for command in ("demo", "prepare", "init", "solve", "verify", "review", "status", "reconcile"):
+    for command in (
+        "literature",
+        "demo",
+        "prepare",
+        "init",
+        "solve",
+        "verify",
+        "review",
+        "status",
+        "reconcile",
+    ):
         sub = cmds.add_parser(command)
         sub.add_argument("directory", type=Path)
-        if command in ("demo", "prepare"):
+        if command in ("demo", "init"):
+            sub.add_argument(
+                "--literature", type=Path, help="Frozen literature directory, mandatory for Open 10"
+            )
+        if command == "literature":
+            sub.add_argument("--suite", choices=["open-10-v1", "solved-15-v1"], required=True)
+        if command in ("demo", "prepare", "literature"):
             sub.add_argument("--task", action="append", default=[])
         if command == "prepare":
             sub.add_argument("--suite", choices=["open-10-v1", "solved-15-v1"], required=True)
@@ -50,6 +66,13 @@ def main(argv=None):
             )
             if solving:
                 sub.add_argument(
+                    "--search-parallel",
+                    type=int,
+                    choices=(1, 2),
+                    default=1,
+                    help="Concurrent one-shot CPU searches",
+                )
+                sub.add_argument(
                     "--lean-parallel",
                     type=int,
                     choices=range(1, 6),
@@ -66,6 +89,11 @@ def main(argv=None):
     a = parser.parse_args(argv)
     root = a.directory.resolve()
     cmd = a.command
+    if cmd == "literature":
+        from harness.campaign.fetch import build
+
+        print(json.dumps(build(root, a.suite, a.task), ensure_ascii=False, indent=2))
+        return
     if cmd == "status":
         print(json.dumps(inspect(root), ensure_ascii=False, indent=2))
         return
@@ -76,9 +104,13 @@ def main(argv=None):
     dep = read(a.release / "deployment.json") if hasattr(a, "release") else None
     profiles = read(a.profiles) if hasattr(a, "profiles") else None
     if cmd == "init":
-        create(root, dep=dep, profiles=profiles, budget=a.budget_micros)
+        create(root, dep=dep, profiles=profiles, budget=a.budget_micros, literature=a.literature)
     if cmd == "demo" and not root.exists():
-        create(root, demo_tasks=a.task or ["combinatorics/chowla-residue-sumsets"])
+        create(
+            root,
+            demo_tasks=a.task or ["combinatorics/chowla-residue-sumsets"],
+            literature=a.literature,
+        )
     with opened(root) as db:
         try:
             if cmd == "reconcile":
@@ -96,6 +128,7 @@ def main(argv=None):
                         parallel=a.parallel,
                         relay_limit=a.relay_limit,
                         lean_parallel=a.lean_parallel,
+                        search_parallel=a.search_parallel,
                     )
             elif cmd in ("solve", "verify", "review"):
                 execute(
@@ -107,6 +140,7 @@ def main(argv=None):
                     limit=getattr(a, "max_requests", 0),
                     parallel=getattr(a, "parallel", 1),
                     lean_parallel=getattr(a, "lean_parallel", 1),
+                    search_parallel=getattr(a, "search_parallel", 1),
                     relay_limit=getattr(a, "relay_limit", 1),
                     retry=getattr(a, "retry_invalid", False),
                 )

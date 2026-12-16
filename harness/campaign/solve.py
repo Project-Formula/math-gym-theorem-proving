@@ -10,6 +10,7 @@ from harness.lean_tasks.eval_driver import Worker
 from .answers import RESEARCH_TOOLS, Archive, atomic, encode, simple
 from .release import research_problem
 from .resources import LeanPool
+from .search import SEARCH, SearchSession
 from .state import Paused, Pending, elapsed_summary, empty_overhead
 
 
@@ -90,7 +91,9 @@ def run_tool(db, key, pool, factory, owner, name, args, seconds):
         return {"error": "Tool time limit reached", "timed_out": True}, seconds
 
 
-def solve(db, row, actor, provider, limit, session_factory, pool=None):
+def solve(
+    db, row, actor, provider, limit, session_factory, pool=None, searches=None, search_image=None
+):
     task = row["id"]
     key = "solve/" + task + "/" + actor + "/a01"
     folder = db.root / key
@@ -143,7 +146,16 @@ def solve(db, row, actor, provider, limit, session_factory, pool=None):
 
     problem = research_problem(row)
     template = "\n".join(v["text"] for v in problem["target"]).strip()
-    tools = [{"type": "function", "function": t} for t in RESEARCH_TOOLS]
+    tools = [{"type": "function", "function": t} for t in (*RESEARCH_TOOLS, SEARCH)]
+    if [t["function"]["name"] for t in tools] != plan["protocol"]["public_tools"]:
+        raise ValueError("Unexpected solver tools")
+    search_pool = searches if searches is not None else LeanPool(1, search=True)
+    if plan["mode"] == "demo":
+        from .demo import SearchFixture
+
+        search_factory = SearchFixture
+    else:
+        search_factory = SearchSession
     messages = [
         {"role": "system", "content": plan["solver_prompt"]},
         {"role": "user", "content": encode(problem)},
@@ -171,7 +183,15 @@ def solve(db, row, actor, provider, limit, session_factory, pool=None):
                     raise ValueError("Unchanged public template")
                 answer = archive.save(kind, seq, bundle)
                 return {kind: answer}
-            if name not in ("read_file", "search_mathlib", "check_lean"):
+            if name == "run_python":
+                if (
+                    set(args) != {"code"}
+                    or not isinstance(args["code"], str)
+                    or not args["code"].strip()
+                    or len(args["code"].encode()) > limits["search_code_bytes"]
+                ):
+                    raise ValueError("Expected nonempty Python code of at most 24000 bytes")
+            elif name not in ("read_file", "search_mathlib", "check_lean"):
                 raise ValueError("Unknown tool")
             if name == "check_lean" and isinstance(args.get("code"), str):
                 if len(args["code"].encode()) > limits["answer_bytes"]:
@@ -182,6 +202,27 @@ def solve(db, row, actor, provider, limit, session_factory, pool=None):
             return {"error": "Invalid arguments: " + str(err)[:200]}
 
         # Do not turn setup, worker or storage faults into model mistakes.
+        if name == "run_python":
+            result, duration = run_tool(
+                db,
+                key,
+                search_pool,
+                search_factory,
+                (search_image, seq),
+                name,
+                args,
+                min(left(), limits["search_seconds"]),
+            )
+            state["search_seconds"] = state.get("search_seconds", 0) + duration
+            state["tool_seconds"] += duration
+            atomic(
+                folder / "search" / f"{seq:06d}.json",
+                {"source": args["code"], "result": result, "seconds": duration},
+            )
+            # JSON escaping can turn 12 kB of control characters into >24 kB.
+            if len(encode(result)) > 24000:
+                result = {**result, "truncated": True, "output": result["output"][:3900]}
+            return result
         result, duration = run_tool(
             db,
             key,
@@ -301,3 +342,5 @@ def solve(db, row, actor, provider, limit, session_factory, pool=None):
     finally:
         if pool is None:
             workers.close()
+        if searches is None:
+            search_pool.close()

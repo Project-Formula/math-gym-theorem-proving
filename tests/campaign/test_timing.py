@@ -112,7 +112,8 @@ class FairClockTests(TestCase):
             self.assertEqual(max(peaks), 2)
             info = inspect(self.root)
             self.assertEqual(
-                info["scheduling"], {"parallel": 5, "relay_limit": 2, "lean_parallel": 2}
+                info["scheduling"],
+                {"parallel": 5, "relay_limit": 2, "lean_parallel": 2, "search_parallel": 1},
             )
             self.assertEqual(info["solve"], {"sealed": 5})
             self.assertTrue(any(t["lean_queue_seconds"] > 0.005 for t in info["timing"].values()))

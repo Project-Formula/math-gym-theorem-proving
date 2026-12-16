@@ -1,0 +1,42 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "theoretical-computer-science/log-rank",
+  "title": "The log-rank conjecture",
+  "title_zh": "确定性通信的对数秩猜想",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Zhao Song，Alphabet-Preserving Lifting for the Log-Rank Conjecture，2026-08，p.1，Lovász–Saks 表述和一般界",
+      "url": "https://arxiv.org/abs/2608.01812v1"
+    },
+    {
+      "reference": "Song、Zhang，Communication is Bounded by Cubic Root of Rank，2026-12-11，摘要",
+      "url": "https://aixiv.online/abs/2612.03878"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.LogRank.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "c687dcbabc33b761d3faaaec2b471d488a90f29daf0cfe7998d76bff6891f354",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  }
+}

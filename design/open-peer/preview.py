@@ -75,10 +75,11 @@ def estimate(plan, tasks, parallel, unanswered):
         "confirmed_no_answer_positions": unanswered,
         "fixed_zero_review_slots_no_calls": unanswered * n * rounds,
         "review_slots_including_zeros": attempts * n * rounds,
-        "review_calls_before_retries": rated * n * rounds,
-        "per_judge_calls_before_retries": rated * rounds,
-        "blind_self_calls": rated * rounds,
-        "cross_model_calls": rated * (n - 1) * rounds,
+        "min_review_calls_before_retries": rated * n * rounds,
+        "max_review_calls_before_retries": rated * n * rounds * review["max_round_trips"],
+        "per_judge_review_slots_with_answers": rated * rounds,
+        "blind_self_slots_with_answers": rated * rounds,
+        "cross_model_slots_with_answers": rated * (n - 1) * rounds,
     }
 
 

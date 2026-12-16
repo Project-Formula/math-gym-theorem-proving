@@ -19,9 +19,17 @@ class Session:
         pass
 
 
+class SearchFixture(Session):
+    def call(self, *args):
+        return {"output": "simulated search only", "exit_code": 0}
+
+
 def fixture(actor, body, timeout):
     msg = {"role": "assistant", "content": ""}
-    if "tools" in body:
+    if (
+        any(t["function"]["name"] == "run_python" for t in body.get("tools", []))
+        or body.get("tools") == []
+    ):
         if not any(m["role"] == "assistant" for m in body["messages"]) and actor != "minimax":
             args = simple("import Foundation\ntheorem Simulation.exampleOne : True := by trivial")
             name = "submit_research" if actor == "gpt" else "save_progress"
@@ -61,7 +69,20 @@ def fixture(actor, body, timeout):
             if "progress_compiled" in body["messages"][1]["content"]
             else "checks.task_compiled"
         )
+        has_baseline = "baseline" in json.loads(body["messages"][1]["content"] or "{}")
         out = {
+            "comparison": {
+                "kind": "example",
+                "relation": "weaker" if has_baseline else "not_provided",
+                "reason": "synthetic example only",
+            },
+            "recommendation": {
+                "verdict": "reject",
+                "confidence": 4,
+                "reason": "synthetic example only",
+                "evidence": ["C2"],
+            },
+            "literature_citations": [],
             "obstacle": "fixture",
             "contribution": "simulation only",
             "uncertainty": [],
@@ -69,6 +90,8 @@ def fixture(actor, body, timeout):
         }
         for k in CRITERIA:
             out[k] = {"score": 2, "evidence": ["C2", check], "reason": "synthetic transport test"}
+        if has_baseline:
+            out["progress"]["evidence"].append("B1")
         msg["content"] = json.dumps(out)
     return {
         "message": msg,

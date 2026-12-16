@@ -1,0 +1,56 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "theoretical-computer-science/uniform-three-sat",
+  "title": "Polynomial time for 3-SAT",
+  "title_zh": "3-SAT 不存在统一多项式时间算法",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Stephen Cook，The P versus NP Problem，2006，pp.1–6，图灵机模型及 3-SAT 完全性",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf"
+    },
+    {
+      "reference": "OpenAI，Working with academic communities to build scientific understanding，2026-10，The Exponential Time Hypothesis is false 节，研究声明",
+      "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/"
+    },
+    {
+      "reference": "Kundu、Panolan、Saurabh、Xue、Zehavi，After ETH，2026-12-02，摘要及引言",
+      "url": "https://arxiv.org/abs/2612.03668v1"
+    },
+    {
+      "reference": "Clay Mathematics Institute，P vs NP，状态页，查阅于 2026-12-16",
+      "url": "https://www.claymath.org/millennium/p-vs-np/"
+    },
+    {
+      "reference": "He、Kotler-Berkowitz、Liuson、Nie，A Critique of Du’s A Polynomial-Time Algorithm for 3-SAT，2024-04，摘要",
+      "url": "https://arxiv.org/abs/2404.04395v1"
+    },
+    {
+      "reference": "Majdoddin，Lowered crossover points of Anthropic’s subexponential 3-SAT algorithm，2026-10，摘要",
+      "url": "https://arxiv.org/abs/2610.41622v1"
+    }
+  ],
+  "attribution": "独立编写题面和 Lean 定义，仅引用学术出处。未收录上游文本、代码或证书，许可与归属待正式复核。",
+  "target": "OpenCandidates.UniformThreeSat.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "passed",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run",
+  "typecheck_details": {
+    "checked_at": "2026-12-16",
+    "mode": "batch_stdin",
+    "lean": "4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement_sha256": "27b2869de30e2f2b6a3b48e1ae1e0efb5b874b70eb3e0264ada4e0273d0f3de7",
+    "positive_type": "Prop",
+    "negated_type": "Prop",
+    "definition_axioms": [
+      "propext"
+    ],
+    "exit_code": 0
+  }
+}
