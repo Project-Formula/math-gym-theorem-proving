@@ -1,0 +1,27 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "combinatorics/caccetta-haggkvist-triangle",
+  "title": "The Caccetta–Häggkvist conjecture for directed triangles",
+  "title_zh": "Caccetta–Häggkvist 猜想的有向三角形情形",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Hladký、Král’、Norin，Counting flags in triangle-free digraphs，v4，2016，导言及主定理",
+      "url": "https://arxiv.org/abs/0908.2791v4"
+    },
+    {
+      "reference": "Grzesik、Jaworska、Kuc，Minimum outdegree forcing directed cycles，v1，2026，导言与引理 4.1",
+      "url": "https://arxiv.org/abs/2611.22909v1"
+    }
+  ],
+  "attribution": "本仓库独立撰写题面与 Lean 草案。外部文献仅作数学出处，未收录原文或上游代码。正式入库前复核来源与许可。",
+  "target": "OpenCandidates.DirectedTriangle.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "not_run",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run"
+}

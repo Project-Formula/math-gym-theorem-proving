@@ -1,0 +1,31 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "theoretical-computer-science/half-clique-circuit-lower-bound",
+  "title": "A circuit lower bound for half-clique",
+  "title_zh": "半数顶点 CLIQUE 的一般布尔电路下界",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Andrades，Circuit complexity of CLIQUE with a logarithmic negation budget，v1，2026，第 1–2 页、定理 1.1",
+      "url": "https://arxiv.org/abs/2611.41792v1"
+    },
+    {
+      "reference": "Kardeş，Nearly Optimal Negation Bounds for Monotone Boolean Functions，v1，2026",
+      "url": "https://arxiv.org/abs/2612.00464v1"
+    },
+    {
+      "reference": "Umans，Monotone Circuit Lower Bounds，Lecture 6c，NP 与 P/poly",
+      "url": "https://users.cs.duke.edu/~reif/courses/complectures/Umans/lec6c.pdf"
+    }
+  ],
+  "attribution": "本仓库独立撰写题面与 Lean 草案。外部文献仅作数学出处，未收录原文或上游代码。正式入库前复核来源与许可。",
+  "target": "OpenCandidates.HalfClique.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "not_run",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run"
+}

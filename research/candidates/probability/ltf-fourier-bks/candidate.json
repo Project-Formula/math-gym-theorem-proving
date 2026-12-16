@@ -1,0 +1,27 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "probability/ltf-fourier-bks",
+  "title": "The BKS conjecture on the Fourier weight of linear threshold functions",
+  "title_zh": "线性阈值函数的 BKS 低阶 Fourier 权重猜想",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Fang、Wang，A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1 Fourier Weight for Linear Threshold Functions，v2，2026，第 2 页式 (1) 及定理 4",
+      "url": "https://arxiv.org/abs/2608.27908v2"
+    },
+    {
+      "reference": "De、Diakonikolas、Servedio，A robust Khintchine inequality，v2，2013，BKS 常数",
+      "url": "https://arxiv.org/abs/1207.2229v2"
+    }
+  ],
+  "attribution": "本仓库独立撰写题面与 Lean 草案。外部文献仅作数学出处，未收录原文或上游代码。正式入库前复核来源与许可。",
+  "target": "OpenCandidates.LtfBks.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "not_run",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run"
+}

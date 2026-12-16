@@ -1,0 +1,31 @@
+{
+  "schema": "math-gym-open-candidate/v1",
+  "id": "optimization/metric-tsp-four-thirds",
+  "title": "The four-thirds conjecture for metric TSP",
+  "title_zh": "对称度量旅行商问题的 4/3 猜想",
+  "stage": "candidate",
+  "status": "open_unconfirmed",
+  "literature_checked_at": "2026-12-16",
+  "sources": [
+    {
+      "reference": "Cook、Hougardy、Petrich，Extending Exact Integrality Gap Computations for the Metric TSP，v5，2026，第 1 节",
+      "url": "https://arxiv.org/abs/2603.12995v5"
+    },
+    {
+      "reference": "Song，A Sharper Explicit Bound on the Subtour-LP Integrality Gap for Metric TSP，v1，2026",
+      "url": "https://arxiv.org/abs/2609.34600v1"
+    },
+    {
+      "reference": "Li，The Integrality Gap for Path TSP is 3/2，v1，2026，区分指定端点的路径变体",
+      "url": "https://arxiv.org/abs/2612.22861v1"
+    }
+  ],
+  "attribution": "本仓库独立撰写题面与 Lean 草案。外部文献仅作数学出处，未收录原文或上游代码。正式入库前复核来源与许可。",
+  "target": "OpenCandidates.MetricTsp.statement",
+  "environment": "protocols/open-8h-v2/protocol.json",
+  "typecheck": "not_run",
+  "semantic_review": "pending",
+  "reviewers": [],
+  "difficulty": "uncalibrated",
+  "pilot": "not_run"
+}
