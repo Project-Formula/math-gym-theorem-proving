@@ -1,0 +1,10 @@
+{
+  "id": "open-review-v1",
+  "repetitions": 3,
+  "blind_self": true,
+  "timeout_seconds": 600,
+  "max_tokens": 16384,
+  "max_attempts": 2,
+  "confirmed_no_answer": 0,
+  "missing": null
+}

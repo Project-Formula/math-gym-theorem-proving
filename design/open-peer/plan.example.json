@@ -1,0 +1,78 @@
+{
+  "schema": "math-gym-open-peer-design/v1",
+  "stage": "design_only",
+  "known_suite": "suites/solved-15-v1.json",
+  "planned_suite": {
+    "id": "open-10-v1",
+    "status_at_freeze": "open",
+    "task_count": 10,
+    "manifest": null
+  },
+  "participants": [
+    {
+      "alias": "gpt",
+      "route": "relay",
+      "model_id": null,
+      "revision": null
+    },
+    {
+      "alias": "gemini",
+      "route": "relay",
+      "model_id": null,
+      "revision": null
+    },
+    {
+      "alias": "deepseek",
+      "route": "official",
+      "model_id": null,
+      "revision": null
+    },
+    {
+      "alias": "kimi",
+      "route": "official",
+      "model_id": null,
+      "revision": null
+    },
+    {
+      "alias": "minimax",
+      "route": "official",
+      "model_id": null,
+      "revision": null
+    }
+  ],
+  "solve": {
+    "attempts_per_model_task": 1,
+    "wall_seconds": 28800,
+    "network_in_lean": false,
+    "recommended_pilot_caps": {
+      "responses": 512,
+      "tool_calls": 2048,
+      "total_output_tokens": 2097152,
+      "final_reserve_seconds": 600
+    },
+    "official_caps": null
+  },
+  "review": {
+    "judges": "same_five",
+    "include_blind_self": true,
+    "repetitions": 3,
+    "criterion_keys": [
+      "insight",
+      "progress",
+      "formal",
+      "quality"
+    ],
+    "rating_range": [
+      1,
+      10
+    ],
+    "confirmed_no_answer": 0,
+    "missing": null,
+    "protocol": null
+  },
+  "report": {
+    "rank_within_judge": "mean_of_per_task_per_criterion_midranks",
+    "aggregate_across_judges": false,
+    "stability_excludes_fixed_zeros": true
+  }
+}

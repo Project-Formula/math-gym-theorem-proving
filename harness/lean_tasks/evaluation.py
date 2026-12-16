@@ -46,12 +46,13 @@ def valid_task_id(value):
     return bool(re.fullmatch('[a-z0-9-]+/[a-z0-9-]+', value))
 
 
-def prepare(output: Path, dependency_root: Path, toolchain: Path):
+def prepare(output: Path, dependency_root: Path, toolchain: Path, *, manifest=None, spec=SPEC):
     output, dependency_root, toolchain = [path.resolve() for path in [output, dependency_root, toolchain]]
     if output.exists():
         raise ValueError('use a new release directory')
-    manifest = read(SUITE/'manifest.json')
-    protocol = read(SPEC/'protocol.json')
+    if manifest is None:
+        manifest = read(SUITE/'manifest.json')
+    protocol = read(spec/'protocol.json')
     if len(manifest['tasks']) != protocol['task_count']:
         raise ValueError('unexpected task count')
     if len({row['id'] for row in manifest['tasks']}) != len(manifest['tasks']):
@@ -93,10 +94,10 @@ def prepare(output: Path, dependency_root: Path, toolchain: Path):
         private_hashes[meta['id']] = {'Expected.lean': file_sha(private/'Expected.lean'),
                                     'package.json': file_sha(private/'package.json')}
     dataset_sha = sha(json.dumps(public_hashes, sort_keys=True).encode())
-    protocol_sha = file_sha(SPEC/'protocol.json')
+    protocol_sha = file_sha(spec/'protocol.json')
     identity = {'protocol_sha256': protocol_sha, 'dataset_sha256': dataset_sha,
-                'system_prompt_sha256': file_sha(SPEC/'system-prompt.txt'),
-                'dockerfile_sha256': file_sha(SPEC/'Dockerfile'),
+                'system_prompt_sha256': file_sha(spec/'system-prompt.txt'),
+                'dockerfile_sha256': file_sha(spec/'Dockerfile'),
                 'judge_spec_sha256': sha(json.dumps(private_hashes, sort_keys=True).encode()),
                 'runtime_files_sha256': runtime_hashes, 'dependency_revisions': pins,
                 'controller_files_sha256': {name: file_sha(ROOT/name) for name in CONTROLLER_FILES},
@@ -121,7 +122,7 @@ def prepare(output: Path, dependency_root: Path, toolchain: Path):
                     target = data/'private'/task_id/name
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(ROOT/row['private']/name, target)
-        shutil.copytree(SPEC, context/'protocol',
+        shutil.copytree(spec, context/'protocol',
                         ignore=shutil.ignore_patterns('__pycache__', 'environment.lock.json'))
         release = {'schema': 'lean-core-evaluation-release/v1', 'environment_id': environment_id,
                    'role': role, 'platform': protocol['container']['platform'], 'task_ids': task_ids,
@@ -129,7 +130,7 @@ def prepare(output: Path, dependency_root: Path, toolchain: Path):
         if role == 'judge':
             release['private_spec_files_sha256'] = private_hashes
         write_json(context/'release.json', release)
-        dockerfile = (SPEC/'Dockerfile').read_text()+'\nCOPY release.json /opt/math-gym/release.json\n'
+        dockerfile = (spec/'Dockerfile').read_text()+'\nCOPY release.json /opt/math-gym/release.json\n'
         (context/'Dockerfile').write_text(dockerfile)
         if role == 'public' and (data/'private').exists():
             raise ValueError('private judge data in public image context')
@@ -162,8 +163,13 @@ def build(release: Path):
 
 
 def docker_command(deployment: dict, role: str, work: Path, command: list[str], extra_mounts=()):
-    protocol = read(SPEC/'protocol.json')
-    if deployment['protocol_sha256'] != file_sha(SPEC/'protocol.json'):
+    protocol_path = SPEC/'protocol.json'
+    if deployment.get('research_overlay'):
+        from harness.campaign.release import mounts
+        protocol_path, frozen = mounts(deployment, role)
+        extra_mounts = [*frozen, *extra_mounts]
+    protocol = read(protocol_path)
+    if deployment['protocol_sha256'] != file_sha(protocol_path):
         raise ValueError('protocol changed after environment freeze')
     if any(file_sha(ROOT/name) != digest for name, digest in deployment.get('controller_files_sha256', {}).items()):
         raise ValueError('controller changed after environment freeze; prepare a new release')

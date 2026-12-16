@@ -25,9 +25,9 @@ def main():
     locked_run(args.directory, config, args.adapter if args.action == "run" else None,
                args.limit, args.retry_invalid)
     if args.action == "run":
-        from .report import report
+        from .report import complete, report
         results = report(args.directory)
-        if any(not j["ranking"] for j in results["judges"].values()):
+        if not complete(results):
             raise SystemExit(1)
 
 

@@ -5,17 +5,24 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from harness.peer_review.prepare import HERE, ROOT, checks, diagnostics, digest, encode, prepare
-from harness.peer_review.report import collect, markdown, summarize
+from harness.peer_review.report import collect, complete, markdown, report, summarize
 from harness.peer_review.run import assess, execute, freeze, history, save
-from harness.peer_review.validate import validate
+from harness.peer_review.validate import CRITERIA, CURRENT, LEGACY, SCHEMAS, validate
 
 
-def output(score=40):
+def output(score=7):
     result = dict(obstacle="难点", contribution="贡献", uncertainty=[],
                   gap=dict(kind="unknown", description="缺口", evidence=["T1"]))
-    for name, n in dict(insight=score, progress=30, formal=20, quality=10).items():
+    for name, n in dict(insight=score, progress=10, formal=6, quality=7).items():
         evidence = ["checks.compile"] if name == "formal" else ["C1-C2"]
         result[name] = dict(reason="理由", score=n, evidence=evidence)
+    return result
+
+
+def legacy_output():
+    result = output(40)
+    for name, score in zip(CRITERIA, (40, 30, 20, 10)):
+        result[name]["score"] = score
     return result
 
 
@@ -53,11 +60,39 @@ class TestResponses(TestCase):
 
     def test_strict_scores_and_keys(self):
         self.assertEqual(validate(encode(output()), self.packet), output())
-        for data in [output(41), output(True), output(-1), output(0.5), dict(output(), total=100)]:
+        verified = dict(self.packet, checks=dict(kernel="pass", compile="pass", diagnostics=[]))
+        for key in CRITERIA:
+            for value in (1, 10, 0, 11, -1, 7.0, 7.5, True, "7"):
+                with self.subTest(key=key, value=value):
+                    data = output()
+                    data[key]["score"] = value
+                    data["formal"]["evidence"] = ["checks.kernel", "C1"]
+                    if type(value) is int and 1 <= value <= 10:
+                        self.assertEqual(validate(encode(data), verified), data)
+                    else:
+                        with self.assertRaises(ValueError):
+                            validate(encode(data), verified)
+        for data in [legacy_output(), dict(output(), total=100), dict(output(), average=7)]:
             with self.assertRaises(ValueError):
                 validate(encode(data), self.packet)
         with self.assertRaises(ValueError):
             validate('{"obstacle":"x",' + encode(output())[1:], self.packet)
+
+    def test_formal_requires_matching_evidence(self):
+        data = output()
+        data["formal"]["score"] = 7
+        verified = dict(self.packet, checks=dict(kernel="pass", compile="pass", diagnostics=[]))
+        with self.assertRaisesRegex(ValueError, "unverified_formal"):
+            validate(encode(data), verified)
+        data["formal"]["evidence"] = ["checks.kernel"]
+        with self.assertRaisesRegex(ValueError, "unverified_formal"):
+            validate(encode(data), self.packet)
+        self.assertEqual(validate(encode(data), verified), data)
+        data["formal"]["score"] = 8
+        with self.assertRaisesRegex(ValueError, "missing_formal_evidence"):
+            validate(encode(data), verified)
+        data["formal"]["evidence"].append("C1")
+        self.assertEqual(validate(encode(data), verified), data)
 
     def test_citations(self):
         for ref in ["C2-C1", "C1-C3", "C1-T2", "D1", "T2", "checks.missing"]:
@@ -122,6 +157,39 @@ class TestOfflinePilot(TestCase):
         with self.assertRaises(ValueError):
             freeze(self.base, dict(self.config, seed=1))
 
+    def test_prompt_for_new_and_frozen_runs(self):
+        plan, _, system = freeze(self.base, self.config)
+        self.assertEqual(system, (HERE / "judge-system.zh.txt").read_text())
+        self.assertEqual(plan["system_sha256"], digest(system))
+        self.assertEqual(freeze(self.base, self.config)[2], system)
+        path = self.base / "plan.json"
+        self.assertEqual(plan["protocol"], CURRENT)
+        self.assertEqual(plan["schema_sha256"], digest(encode(SCHEMAS[CURRENT])))
+        hashes = {
+            1: "47316fc975d5f8435d7c31fd83525089e3bd22918e4a3572209f790c148a2381",
+            2: "0e0e9939031bf988cb26d680e7f113826c99aa6a1727b50dd74b41f06244e2c3",
+            3: "b3487f93cc4fe17767f0fa53788aa4ca44aa458b515523dd1de2b3a819225adc",
+        }
+        for version, expected in hashes.items():
+            with self.subTest(version=version):
+                self.assertNotEqual(plan["system_sha256"], expected)
+                save(path, dict(plan, system_sha256=expected))
+                with self.assertRaisesRegex(ValueError, "Frozen plan changed"):
+                    freeze(self.base, self.config)
+                old_plan = dict(plan, protocol=LEGACY, system_sha256=expected,
+                                schema_sha256="8e0a7f585e538541ae696a098258a9542b20ae5373d6d2f44f25bdd653e4e8f8")
+                save(path, old_plan)
+                restored, _, legacy = freeze(self.base, self.config)
+                self.assertEqual(restored, old_plan)
+                self.assertEqual(legacy, (HERE / f"judge-system.v{version}.zh.txt").read_text())
+                self.assertEqual(digest(legacy), expected)
+                with self.assertRaisesRegex(ValueError, "Frozen plan changed"):
+                    freeze(self.base, dict(self.config, seed=1))
+
+        save(path, dict(plan, system_sha256="0" * 64))
+        with self.assertRaisesRegex(ValueError, "Frozen plan changed"):
+            freeze(self.base, self.config)
+
     def test_tampering_or_leak(self):
         row = self.records[0]
         path = self.source / row["task"] / row["solver"] / "Task.lean"
@@ -145,35 +213,85 @@ class TestOfflinePilot(TestCase):
             count = execute(self.base, p, packets, system, Path(__file__), limit, retry)
         self.assertEqual(mock.call_count, count)
         slots, counts, failed = collect(self.base, p, packets)
-        return count, summarize(self.config, slots), counts, failed
+        return count, summarize(self.config, slots, p["protocol"]), counts, failed
 
-    def test_resume_and_ties(self):
+    def snapshot(self):
+        with patch("builtins.print"):
+            return report(self.base)
+
+    def test_resume_and_separate_ratings(self):
         n, tables, counts, _ = self.run_mock(success, 4)
         self.assertEqual((n, counts["valid"]), (4, 4))
-        self.assertFalse(any(t["ranking"] for t in tables.values()))
+        self.assertFalse(complete(self.snapshot()))
+        self.assertTrue(all("criteria" not in c for t in tables.values() for c in t["cells"]))
         n, tables, counts, _ = self.run_mock(success, 144)
         self.assertEqual((n, counts["valid"]), (140, 144))
         for t in tables.values():
-            self.assertEqual([r["rank"] for r in t["ranking"]], [1]*4)
-            self.assertEqual(sum(r["self_review"] for r in t["ranking"]), 1)
-            self.assertTrue(all(r["mean"] == 100 for r in t["ranking"]))
+            self.assertNotIn("ranking", t)
+            self.assertEqual(sum(c["self_review"] for c in t["cells"]), 3)
+            for cell in t["cells"]:
+                for key, score in zip(CRITERIA, (7, 10, 6, 7)):
+                    self.assertEqual(cell["criteria"][key], dict(scores=[score]*3, median=score))
         self.assertEqual(self.run_mock(success, 144, True)[0], 0)
-        md = markdown(dict(config=self.config, counts=counts, judges=tables, planned_calls=144))
-        self.assertEqual(md.count("100.00 ± 0.00"), 48)
+        summary = self.snapshot()
+        self.assertTrue(complete(summary))
+        self.assertNotIn('"total"', encode(summary))
+        for path in (self.base / "attempts").glob("*.json"):
+            self.assertNotIn("total", json.loads(path.read_text()))
+        md = markdown(summary)
+        self.assertEqual(md.count("**10**（10、10、10）"), 48)
+        self.assertNotIn("名次", md)
+        self.assertNotIn("均分", md)
 
-    def test_absent_skips_calls_and_counts_zero(self):
+    def test_display_preserves_rounds_and_median(self):
+        self.config["judges"] = ["sol"]
+        scores = iter([10] * 12 + [1] * 12 + [7] * 12)
+
+        def vary(adapter, envelope):
+            return success(adapter, envelope)[0], encode(output(next(scores)))
+
+        self.run_mock(vary, 36)
+        summary = self.snapshot()
+        self.assertEqual(markdown(summary).count("**7**（10、1、7）"), 12)
+
+    def test_frozen_run_still_uses_legacy_schema_and_report(self):
+        plan, _, _ = freeze(self.base, self.config)
+        plan.update(protocol=LEGACY, system_sha256=digest((HERE / "judge-system.v3.zh.txt").read_text()),
+                    schema_sha256=digest(encode(SCHEMAS[LEGACY])))
+        save(self.base / "plan.json", plan)
+
+        def old(adapter, envelope):
+            return success(adapter, envelope)[0], encode(legacy_output())
+
+        self.assertEqual(self.run_mock(old, 144)[0], 144)
+        summary = self.snapshot()
+        self.assertTrue(complete(summary))
+        self.assertEqual(markdown(summary).count("100.00 ± 0.00"), 48)
+        self.assertEqual(self.run_mock(old, 144, True)[0], 0)
+
+    def test_absent_answer_has_fixed_zeros_without_judge_ratings(self):
         self.mark(self.records[0], "no_answer")
         n, tables, counts, _ = self.run_mock(success, 144)
-        self.assertEqual((n, counts["fixed_zero"]), (132, 12))
-        for t in tables.values():
-            self.assertEqual(t["ranking"][-1]["rank"], 4)
-            self.assertAlmostEqual(t["ranking"][-1]["mean"], 200/3)
+        self.assertEqual((n, counts["no_answer"]), (132, 12))
+        summary = self.snapshot()
+        self.assertTrue(complete(summary))
+        self.assertNotIn('"total"', encode(summary))
+        self.assertEqual(markdown(summary).count("| 未作答 | 0 | 0 | 0 | 0 |"), 4)
+        for table in tables.values():
+            absent, = [c for c in table["cells"] if "fixed_scores" in c]
+            self.assertEqual(absent["fixed_scores"], dict.fromkeys(CRITERIA, 0))
+            self.assertNotIn("criteria", absent)
+            self.assertEqual([r["state"] for r in absent["reviews"]], ["no_answer"] * 3)
+        self.assertEqual(self.run_mock(success, 144, True)[0], 0)
 
-    def test_missing_blocks_ranking(self):
+    def test_missing_blocks_completion(self):
         self.mark(self.records[0], "missing")
         n, tables, counts, _ = self.run_mock(success, 144)
         self.assertEqual((n, counts["missing"]), (132, 12))
-        self.assertFalse(any(t["ranking"] for t in tables.values()))
+        summary = self.snapshot()
+        self.assertFalse(complete(summary))
+        self.assertEqual(markdown(summary).count("| 缺档 | — | — | — | — |"), 4)
+        self.assertNotIn("fixed_scores", encode(summary))
 
     def test_stop_and_interrupted_claim(self):
         p, _, _ = freeze(self.base, self.config)
@@ -192,6 +310,6 @@ class TestOfflinePilot(TestCase):
         self.assertEqual((n, counts["invalid"], len(failed)), (8, 8, 8))
         n, tables, counts, _ = self.run_mock(success, 144)
         self.assertEqual((n, counts["valid"]), (136, 136))
-        self.assertFalse(any(t["ranking"] for t in tables.values()))
+        self.assertFalse(complete(self.snapshot()))
         n, tables, counts, _ = self.run_mock(success, 144, True)
         self.assertEqual((n, counts["valid"], counts["requests"]), (8, 144, 152))

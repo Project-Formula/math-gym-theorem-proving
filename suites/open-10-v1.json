@@ -1,0 +1,8 @@
+{
+  "schema": "math-gym-open-suite/v1",
+  "id": "open-10-v1",
+  "stage": "draft",
+  "status_at_freeze": "open",
+  "planned_count": 10,
+  "tasks": []
+}

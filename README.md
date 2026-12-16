@@ -4,7 +4,9 @@ Math Gym evaluates interactive theorem proving in Lean 4 on **15 research-level 
 
 [All Math Gym benchmarks](https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html) · [Leaderboard](https://project-formula.github.io/math-gym-theorem-proving/leaderboard/)
 
-## The official tasks
+## Solved problems · 15 official tasks
+
+[Solved 15](suites/solved-15-v1.json) groups the original problems by their mathematical status at release. Each has a known solution. Individual models may still fail to prove it. The historical task packets and two-hour evaluation protocol are unchanged.
 
 The benchmark began with a broader search across source theorems. We shortlisted 40 candidate problems, then selected the 15 below after a second round of assessment and model pilot runs. Each task links to a short background note, the frozen problem statement and Lean target, and the original source and license.
 
@@ -43,7 +45,11 @@ See the [evaluation guide](eval/README.md) for setup, model adapters, single-tas
 
 ## Optional peer review
 
-The [blind Lean review pilot](harness/peer_review/README.md) scores archived submissions and unfinished drafts on four criteria. It reports one ranking per judge, separately from the official benchmark.
+The [blind Lean review pilot](harness/peer_review/README.md) scores archived submissions and unfinished drafts on four criteria. It reports four independent 1–10 ratings for each judge and task. The official benchmark is unchanged.
+
+## Open conjectures · research track
+
+The [campaign guide](harness/campaign/README.md) explains how to save intermediate Lean results, audit individual declarations and run the offline five-participant simulation. The [planned open suite](suites/open-10-v1.json) is still a draft. Its experimental scores are separate from the Solved 15 leaderboard.
 
 ## Attribution
 

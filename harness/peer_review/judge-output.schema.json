@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Math Gym Lean proof review, v1",
+  "title": "Math Gym Lean proof review, four independent 1–10 ratings",
   "type": "object",
   "additionalProperties": false,
   "required": ["obstacle", "contribution", "gap", "insight", "progress", "formal", "quality", "uncertainty"],
@@ -17,16 +17,15 @@
         "evidence": {"$ref": "#/$defs/evidence"}
       }
     },
-    "insight": {"$ref": "#/$defs/codeCriterion", "properties": {"score": {"maximum": 40}}},
-    "progress": {"$ref": "#/$defs/codeCriterion", "properties": {"score": {"maximum": 30}}},
+    "insight": {"$ref": "#/$defs/codeCriterion"},
+    "progress": {"$ref": "#/$defs/codeCriterion"},
     "formal": {
       "$ref": "#/$defs/criterion",
       "properties": {
-        "score": {"maximum": 20},
         "evidence": {"contains": {"pattern": "^(D[1-9]|checks\\.)"}}
       }
     },
-    "quality": {"$ref": "#/$defs/codeCriterion", "properties": {"score": {"maximum": 10}}},
+    "quality": {"$ref": "#/$defs/codeCriterion"},
     "uncertainty": {"type": "array", "items": {"$ref": "#/$defs/text"}}
   },
   "$defs": {
@@ -47,7 +46,7 @@
       "properties": {
         "evidence": {"$ref": "#/$defs/evidence"},
         "reason": {"$ref": "#/$defs/text"},
-        "score": {"type": "integer", "minimum": 0}
+        "score": {"type": "integer", "minimum": 1, "maximum": 10}
       }
     },
     "codeCriterion": {

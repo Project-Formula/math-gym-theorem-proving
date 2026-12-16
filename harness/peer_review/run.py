@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .prepare import HERE, digest, encode, prepare
-from .validate import CRITERIA, SCHEMA, validate
+from .validate import CRITERIA, CURRENT, LEGACY, SCHEMAS, validate
 
 META = ("http", "model", "returned", "effort", "max_tokens", "in", "out", "reasoning",
         "seconds", "finish", "valid_transport", "error", "effort_echo", "cap_echo")
@@ -28,9 +28,25 @@ def save(path, obj):
     tmp.replace(path)
 
 
+def load_prompt(expected_hash=None, protocol=CURRENT):
+    """Bind the prompt to its output protocol, including for frozen runs."""
+    prompts = {
+        CURRENT: ("judge-system.zh.txt",),
+        LEGACY: ("judge-system.v3.zh.txt", "judge-system.v2.zh.txt", "judge-system.v1.zh.txt"),
+    }
+    for name in prompts.get(protocol, ()):
+        system = (HERE / name).read_text()
+        if expected_hash is None or digest(system) == expected_hash:
+            return system
+    raise ValueError("Frozen plan changed. No matching judge prompt.")
+
+
 def freeze(directory, config):
     index, packets = prepare(directory / "source", config)
-    system = (HERE / "judge-system.zh.txt").read_text()
+    path = directory / "plan.json"
+    frozen = json.loads(path.read_text()) if path.exists() else None
+    protocol = frozen["protocol"] if frozen is not None else CURRENT
+    system = load_prompt(frozen["system_sha256"] if frozen is not None else None, protocol)
     jobs = []
     for judge in config["judges"]:
         rng = random.Random(f'{config["seed"]}/{judge}')
@@ -43,12 +59,11 @@ def freeze(directory, config):
                 jobs.append(dict(id=digest(encode(identity))[:24], judge=judge, solver=solver,
                                  task=task, repeat=repeat, status=index[task, solver]["status"],
                                  user_sha256=digest(encode(packet)) if packet else None))
-    plan = dict(protocol="lean-peer/v1", config=config, system_sha256=digest(system),
-                schema_sha256=digest(encode(SCHEMA)), source_sha256=digest(encode(list(index.values()))),
+    plan = dict(protocol=protocol, config=config, system_sha256=digest(system),
+                schema_sha256=digest(encode(SCHEMAS[protocol])), source_sha256=digest(encode(list(index.values()))),
                 jobs=jobs)
-    path = directory / "plan.json"
     if path.exists():
-        if json.loads(path.read_text()) != plan:
+        if frozen != plan:
             raise ValueError("Frozen plan changed. Use a new directory for a new run.")
     else:
         if (directory / "attempts").exists():
@@ -75,7 +90,7 @@ def request(adapter, envelope):
         return {"error": "adapter"}, ""
 
 
-def assess(envelope, meta, content, packet):
+def assess(envelope, meta, content, packet, protocol=CURRENT):
     if (meta.get("valid_transport") is not True or meta.get("http") != 200
             or meta.get("model") != envelope["model"] or meta.get("returned") != envelope["model"]
             or meta.get("finish") not in ("completed", "stop", "success") or meta.get("error")):
@@ -87,10 +102,11 @@ def assess(envelope, meta, content, packet):
             or meta.get("cap_echo") not in (None, envelope["max_tokens"])
             or (meta.get("out") or 0) > envelope["max_tokens"]):
         raise ValueError("budget")
-    return validate(content, packet)
+    return validate(content, packet, protocol)
 
 
-def dispatch(directory, job, config, adapter, system, packet, attempt):
+def dispatch(directory, job, plan, adapter, system, packet, attempt):
+    config = plan["config"]
     path = directory / "attempts" / f'{job["id"]}.{attempt}.json'
     judge = job["judge"]
     envelope = dict(judge=judge, model=config["models"][judge], system=system, user=encode(packet),
@@ -102,8 +118,10 @@ def dispatch(directory, job, config, adapter, system, packet, attempt):
     meta, content = request(adapter, envelope)
     record.update(meta=meta, content=content, ended=now(), seconds=round(time.monotonic()-start, 2))
     try:
-        review = assess(envelope, meta, content, packet)
-        record.update(status="valid", total=sum(review[k]["score"] for k in CRITERIA))
+        review = assess(envelope, meta, content, packet, plan["protocol"])
+        record.update(status="valid")
+        if plan["protocol"] == LEGACY:
+            record["total"] = sum(review[k]["score"] for k in CRITERIA)
     except ValueError as exc:
         record.update(status="invalid", error=str(exc))
     save(path, record)
@@ -146,7 +164,7 @@ def execute(directory, plan, packets, system, adapter, limit, retry=False):
                 if not queues[name] or name in pending.values() or failures[name] >= 2:
                     continue
                 job, attempt = queues[name].popleft()
-                f = pool.submit(dispatch, directory, job, config, adapter, system,
+                f = pool.submit(dispatch, directory, job, plan, adapter, system,
                                 packets[job["task"], job["solver"]], attempt)
                 pending[f] = name
                 count += 1

@@ -1,0 +1,16 @@
+{
+  "schema": "math-gym-suite-index/v1",
+  "id": "solved-15-v1",
+  "status_at_freeze": "solved",
+  "task_count": 15,
+  "manifest": {
+    "id": "math-gym-15-v1",
+    "path": "tasks/manifest.json",
+    "sha256": "5766ea6dcb2563d7de18cc728e11ac6b8f7f908ecfc3747446a10f877497b49c"
+  },
+  "historical_protocol": {
+    "id": "math-gym-15-interactive-2h-v1",
+    "path": "eval/protocol.json",
+    "sha256": "ecd12d4ffbb4fde4a60da9710b3bf0b8f545ada1daf69e971d7305a3bbba5f63"
+  }
+}

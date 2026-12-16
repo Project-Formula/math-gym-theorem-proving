@@ -110,6 +110,38 @@ def auditTask (env : Environment) (foundationNames : Array Name) (prior : Enviro
     ("public_foundation_direct_answers", toJson exposed),
     ("placeholder_negative_control_rejected", toJson holeRejected)]
 
+-- Research mode checks the candidate in a fresh environment with no Expected constants.
+-- Each claim must be a theorem introduced by this file. Its type is not a trusted goal.
+def researchAudit (foundation : Environment) (item : Json) (output : String) : IO Json := do
+  let get (key : String) : IO String := IO.ofExcept <| item.getObjValAs? String key
+  let target ← get "target"
+  let expected ← get "expected_target"
+  let direction ← get "research"
+  let (spec, errors) ← processBody foundation `Expected (← get "expected_body")
+  if errors.hasErrors then throw (IO.userError "invalid trusted specification")
+  let some goal := spec.find? expected.toName | throw (IO.userError "missing specification")
+  let goalType := CorpusAudit.canonical goal goal.type
+  let mut wanted := goalType
+  if direction == "refute" then wanted := mkApp (mkConst ``Not) goalType
+  let (env, log) ← processBody foundation `Submission (← get "submission_body")
+  IO.FS.writeFile (output ++ "/diagnostics.txt") (← commandMessages log)
+  let mut rows : Array Json := #[]
+  if !log.hasErrors then
+    for name in (← IO.ofExcept <| CorpusAudit.strings item "claims") do
+      let mut ok := false
+      let mut same := false
+      let mut trust := Json.null
+      if let some ci := env.find? name.toName then
+        if (foundation.find? name.toName).isNone && ci.isTheorem then
+          trust := CorpusAudit.closure env #[env.header.mainModule.toString] name.toName
+          same := Kernel.isDefEqGuarded env {} (CorpusAudit.canonical ci ci.type) wanted
+          ok := (trust.getObjValAs? Bool "valid").toOption == some true
+      rows := rows.push <| Json.mkObj [
+        ("name", toJson name), ("trusted", toJson ok), ("trust", trust),
+        ("target_match", toJson (direction != "local" && name == target && same))]
+  return Json.mkObj [("status", toJson "audited"), ("direction", toJson direction),
+    ("compiled", toJson (!log.hasErrors)), ("declarations", toJson rows)]
+
 def runTask (base : Environment) (item : Json) : IO Json := do
   let id ← IO.ofExcept <| item.getObjValAs? String "id"
   let output ← IO.ofExcept <| item.getObjValAs? String "output"
@@ -125,6 +157,8 @@ def runTask (base : Environment) (item : Json) : IO Json := do
   let (foundation, messages) ← processBody base `Foundation foundationFile
   IO.FS.writeFile (output ++ "/foundation.txt") (← commandMessages messages)
   if messages.hasErrors then return ← fail "foundation_error" messages
+  if (item.getObjValAs? String "research").isOk then
+    return ← researchAudit foundation item output
   let foundationNames := (foundation.constants.toList.filterMap fun (n, _) =>
     if (base.find? n).isNone then some n else none).toArray
   let objectPath ← IO.ofExcept <| item.getObjValAs? String "foundation_object"
